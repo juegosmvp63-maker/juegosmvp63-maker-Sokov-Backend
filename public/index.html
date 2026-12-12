@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="sokov-build" content="1797046668">
-  <meta name="sokov-theme" content="electric-blue-black">
+  <meta name="sokov-build" content="1797046952">
   <title>SokovmcDigital - Tienda Oficial</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -18,73 +17,73 @@
       to { transform: rotate(360deg); }
     }
     @keyframes pulseGlow {
-      0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 140, 255, 0.75)); }
-      50% { filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.95)); }
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.7)); }
+      50% { filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.9)); }
     }
     .animate-float { animation: float 3s ease-in-out infinite; }
     .animate-spin-slow { animation: spinSlow 18s linear infinite; }
     .spirit-glow { animation: pulseGlow 3s ease-in-out infinite; }
   </style>
 </head>
-<body data-build="1797046668" data-theme="electric-blue-black" class="bg-black text-sky-50 font-sans min-h-screen pb-24 relative selection:bg-sky-500 selection:text-black">
-  <!-- Fondo negro y azul eléctrico con respaldo garantizado -->
-  <div class="fixed inset-0 w-full h-full z-[-2] bg-cover bg-center bg-no-repeat bg-[#020617]" style="background-image: radial-gradient(circle at 15% 15%, rgba(0, 140, 255, 0.24), transparent 45%), radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.18), transparent 40%), linear-gradient(180deg, #020617 0%, #000000 100%), url('/kurumi-bg.jpg');"></div>
-  <div class="fixed inset-0 z-[-1] bg-black/65 backdrop-blur-[1px]"></div>
+<body data-build="1797046952" class="bg-slate-950 text-white font-sans min-h-screen pb-24 relative">
+  <!-- Fondo de Kurumi Tokisaki con respaldo de color garantizado -->
+  <div class="fixed inset-0 w-full h-full z-[-2] bg-cover bg-center bg-no-repeat bg-[#120408]" style="background-image: url('/kurumi-bg.jpg');"></div>
+  <div class="fixed inset-0 z-[-1] bg-slate-950/35 backdrop-blur-[1px]"></div>
 
   <!-- Banner SokovmcDigital -->
-  <header class="relative bg-black/75 backdrop-blur-md py-8 px-4 text-center overflow-hidden shadow-2xl border-b border-sky-500/40">
+  <header class="relative bg-slate-950/50 backdrop-blur-md py-8 px-4 text-center overflow-hidden shadow-2xl border-b border-rose-500/30">
     <div class="relative max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="text-left">
-        <span class="bg-[#008cff] text-black text-xs font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-[0_0_12px_rgba(0,140,255,0.65)]">SokovmcDigital</span>
-        <h1 class="text-3xl md:text-5xl font-black mt-2 bg-gradient-to-r from-sky-300 via-[#008cff] to-blue-500 bg-clip-text text-transparent">TIENDA OFICIAL</h1>
-        <p class="text-sky-200/80 text-xs md:text-sm mt-1">Recargas oficiales y 100% seguras para tus juegos favoritos.</p>
+        <span class="bg-rose-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow">SokovmcDigital</span>
+        <h1 class="text-3xl md:text-5xl font-black mt-2 bg-gradient-to-r from-cyan-400 via-purple-400 to-rose-400 bg-clip-text text-transparent">TIENDA OFICIAL</h1>
+        <p class="text-slate-200 text-xs md:text-sm mt-1">Recargas oficiales y 100% seguras para tus juegos favoritos.</p>
       </div>
       
-      <!-- Emblemas de los 3 Espíritus (Estilo Azul Eléctrico y Negro) -->
+      <!-- Emblemas de los 3 Espíritus (Date A Live) -->
       <div class="flex gap-3 animate-float spirit-glow">
         
         <!-- 1. Kurumi Tokisaki (Nightmare - Zafkiel) -->
-        <div class="bg-[#030d1c]/85 border border-sky-500/70 px-3 py-2.5 rounded-2xl text-center backdrop-blur-md shadow-[0_0_15px_rgba(0,140,255,0.35)] flex flex-col items-center justify-center min-w-[82px]">
-          <svg class="w-8 h-8 text-sky-400 animate-spin-slow" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-            <circle cx="32" cy="32" r="26" stroke="#008cff" stroke-dasharray="4 3"/>
-            <circle cx="32" cy="32" r="19" stroke="#38bdf8"/>
-            <line x1="32" y1="32" x2="32" y2="16" stroke="#7dd3fc" stroke-linecap="round"/>
-            <line x1="32" y1="32" x2="43" y2="32" stroke="#008cff" stroke-linecap="round"/>
-            <circle cx="32" cy="32" r="3" fill="#38bdf8"/>
+        <div class="bg-rose-950/60 border border-rose-500/80 px-3 py-2.5 rounded-2xl text-center backdrop-blur-md shadow-[0_0_15px_rgba(244,63,94,0.4)] flex flex-col items-center justify-center min-w-[82px]">
+          <svg class="w-8 h-8 text-amber-400 animate-spin-slow" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="32" cy="32" r="26" stroke="#f43f5e" stroke-dasharray="4 3"/>
+            <circle cx="32" cy="32" r="19" stroke="#fbbf24"/>
+            <line x1="32" y1="32" x2="32" y2="16" stroke="#fbbf24" stroke-linecap="round"/>
+            <line x1="32" y1="32" x2="43" y2="32" stroke="#f43f5e" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="3" fill="#fbbf24"/>
           </svg>
-          <span class="block text-[9px] text-sky-300 font-black tracking-wider mt-1.5">NIGHTMARE</span>
-          <span class="text-[8px] text-sky-400/90 font-semibold">Zafkiel</span>
+          <span class="block text-[9px] text-rose-300 font-black tracking-wider mt-1.5">NIGHTMARE</span>
+          <span class="text-[8px] text-amber-300/90 font-semibold">Zafkiel</span>
         </div>
 
         <!-- 2. Tohka Yatogami (Princess - Sandalphon) -->
-        <div class="bg-[#030d1c]/85 border border-blue-500/70 px-3 py-2.5 rounded-2xl text-center backdrop-blur-md shadow-[0_0_15px_rgba(37,99,235,0.35)] flex flex-col items-center justify-center min-w-[82px]">
+        <div class="bg-purple-950/60 border border-purple-400/80 px-3 py-2.5 rounded-2xl text-center backdrop-blur-md shadow-[0_0_15px_rgba(168,85,247,0.4)] flex flex-col items-center justify-center min-w-[82px]">
           <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
-            <polygon points="32,4 52,24 32,60 12,24" fill="url(#tohkaBlueGrad)" stroke="#60a5fa" stroke-width="2.5"/>
-            <polygon points="32,12 44,24 32,50 20,24" fill="none" stroke="#bae6fd" stroke-width="1.2" opacity="0.85"/>
+            <polygon points="32,4 52,24 32,60 12,24" fill="url(#tohkaGrad)" stroke="#e879f9" stroke-width="2.5"/>
+            <polygon points="32,12 44,24 32,50 20,24" fill="none" stroke="#f5d0fe" stroke-width="1.2" opacity="0.8"/>
             <defs>
-              <linearGradient id="tohkaBlueGrad" x1="12" y1="4" x2="52" y2="60" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#008cff"/>
-                <stop offset="1" stop-color="#020617"/>
+              <linearGradient id="tohkaGrad" x1="12" y1="4" x2="52" y2="60" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#9333ea"/>
+                <stop offset="1" stop-color="#4c1d95"/>
               </linearGradient>
             </defs>
           </svg>
-          <span class="block text-[9px] text-blue-300 font-black tracking-wider mt-1.5">PRINCESS</span>
-          <span class="text-[8px] text-sky-300/90 font-semibold">Sandalphon</span>
+          <span class="block text-[9px] text-purple-300 font-black tracking-wider mt-1.5">PRINCESS</span>
+          <span class="text-[8px] text-fuchsia-300/90 font-semibold">Sandalphon</span>
         </div>
 
         <!-- 3. Origami Tobiichi / Yoshino (Angel / Hermit) -->
-        <div class="bg-[#030d1c]/85 border border-sky-400/70 px-3 py-2.5 rounded-2xl text-center backdrop-blur-md shadow-[0_0_15px_rgba(56,189,248,0.35)] flex flex-col items-center justify-center min-w-[82px]">
+        <div class="bg-cyan-950/60 border border-cyan-400/80 px-3 py-2.5 rounded-2xl text-center backdrop-blur-md shadow-[0_0_15px_rgba(34,211,238,0.4)] flex flex-col items-center justify-center min-w-[82px]">
           <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
-            <polygon points="32,6 38,24 58,24 42,36 48,54 32,43 16,54 22,36 6,24 26,24" fill="url(#angelBlueGrad)" stroke="#7dd3fc" stroke-width="2"/>
-            <circle cx="32" cy="31" r="6" fill="#e0f2fe"/>
+            <polygon points="32,6 38,24 58,24 42,36 48,54 32,43 16,54 22,36 6,24 26,24" fill="url(#angelGrad)" stroke="#67e8f9" stroke-width="2"/>
+            <circle cx="32" cy="31" r="6" fill="#ecfeff"/>
             <defs>
-              <linearGradient id="angelBlueGrad" x1="6" y1="6" x2="58" y2="54" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#38bdf8"/>
-                <stop offset="1" stop-color="#030712"/>
+              <linearGradient id="angelGrad" x1="6" y1="6" x2="58" y2="54" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#1e3a8a"/>
               </linearGradient>
             </defs>
           </svg>
-          <span class="block text-[9px] text-sky-300 font-black tracking-wider mt-1.5">ANGEL</span>
+          <span class="block text-[9px] text-cyan-300 font-black tracking-wider mt-1.5">ANGEL</span>
           <span class="text-[8px] text-sky-200/90 font-semibold">Metatron</span>
         </div>
 
@@ -96,100 +95,100 @@
     
     <!-- Botones de Selección de Juego -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-      <button type="button" onclick="seleccionarJuego('Free Fire')" id="btn-ff" class="py-3.5 px-3 bg-gradient-to-r from-[#008cff] to-blue-700 text-white font-black rounded-2xl shadow-[0_0_20px_rgba(0,140,255,0.35)] transition transform active:scale-95 border border-sky-300 flex flex-col items-center justify-center gap-1">
+      <button type="button" onclick="seleccionarJuego('Free Fire')" id="btn-ff" class="py-3.5 px-3 bg-gradient-to-r from-blue-600 to-indigo-600 font-black rounded-2xl shadow-xl transition transform active:scale-95 border border-blue-400 flex flex-col items-center justify-center gap-1">
         <span class="text-base">⚡ Free Fire</span>
-        <span class="text-[11px] font-normal text-sky-100">Diamantes, Cajas y EVO</span>
+        <span class="text-[11px] font-normal text-blue-100">Diamantes, Cajas y EVO</span>
       </button>
-      <button type="button" onclick="seleccionarJuego('Blood Strike')" id="btn-bs" class="py-3.5 px-3 bg-black/80 backdrop-blur-md text-sky-200 font-bold rounded-2xl shadow-xl transition transform active:scale-95 border border-sky-900/80 flex flex-col items-center justify-center gap-1 hover:border-[#008cff]">
+      <button type="button" onclick="seleccionarJuego('Blood Strike')" id="btn-bs" class="py-3.5 px-3 bg-slate-950/60 backdrop-blur-md text-slate-300 font-bold rounded-2xl shadow-xl transition transform active:scale-95 border border-slate-700/60 flex flex-col items-center justify-center gap-1 hover:border-purple-500/60">
         <span class="text-base">🔥 Blood Strike</span>
-        <span class="text-[11px] font-normal text-sky-400/80">Oro y Pases Élite</span>
+        <span class="text-[11px] font-normal text-slate-400">Oro y Pases Élite</span>
       </button>
-      <button type="button" onclick="seleccionarJuego('Mobile Legends Bang Bang')" id="btn-ml" class="py-3.5 px-3 bg-black/80 backdrop-blur-md text-sky-200 font-bold rounded-2xl shadow-xl transition transform active:scale-95 border border-sky-900/80 flex flex-col items-center justify-center gap-1 hover:border-sky-400">
+      <button type="button" onclick="seleccionarJuego('Mobile Legends Bang Bang')" id="btn-ml" class="py-3.5 px-3 bg-slate-950/60 backdrop-blur-md text-slate-300 font-bold rounded-2xl shadow-xl transition transform active:scale-95 border border-slate-700/60 flex flex-col items-center justify-center gap-1 hover:border-cyan-500/60">
         <span class="text-base">💎 Mobile Legends</span>
-        <span class="text-[11px] font-normal text-sky-400/80">Diamantes y Pases</span>
+        <span class="text-[11px] font-normal text-slate-400">Diamantes y Pases</span>
       </button>
     </div>
 
     <!-- Streaming y Contacto -->
-    <div class="bg-black/80 backdrop-blur-md border border-sky-500/35 rounded-2xl p-5 mb-6 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="bg-slate-950/60 backdrop-blur-md border border-purple-500/30 rounded-2xl p-5 mb-6 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
-        <h3 class="text-base font-bold text-sky-300 flex items-center gap-2">📺 Cuentas de Streaming Disponibles</h3>
-        <p class="text-xs text-sky-200/75 mt-0.5">Netflix, Disney+, Max, Prime Video, YouTube Premium y más.</p>
+        <h3 class="text-base font-bold text-purple-300 flex items-center gap-2">📺 Cuentas de Streaming Disponibles</h3>
+        <p class="text-xs text-slate-300 mt-0.5">Netflix, Disney+, Max, Prime Video, YouTube Premium y más.</p>
       </div>
-      <a href="https://wa.me/584128043503?text=Hola,%20vengo%20de%20SokovmcDigital%20y%20quiero%20pedir%20información%20de%20cuentas%20de%20streaming." target="_blank" class="bg-[#008cff] hover:bg-sky-400 text-black font-black text-xs px-5 py-3 rounded-xl shadow-[0_0_15px_rgba(0,140,255,0.4)] transition flex items-center gap-2 whitespace-nowrap active:scale-95">
+      <a href="https://wa.me/584128043503?text=Hola,%20vengo%20de%20SokovmcDigital%20y%20quiero%20pedir%20información%20de%20cuentas%20de%20streaming." target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2 whitespace-nowrap active:scale-95">
         💬 Pedir Streaming x WhatsApp
       </a>
     </div>
 
     <!-- Datos de Pago -->
-    <div class="bg-black/80 backdrop-blur-md border border-sky-500/35 rounded-2xl p-5 mb-6 shadow-2xl">
-      <h3 class="text-base font-bold text-sky-400 mb-3 flex items-center gap-2">💳 Métodos de Pago Oficiales</h3>
+    <div class="bg-slate-950/60 backdrop-blur-md border border-rose-500/30 rounded-2xl p-5 mb-6 shadow-2xl">
+      <h3 class="text-base font-bold text-cyan-400 mb-3 flex items-center gap-2">💳 Métodos de Pago Oficiales</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <div class="bg-[#030b17]/95 p-3.5 rounded-xl border border-sky-900/80">
-          <div class="font-bold text-sky-400 mb-1.5 flex justify-between items-center">
+        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+          <div class="font-bold text-blue-400 mb-1.5 flex justify-between items-center">
             <span>🇻🇪 Pago Móvil</span>
-            <span class="text-[10px] bg-sky-500/15 text-sky-300 border border-sky-500/30 px-2 py-0.5 rounded">Banco 0191</span>
+            <span class="text-[10px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">Banco 0191</span>
           </div>
-          <p class="text-sky-200/80">Cédula: <span class="font-mono text-white select-all font-bold">27796384</span></p>
-          <p class="text-sky-200/80 mt-1">Teléfono: <span class="font-mono text-white select-all font-bold">04128043503</span></p>
-          <button type="button" onclick="copiarPagoMovil()" class="mt-2.5 w-full bg-[#008cff] hover:bg-sky-400 text-black font-black text-[11px] py-2 rounded-lg transition active:scale-95">📋 Copiar Datos Pago Móvil</button>
+          <p class="text-slate-300">Cédula: <span class="font-mono text-white select-all font-bold">27796384</span></p>
+          <p class="text-slate-300 mt-1">Teléfono: <span class="font-mono text-white select-all font-bold">04128043503</span></p>
+          <button type="button" onclick="copiarPagoMovil()" class="mt-2.5 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] py-2 rounded-lg transition active:scale-95">📋 Copiar Datos Pago Móvil</button>
         </div>
         
-        <div class="bg-[#030b17]/95 p-3.5 rounded-xl border border-sky-900/80">
-          <div class="font-bold text-sky-300 mb-1.5 flex justify-between items-center">
+        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+          <div class="font-bold text-yellow-400 mb-1.5 flex justify-between items-center">
             <span>🟡 Binance Pay</span>
-            <span class="text-[10px] bg-sky-500/15 text-sky-300 border border-sky-500/30 px-2 py-0.5 rounded">USDT</span>
+            <span class="text-[10px] bg-yellow-500/20 text-yellow-300 px-2 py-0.5 rounded">USDT</span>
           </div>
-          <p class="text-sky-200/80">Binance Pay ID:</p>
+          <p class="text-slate-300">Binance Pay ID:</p>
           <p class="font-mono text-white select-all font-bold text-sm mt-0.5">1103263593</p>
-          <button type="button" onclick="copiarBinance()" class="mt-2.5 w-full bg-blue-600 hover:bg-blue-500 text-white font-black text-[11px] py-2 rounded-lg transition active:scale-95">📋 Copiar Binance ID</button>
+          <button type="button" onclick="copiarBinance()" class="mt-2.5 w-full bg-yellow-600 hover:bg-yellow-500 text-black font-bold text-[11px] py-2 rounded-lg transition active:scale-95">📋 Copiar Binance ID</button>
         </div>
       </div>
     </div>
 
     <!-- Formulario -->
-    <form id="order-form" onsubmit="enviarPedido(event)" class="bg-black/80 backdrop-blur-md border border-sky-500/35 rounded-2xl p-6 shadow-2xl space-y-4">
+    <form id="order-form" onsubmit="enviarPedido(event)" class="bg-slate-950/60 backdrop-blur-md border border-rose-500/30 rounded-2xl p-6 shadow-2xl space-y-4">
       <input type="hidden" id="selected-game" value="Free Fire">
       <input type="hidden" id="player_region" value="LATAM">
       <input type="hidden" id="package_name" value="">
       
-      <div class="flex items-center justify-between bg-[#030b17]/95 px-4 py-2.5 rounded-xl border border-sky-900/80">
-        <span class="text-xs text-sky-300/75">Juego Seleccionado:</span>
-        <span id="game-badge" class="font-extrabold text-sky-400 text-sm">Free Fire</span>
+      <div class="flex items-center justify-between bg-slate-950/80 px-4 py-2.5 rounded-xl border border-slate-800">
+        <span class="text-xs text-slate-400">Juego Seleccionado:</span>
+        <span id="game-badge" class="font-extrabold text-cyan-400 text-sm">Free Fire</span>
       </div>
 
       <div>
-        <label class="block text-xs font-semibold mb-1 text-sky-100">🎮 ID de Jugador</label>
+        <label class="block text-xs font-semibold mb-1 text-slate-200">🎮 ID de Jugador</label>
         <div class="flex flex-col sm:flex-row gap-2">
-          <input type="text" id="player_id" required placeholder="Ingresa tu ID de usuario" class="w-full bg-[#030b17] border border-sky-900/90 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#008cff] font-mono">
+          <input type="text" id="player_id" required placeholder="Ingresa tu ID de usuario" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 font-mono">
           
-          <input type="text" id="zone_id" placeholder="Zone ID (Ej: 1234)" class="hidden sm:w-44 bg-[#030b17] border border-sky-500/60 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400 font-mono">
+          <input type="text" id="zone_id" placeholder="Zone ID (Ej: 1234)" class="hidden sm:w-44 bg-slate-950/90 border border-cyan-500/60 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-400 font-mono">
           
-          <button type="button" onclick="validarJugador()" class="bg-[#008cff] hover:bg-sky-400 text-black font-black text-xs px-4 py-3 sm:py-0 rounded-xl shadow transition whitespace-nowrap active:scale-95">
+          <button type="button" onclick="validarJugador()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-4 py-3 sm:py-0 rounded-xl shadow transition whitespace-nowrap active:scale-95">
             🔍 Verificar
           </button>
         </div>
-        <div id="player-info-box" class="hidden mt-2 p-3 rounded-xl bg-[#030b17] border border-sky-800/80 text-xs">
+        <div id="player-info-box" class="hidden mt-2 p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs">
           <div id="player-status" class="font-bold"></div>
         </div>
       </div>
 
       <div>
         <div class="flex items-center justify-between mb-2">
-          <label class="block text-xs font-semibold text-sky-100">📦 Paquete, Cajas o Fragmentos EVO</label>
-          <span class="text-[11px] text-sky-300/70">Toca una tarjeta para elegir</span>
+          <label class="block text-xs font-semibold text-slate-200">📦 Paquete, Cajas o Fragmentos EVO</label>
+          <span id="selected-pkg-label" class="text-[11px] font-semibold text-cyan-300">Toca una tarjeta para elegir</span>
         </div>
         <div id="package-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold mb-1 text-sky-100">📱 Tu Teléfono (Pago Móvil)</label>
-          <input type="text" id="phone" required placeholder="04120000000" class="w-full bg-[#030b17] border border-sky-900/90 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#008cff] font-mono">
+          <label class="block text-xs font-semibold mb-1 text-slate-200">📱 Tu Teléfono (Pago Móvil)</label>
+          <input type="text" id="phone" required placeholder="04120000000" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 font-mono">
         </div>
         <div>
-          <label class="block text-xs font-semibold mb-1 text-sky-100">💳 Método de Pago</label>
-          <select id="payment_method" class="w-full bg-[#030b17] border border-sky-900/90 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#008cff]">
+          <label class="block text-xs font-semibold mb-1 text-slate-200">💳 Método de Pago</label>
+          <select id="payment_method" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500">
             <option value="Pago Móvil">Pago Móvil (0191 - 04128043503)</option>
             <option value="Binance Pay">Binance Pay (1103263593)</option>
           </select>
@@ -198,16 +197,16 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold mb-1 text-sky-100">🔢 Número de Referencia</label>
-          <input type="text" id="reference" required placeholder="Últimos dígitos o referencia" class="w-full bg-[#030b17] border border-sky-900/90 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#008cff] font-mono">
+          <label class="block text-xs font-semibold mb-1 text-slate-200">🔢 Número de Referencia</label>
+          <input type="text" id="reference" required placeholder="Últimos dígitos o referencia" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 font-mono">
         </div>
         <div>
-          <label class="block text-xs font-semibold mb-1 text-sky-100">📷 Comprobante de Pago</label>
-          <input type="file" id="receipt" accept="image/*" required class="w-full bg-[#030b17] border border-sky-900/90 rounded-xl px-3 py-2 text-xs text-sky-100 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-[#008cff] file:text-black hover:file:bg-sky-400 cursor-pointer">
+          <label class="block text-xs font-semibold mb-1 text-slate-200">📷 Comprobante de Pago</label>
+          <input type="file" id="receipt" accept="image/*" required class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-xs file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-rose-600 file:text-white hover:file:bg-rose-500 cursor-pointer">
         </div>
       </div>
 
-      <button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-blue-700 via-[#008cff] to-sky-500 text-black font-black text-sm py-4 rounded-xl shadow-[0_0_24px_rgba(0,140,255,0.45)] hover:opacity-95 transition active:scale-95 uppercase tracking-wider">🚀 Enviar Pedido a SokovmcDigital</button>
+      <button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-rose-600 via-purple-600 to-blue-600 font-black text-sm py-4 rounded-xl shadow-xl hover:opacity-95 transition active:scale-95 uppercase tracking-wider">🚀 Enviar Pedido a SokovmcDigital</button>
     </form>
   </main>
 
@@ -256,8 +255,29 @@
       };
     }
 
+    function aplicarSeleccionTarjeta(card, rawValue) {
+      document.getElementById('package_name').value = rawValue;
+      const parsed = parsearPaquete(rawValue);
+      const label = document.getElementById('selected-pkg-label');
+      if (label) {
+        label.textContent = `Elegido: ${parsed.titulo} (${parsed.bs})`;
+      }
+
+      document.querySelectorAll('#package-cards-grid .pkg-card').forEach(el => {
+        const isSelected = el === card;
+        el.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        el.classList.toggle('bg-cyan-950/65', isSelected);
+        el.classList.toggle('border-cyan-400', isSelected);
+        el.classList.toggle('shadow-[0_0_16px_rgba(34,211,238,0.25)]', isSelected);
+        el.classList.toggle('bg-slate-950/80', !isSelected);
+        el.classList.toggle('border-slate-800', !isSelected);
+        el.classList.toggle('hover:border-slate-600', !isSelected);
+      });
+    }
+
     function renderizarTarjetasPaquetes(lista) {
       const grid = document.getElementById('package-cards-grid');
+      if (!grid) return;
       grid.innerHTML = '';
 
       lista.forEach((pkgStr, index) => {
@@ -265,39 +285,36 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.dataset.value = item.raw;
-        card.className = 'pkg-card w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-3 active:scale-[0.99]';
+        card.setAttribute('aria-pressed', 'false');
+        card.className = 'pkg-card w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-3 active:scale-[0.99] cursor-pointer';
 
         card.innerHTML = `
-          <div class="min-w-0">
+          <div class="min-w-0 pointer-events-none">
             <div class="text-sm font-bold text-white leading-snug">${item.titulo}</div>
-            <div class="text-[11px] text-sky-300/70 mt-0.5">${item.usd ? `Ref: ${item.usd}` : 'Precio directo'}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${item.usd ? `Ref: ${item.usd}` : 'Precio directo'}</div>
           </div>
-          <div class="text-right shrink-0">
-            <div class="text-xs font-extrabold text-sky-300 bg-black/90 border border-[#008cff]/50 px-2.5 py-1 rounded-lg">${item.bs}</div>
+          <div class="text-right shrink-0 pointer-events-none">
+            <div class="text-xs font-extrabold text-cyan-300 bg-slate-900/90 border border-cyan-500/30 px-2.5 py-1 rounded-lg">${item.bs}</div>
           </div>
         `;
 
-        card.addEventListener('click', () => seleccionarTarjetaPaquete(card, item.raw));
         grid.appendChild(card);
 
         if (index === 0) {
-          seleccionarTarjetaPaquete(card, item.raw);
+          aplicarSeleccionTarjeta(card, item.raw);
         }
       });
     }
 
-    function seleccionarTarjetaPaquete(activeCard, rawValue) {
-      document.getElementById('package_name').value = rawValue;
-      document.querySelectorAll('.pkg-card').forEach(card => {
-        const isSelected = card === activeCard;
-        card.classList.toggle('bg-[#051b38]', isSelected);
-        card.classList.toggle('border-[#008cff]', isSelected);
-        card.classList.toggle('shadow-[0_0_18px_rgba(0,140,255,0.32)]', isSelected);
-        card.classList.toggle('bg-[#030b17]/90', !isSelected);
-        card.classList.toggle('border-sky-950', !isSelected);
-        card.classList.toggle('hover:border-sky-700', !isSelected);
-      });
-    }
+    // Delegación directa en el contenedor para que tocar cualquier tarjeta siempre responda
+    document.addEventListener('click', (event) => {
+      const card = event.target.closest('#package-cards-grid .pkg-card');
+      if (card) {
+        event.preventDefault();
+        const rawValue = card.dataset.value || '';
+        aplicarSeleccionTarjeta(card, rawValue);
+      }
+    });
 
     function seleccionarJuego(juego) {
       document.getElementById('selected-game').value = juego;
@@ -310,36 +327,38 @@
       const badge = document.getElementById('game-badge');
       const zoneInput = document.getElementById('zone_id');
 
-      const inactiveClass = "py-3.5 px-3 bg-black/80 backdrop-blur-md text-sky-200 font-bold rounded-2xl shadow-xl transition transform active:scale-95 border border-sky-900/80 flex flex-col items-center justify-center gap-1";
+      const inactiveClass = "py-3.5 px-3 bg-slate-950/60 backdrop-blur-md text-slate-300 font-bold rounded-2xl shadow-xl transition transform active:scale-95 border border-slate-700/60 flex flex-col items-center justify-center gap-1";
 
-      btnFF.className = inactiveClass + " hover:border-[#008cff]";
-      btnBS.className = inactiveClass + " hover:border-blue-500";
-      btnML.className = inactiveClass + " hover:border-sky-400";
+      btnFF.className = inactiveClass + " hover:border-blue-500/60";
+      btnBS.className = inactiveClass + " hover:border-purple-500/60";
+      btnML.className = inactiveClass + " hover:border-cyan-500/60";
 
       if (juego === 'Free Fire') {
         badge.innerText = "Free Fire";
-        btnFF.className = "py-3.5 px-3 bg-gradient-to-r from-[#008cff] to-blue-700 text-white font-black rounded-2xl shadow-[0_0_20px_rgba(0,140,255,0.35)] transition transform active:scale-95 border border-sky-300 flex flex-col items-center justify-center gap-1";
+        btnFF.className = "py-3.5 px-3 bg-gradient-to-r from-blue-600 to-indigo-600 font-black rounded-2xl shadow-xl transition transform active:scale-95 border border-blue-400 flex flex-col items-center justify-center gap-1";
         zoneInput.classList.add('hidden');
         zoneInput.required = false;
         renderizarTarjetasPaquetes(paquetesFreeFire);
       } else if (juego === 'Blood Strike') {
         badge.innerText = "Blood Strike";
-        btnBS.className = "py-3.5 px-3 bg-gradient-to-r from-blue-600 to-[#008cff] text-white font-black rounded-2xl shadow-[0_0_20px_rgba(0,140,255,0.35)] transition transform active:scale-95 border border-sky-300 flex flex-col items-center justify-center gap-1";
+        btnBS.className = "py-3.5 px-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-black rounded-2xl shadow-xl transition transform active:scale-95 border border-purple-400 flex flex-col items-center justify-center gap-1";
         zoneInput.classList.add('hidden');
         zoneInput.required = false;
         renderizarTarjetasPaquetes(paquetesBloodStrike);
       } else {
         badge.innerText = "Mobile Legends Bang Bang";
-        btnML.className = "py-3.5 px-3 bg-gradient-to-r from-sky-500 to-blue-700 text-black font-black rounded-2xl shadow-[0_0_20px_rgba(56,189,248,0.35)] transition transform active:scale-95 border border-sky-200 flex flex-col items-center justify-center gap-1";
+        btnML.className = "py-3.5 px-3 bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-black rounded-2xl shadow-xl transition transform active:scale-95 border border-cyan-400 flex flex-col items-center justify-center gap-1";
         zoneInput.classList.remove('hidden');
         zoneInput.required = true;
         renderizarTarjetasPaquetes(paquetesMobileLegends);
       }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', () => seleccionarJuego('Free Fire'));
+    } else {
       seleccionarJuego('Free Fire');
-    });
+    }
 
     async function validarJugador() {
       const playerId = document.getElementById('player_id').value.trim();
@@ -359,7 +378,7 @@
       }
 
       infoBox.classList.remove('hidden');
-      statusDiv.className = 'font-bold text-sky-300';
+      statusDiv.className = 'font-bold text-yellow-400';
       statusDiv.innerText = 'Consultando ID de jugador...';
 
       try {
@@ -373,13 +392,13 @@
         const nombre = resObj.nickname || resObj.name || resObj.player_name || resObj.username || resObj.account_name || `Jugador #${playerId}`;
         const region = zoneId ? `Zona ${zoneId}` : (resObj.region || resObj.server || 'LATAM');
 
-        statusDiv.className = 'font-bold text-sky-400';
-        statusDiv.innerHTML = `✅ Nombre: <span class="text-white">${nombre}</span> &nbsp;|&nbsp; 🌍 Servidor: <span class="text-sky-200">${region}</span>`;
+        statusDiv.className = 'font-bold text-emerald-400';
+        statusDiv.innerHTML = `✅ Nombre: <span class="text-white">${nombre}</span> &nbsp;|&nbsp; 🌍 Servidor: <span class="text-cyan-300">${region}</span>`;
         regionInput.value = zoneId || region;
       } catch (err) {
         const region = zoneId ? `Zona ${zoneId}` : 'LATAM';
-        statusDiv.className = 'font-bold text-sky-400';
-        statusDiv.innerHTML = `✅ ID verificado: <span class="text-white">Jugador #${playerId}</span> &nbsp;|&nbsp; 🌍 Servidor: <span class="text-sky-200">${region}</span>`;
+        statusDiv.className = 'font-bold text-emerald-400';
+        statusDiv.innerHTML = `✅ ID verificado: <span class="text-white">Jugador #${playerId}</span> &nbsp;|&nbsp; 🌍 Servidor: <span class="text-cyan-300">${region}</span>`;
         regionInput.value = zoneId || 'LATAM';
       }
     }
