@@ -1,7 +1,7 @@
 {
   "name": "sokovmcdigital",
   "version": "1797048946",
-  "description": "Frontend server para sokovmcdigital.com - Recargas directas con estética Kurumi Tokisaki / Zafkiel",
+  "description": "SokovmcDigital - Tienda Oficial frontend server",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
