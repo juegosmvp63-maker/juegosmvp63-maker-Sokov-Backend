@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — sokovmcdigital</title>
+  <style>
+    :root {
+      --bg-base: #16090d;
+      --bg-panel: #230e15;
+      --bg-card: #2c121b;
+      --border: #4a1d2c;
+      --text-main: #f8ece8;
+      --text-muted: #c9a7a2;
+      --accent: #d9385a;
+      --accent-hover: #b82948;
+      --accent-soft: rgba(217, 56, 90, 0.16);
+      --ok-bg: rgba(46, 160, 115, 0.18);
+      --ok-text: #7be0b4;
+      --warn-bg: rgba(224, 152, 60, 0.18);
+      --warn-text: #f5be6c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #2e1019 0%, var(--bg-base) 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.2px;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: #ff9cb0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      font-size: 0.88rem;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #381722;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+    }
+
+    .status-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .status-banner.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: rgba(123, 224, 180, 0.35);
+    }
+
+    .status-banner.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: rgba(245, 190, 108, 0.35);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    code {
+      background: var(--bg-base);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      color: #ffd0da;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: #ff9cb0;
+    }
+
+    .pill-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .calc-summary {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+    }
+
+    pre {
+      margin: 0;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: #f3d6db;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>sokovmcdigital — Panel de Administración</h1>
+        <p>Pago Móvil, catálogo en <code>Bs</code> (<code>Sokov77</code> -2.5%) y webhooks de Central One</p>
+      </div>
+      <div class="badge">Soporte WA: 04128043503</div>
+    </header>
+
+    <section class="card">
+      <div class="controls-grid">
+        <div>
+          <label for="adminToken">Token de Administrador (<code>x-admin-token</code>)</label>
+          <input
+            type="password"
+            id="adminToken"
+            placeholder="Ingresa ADMIN_API_TOKEN"
+            autocomplete="off"
+          />
+        </div>
+
+        <div>
+          <label for="deliveryStatus">Estado de entregas webhook</label>
+          <select id="deliveryStatus">
+            <option value="exhausted" selected>exhausted</option>
+            <option value="pending">pending</option>
+            <option value="delivered">delivered</option>
+            <option value="failed">failed</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="deliveryLimit">Límite de resultados</label>
+          <input type="number" id="deliveryLimit" value="20" min="1" max="100" />
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn-primary" id="btnFetchDeliveries">
+          Consultar entregas
+        </button>
+        <button type="button" class="btn-secondary" id="btnTestWebhook">
+          Disparar POST /webhooks/test
+        </button>
+        <button type="button" class="btn-secondary" id="btnClearToken">
+          Limpiar token guardado
+        </button>
+      </div>
+    </section>
+
+    <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+    <section class="card">
+      <h2 style="margin: 0 0 12px; font-size: 1.05rem;">Validación de Pago Móvil y Comprobantes</h2>
+      <div class="controls-grid">
+        <div>
+          <label for="paymentFilterStatus">Estado de pago</label>
+          <select id="paymentFilterStatus">
+            <option value="awaiting_payment" selected>awaiting_payment (Pendientes)</option>
+            <option value="payment_verified">payment_verified (Validados)</option>
+            <option value="all">Todos los pedidos</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn-primary" id="btnFetchPendingOrders">
+          Cargar pedidos
+        </button>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Idempotency / Ref</th>
+              <th>Juego / SKU</th>
+              <th>Jugador</th>
+              <th>Total Bs / Cupón</th>
+              <th>Pago Móvil / Comprobante</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="pendingOrdersBody">
+            <tr>
+              <td colspan="7" class="empty-state">
+                Ingresa tu token y haz clic en <strong>Cargar pedidos</strong> para revisar comprobantes.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin: 0 0 12px; font-size: 1.05rem;">Calculadora y Parámetros de Precio en Bs</h2>
+      <div class="controls-grid">
+        <div>
+          <label for="p2pRate">Tasa Binance P2P (<code>Bs / USD</code>)</label>
+          <input type="number" id="p2pRate" step="0.01" min="0.01" placeholder="Ej. 50.00" />
+        </div>
+
+        <div>
+          <label for="marginPercent">Margen de seguridad (%)</label>
+          <input type="number" id="marginPercent" step="0.1" min="0" value="8" />
+        </div>
+
+        <div>
+          <label for="calcCostUsd">Costo USD (<code>reseller_price</code>)</label>
+          <input type="number" id="calcCostUsd" step="0.0001" min="0" placeholder="Ej. 9.8700" />
+        </div>
+
+        <div>
+          <label for="couponCode">Código promocional</label>
+          <input type="text" id="couponCode" placeholder="Sokov77" />
+        </div>
+
+        <div>
+          <label>&nbsp;</label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="applySokov77" checked />
+            Aplicar <code>Sokov77</code> (-2.5%)
+          </label>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn-primary" id="btnFetchProducts">
+          Cargar catálogo sincronizado
+        </button>
+        <button type="button" class="btn-secondary" id="btnRecalcCatalog">
+          Recalcular tabla en Bs
+        </button>
+      </div>
+
+      <div id="calcSummary" class="calc-summary">
+        <div><strong>Base con margen:</strong> <span id="sumBaseBs">-</span></div>
+        <div><strong>Descuento:</strong> <span id="sumDiscount">-</span></div>
+        <div><strong>Precio final Bs:</strong> <span id="sumFinalBs">-</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin: 0 0 12px; font-size: 1.05rem;">Catálogo Sincronizado de Central One</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU / ID</th>
+              <th>Producto</th>
+              <th>Costo USD</th>
+              <th>Disponibilidad</th>
+              <th>Base + Margen (Bs)</th>
+              <th>Precio Final (Bs)</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="productsBody">
+            <tr>
+              <td colspan="7" class="empty-state">
+                Configura la tasa Binance P2P y haz clic en <strong>Cargar catálogo sincronizado</strong>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin: 0 0 12px; font-size: 1.05rem;">Entregas de Webhook</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Delivery ID</th>
+              <th>Evento / Orden</th>
+              <th>Estado</th>
+              <th>Intentos / Sec.</th>
+              <th>Último error</th>
+              <th>Fecha</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="deliveriesBody">
+            <tr>
+              <td colspan="7" class="empty-state">
+                Ingresa tu token y haz clic en <strong>Consultar entregas</strong>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin: 0 0 10px; font-size: 1.05rem;">Última respuesta JSON</h2>
+      <pre id="rawOutput">{}</pre>
+    </section>
+  </div>
+
+  <script>
+    const TOKEN_STORAGE_KEY = "sokov_admin_central_one_token";
+    const RATE_STORAGE_KEY = "sokov_binance_p2p_rate_bs";
+    const API_BASE = "/api/admin/central-one";
+    const SOKOV77_RATE = 0.025;
+
+    const tokenInput = document.getElementById("adminToken");
+    const statusSelect = document.getElementById("deliveryStatus");
+    const limitInput = document.getElementById("deliveryLimit");
+    const paymentFilterSelect = document.getElementById("paymentFilterStatus");
+    const p2pRateInput = document.getElementById("p2pRate");
+    const marginInput = document.getElementById("marginPercent");
+    const calcCostInput = document.getElementById("calcCostUsd");
+    const couponInput = document.getElementById("couponCode");
+    const applySokov77Checkbox = document.getElementById("applySokov77");
+
+    const btnFetch = document.getElementById("btnFetchDeliveries");
+    const btnTest = document.getElementById("btnTestWebhook");
+    const btnClearToken = document.getElementById("btnClearToken");
+    const btnFetchPendingOrders = document.getElementById("btnFetchPendingOrders");
+    const btnFetchProducts = document.getElementById("btnFetchProducts");
+    const btnRecalcCatalog = document.getElementById("btnRecalcCatalog");
+
+    const pendingOrdersBody = document.getElementById("pendingOrdersBody");
+    const deliveriesBody = document.getElementById("deliveriesBody");
+    const productsBody = document.getElementById("productsBody");
+    const statusBanner = document.getElementById("statusBanner");
+    const rawOutput = document.getElementById("rawOutput");
+
+    const sumBaseBs = document.getElementById("sumBaseBs");
+    const sumDiscount = document.getElementById("sumDiscount");
+    const sumFinalBs = document.getElementById("sumFinalBs");
+
+    let cachedProducts = [];
+
+    tokenInput.value = sessionStorage.getItem(TOKEN_STORAGE_KEY) || "";
+    p2pRateInput.value = localStorage.getItem(RATE_STORAGE_KEY) || "";
+
+    tokenInput.addEventListener("change", () => {
+      const val = tokenInput.value.trim();
+      if (val) {
+        sessionStorage.setItem(TOKEN_STORAGE_KEY, val);
+      } else {
+        sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+      }
+    });
+
+    p2pRateInput.addEventListener("input", () => {
+      const val = p2pRateInput.value.trim();
+      if (val && Number(val) > 0) {
+        localStorage.setItem(RATE_STORAGE_KEY, val);
+      }
+      updateCalculatorSummary();
+      renderProducts(cachedProducts);
+    });
+
+    couponInput.addEventListener("input", () => {
+      const normalized = couponInput.value.trim().toUpperCase();
+      if (normalized === "SOKOV77") {
+        applySokov77Checkbox.checked = true;
+      }
+      updateCalculatorSummary();
+      renderProducts(cachedProducts);
+    });
+
+    applySokov77Checkbox.addEventListener("change", () => {
+      if (applySokov77Checkbox.checked && !couponInput.value.trim()) {
+        couponInput.value = "Sokov77";
+      }
+      updateCalculatorSummary();
+      renderProducts(cachedProducts);
+    });
+
+    [marginInput, calcCostInput].forEach((el) => {
+      el.addEventListener("input", () => {
+        updateCalculatorSummary();
+      });
+    });
+
+    btnClearToken.addEventListener("click", () => {
+      tokenInput.value = "";
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+      showBanner("Token limpiado de esta sesion.", "ok");
+    });
+
+    function showBanner(message, type = "ok") {
+      statusBanner.textContent = message;
+      statusBanner.className = `status-banner show ${type}`;
+    }
+
+    function setRawOutput(payload) {
+      rawOutput.textContent = JSON.stringify(payload, null, 2);
+    }
+
+    function getAdminHeaders() {
+      const token = tokenInput.value.trim();
+      if (!token) {
+        throw new Error("Debes ingresar el token de administrador (ADMIN_API_TOKEN).");
+      }
+      sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+      return {
+        "x-admin-token": token,
+        "Content-Type": "application/json",
+      };
+    }
+
+    async function adminRequest(path, options = {}) {
+      const headers = getAdminHeaders();
+      const res = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers: {
+          ...headers,
+          ...(options.headers || {}),
+        },
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.ok === false) {
+        throw new Error(json.error || `Error HTTP ${res.status}`);
+      }
+      return json;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderPendingOrders(orders) {
+      if (!Array.isArray(orders) || orders.length === 0) {
+        pendingOrdersBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-state">
+              No hay pedidos en este estado de pago.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      pendingOrdersBody.innerHTML = orders
+        .map((o) => {
+          const idemKey = escapeHtml(o.idempotency_key);
+          const coRef = o.co_reference_code ? `CO: <code>${escapeHtml(o.co_reference_code)}</code>` : "";
+          const gameSku = `<div><strong>${escapeHtml(o.game || "-")}</strong></div><div style="color: var(--text-muted); font-size: 0.8rem;"><code>${escapeHtml(o.sku || "-")}</code> x${escapeHtml(o.quantity || 1)}</div>`;
+          const playerInfo = `<div>ID: <code>${escapeHtml(o.player_id || "-")}</code></div>${o.server_id ? `<div style="color: var(--text-muted); font-size: 0.8rem;">Srv: ${escapeHtml(o.server_id)}</div>` : ""}`;
+          const priceInfo = `<div><strong>${escapeHtml(o.final_price_bs ? `${o.final_price_bs} Bs` : "-")}</strong></div><div style="color: var(--text-muted); font-size: 0.8rem;">${o.coupon_code ? `Cupon: ${escapeHtml(o.coupon_code)}` : "Sin cupon"}</div>`;
+          const payInfo = `<div>Ref: <code>${escapeHtml(o.payment_reference || "-")}</code></div><div style="color: var(--text-muted); font-size: 0.8rem;">${escapeHtml(o.receipt_notes || "Sin nota de comprobante")}</div>`;
+          const payBadgeClass = o.payment_status === "payment_verified" ? "pill pill-ok" : "pill pill-warn";
+          const alreadySent = Boolean(o.co_order_id);
+
+          return `
+            <tr>
+              <td>
+                <div><code>${idemKey}</code></div>
+                <div style="color: var(--text-muted); font-size: 0.78rem; margin-top: 2px;">${coRef || `Ord: ${escapeHtml(o.status || "-")}`}</div>
+              </td>
+              <td>${gameSku}</td>
+              <td>${playerInfo}</td>
+              <td>${priceInfo}</td>
+              <td>${payInfo}</td>
+              <td>
+                <div><span class="${payBadgeClass}">${escapeHtml(o.payment_status || "-")}</span></div>
+                <div style="color: var(--text-muted); font-size: 0.78rem; margin-top: 3px;">${escapeHtml(o.status || "")}</div>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="btn-primary btn-sm btn-verify-pay"
+                  data-idem-key="${idemKey}"
+                  data-pay-ref="${escapeHtml(o.payment_reference || "")}"
+                  ${alreadySent ? "disabled" : ""}
+                >
+                  ${alreadySent ? "Enviado" : "Validar y enviar"}
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      pendingOrdersBody.querySelectorAll(".btn-verify-pay").forEach((btn) => {
+        btn.addEventListener("click", () =>
+          handleVerifyPayment(btn.dataset.idemKey, btn.dataset.payRef, btn)
+        );
+      });
+    }
+
+    async function fetchPendingOrders() {
+      btnFetchPendingOrders.disabled = true;
+      try {
+        const status = encodeURIComponent(paymentFilterSelect.value);
+        const result = await adminRequest(`/orders?payment_status=${status}`);
+        const orders = result.orders || [];
+        renderPendingOrders(orders);
+        setRawOutput(result);
+        showBanner(`Se cargaron ${orders.length} pedido(s) (${paymentFilterSelect.value}).`, "ok");
+      } catch (err) {
+        showBanner(err.message, "warn");
+      } finally {
+        btnFetchPendingOrders.disabled = false;
+      }
+    }
+
+    async function handleVerifyPayment(idempotencyKey, currentRef, buttonEl) {
+      if (!idempotencyKey) return;
+      const confirmedRef = window.prompt(
+        "Confirma o ajusta la referencia de Pago Movil antes de enviar a Central One:",
+        currentRef || ""
+      );
+      if (confirmedRef === null) return;
+
+      buttonEl.disabled = true;
+      try {
+        const result = await adminRequest(
+          `/orders/${encodeURIComponent(idempotencyKey)}/verify-payment`,
+          {
+            method: "POST",
+            body: JSON.stringify({
+              payment_reference: confirmedRef.trim() || currentRef || null,
+            }),
+          }
+        );
+        setRawOutput(result);
+        showBanner(
+          result.alreadyDispatched
+            ? `El pedido ${idempotencyKey} ya habia sido despachado a Central One.`
+            : `Pago validado y pedido enviado a Central One (${idempotencyKey}).`,
+          "ok"
+        );
+        await fetchPendingOrders();
+      } catch (err) {
+        showBanner(`Error al validar/enviar ${idempotencyKey}: ${err.message}`, "warn");
+        buttonEl.disabled = false;
+      }
+    }
+
+    function computeBsPrice(costUsdRaw) {
+      const costUsd = Number(costUsdRaw);
+      const rateBs = Number(p2pRateInput.value);
+      const marginPercent = Number(marginInput.value);
+      const safeMargin = Number.isFinite(marginPercent) && marginPercent >= 0 ? marginPercent : 0;
+
+      if (!Number.isFinite(costUsd) || costUsd <= 0 || !Number.isFinite(rateBs) || rateBs <= 0) {
+        return null;
+      }
+
+      const baseBs = costUsd * rateBs * (1 + safeMargin / 100);
+      const couponText = couponInput.value.trim().toUpperCase();
+      const discountActive =
+        applySokov77Checkbox.checked || couponText === "SOKOV77";
+      const finalBsRaw = discountActive ? baseBs * (1 - SOKOV77_RATE) : baseBs;
+      const finalBs = Math.ceil(finalBsRaw * 100) / 100;
+
+      return {
+        baseBs: baseBs.toFixed(2),
+        discountActive,
+        discountLabel: discountActive ? "Sokov77 (-2.5%)" : "Sin descuento",
+        finalBs: finalBs.toFixed(2),
+      };
+    }
+
+    function updateCalculatorSummary() {
+      const calc = computeBsPrice(calcCostInput.value);
+      if (!calc) {
+        sumBaseBs.textContent = "-";
+        sumDiscount.textContent = "-";
+        sumFinalBs.textContent = "-";
+        return;
+      }
+      sumBaseBs.textContent = `${calc.baseBs} Bs`;
+      sumDiscount.textContent = calc.discountLabel;
+      sumFinalBs.textContent = `${calc.finalBs} Bs`;
+    }
+
+    function renderProducts(products) {
+      if (!Array.isArray(products) || products.length === 0) {
+        productsBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-state">
+              No hay productos sincronizados en <code>central_one_products</code>.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      productsBody.innerHTML = products
+        .map((p) => {
+          const sku = escapeHtml(p.sku);
+          const prodId = escapeHtml(p.product_id || "-");
+          const name = escapeHtml(p.name || "Sin nombre");
+          const hasPrice = p.reseller_price !== null && p.reseller_price !== undefined;
+          const costText = hasPrice
+            ? `${Number(p.reseller_price).toFixed(4)} ${escapeHtml(p.currency || "USD")}`
+            : "N/A";
+
+          const inCatalog = Boolean(p.in_catalog);
+          const inStock = Boolean(p.in_stock);
+          const stockQty =
+            p.available_stock !== null && p.available_stock !== undefined
+              ? ` (${escapeHtml(p.available_stock)})`
+              : "";
+
+          const availBadge = !inCatalog
+            ? `<span class="pill pill-warn">Fuera catalogo</span>`
+            : inStock
+              ? `<span class="pill pill-ok">En stock${stockQty}</span>`
+              : `<span class="pill pill-warn">Sin stock${stockQty}</span>`;
+
+          const calc = hasPrice ? computeBsPrice(p.reseller_price) : null;
+          const baseText = calc ? `${calc.baseBs} Bs` : "Define tasa P2P";
+          const finalText = calc
+            ? `<strong>${calc.finalBs} Bs</strong> <div style="color: var(--text-muted); font-size: 0.78rem;">${escapeHtml(calc.discountLabel)}</div>`
+            : "-";
+
+          return `
+            <tr>
+              <td>
+                <div><code>${sku}</code></div>
+                <div style="color: var(--text-muted); font-size: 0.78rem;">ID: ${prodId}</div>
+              </td>
+              <td>${name}</td>
+              <td>${costText}</td>
+              <td>${availBadge}</td>
+              <td>${escapeHtml(baseText)}</td>
+              <td>${finalText}</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn-secondary btn-sm btn-use-cost"
+                  data-cost="${hasPrice ? escapeHtml(p.reseller_price) : ""}"
+                  ${hasPrice ? "" : "disabled"}
+                >
+                  Calcular
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      productsBody.querySelectorAll(".btn-use-cost").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!btn.dataset.cost) return;
+          calcCostInput.value = btn.dataset.cost;
+          updateCalculatorSummary();
+          calcCostInput.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
+
+    async function fetchProducts() {
+      btnFetchProducts.disabled = true;
+      try {
+        const result = await adminRequest("/products");
+        cachedProducts = result.products || [];
+        renderProducts(cachedProducts);
+        setRawOutput(result);
+        showBanner(`Catalogo cargado: ${cachedProducts.length} producto(s).`, "ok");
+      } catch (err) {
+        showBanner(err.message, "warn");
+      } finally {
+        btnFetchProducts.disabled = false;
+      }
+    }
+
+    function renderDeliveries(deliveries) {
+      if (!Array.isArray(deliveries) || deliveries.length === 0) {
+        deliveriesBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-state">
+              No se encontraron entregas para el filtro seleccionado.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      deliveriesBody.innerHTML = deliveries
+        .map((d) => {
+          const id = escapeHtml(d.id);
+          const eventName = escapeHtml(d.event);
+          const orderRef = escapeHtml(d.order_reference || "-");
+          const status = escapeHtml(d.status || "-");
+          const attempts = d.attempts ?? 0;
+          const seq = d.sequence ?? "-";
+          const httpCode = d.last_http_status ? `HTTP ${d.last_http_status}` : "";
+          const errText = escapeHtml(d.last_error || "-");
+          const createdAt = escapeHtml(d.created_at || "-");
+
+          return `
+            <tr>
+              <td><code>${id}</code></td>
+              <td>
+                <div><strong>${eventName}</strong></div>
+                <div style="color: var(--text-muted); font-size: 0.8rem;">Ord: ${orderRef}</div>
+              </td>
+              <td><span class="pill">${status}</span></td>
+              <td>
+                <div>Intentos: ${attempts}</div>
+                <div style="color: var(--text-muted); font-size: 0.8rem;">Seq: ${seq}</div>
+              </td>
+              <td>
+                <div>${escapeHtml(httpCode)}</div>
+                <div style="color: var(--text-muted); font-size: 0.8rem;">${errText}</div>
+              </td>
+              <td style="font-size: 0.8rem; color: var(--text-muted);">${createdAt}</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn-primary btn-sm btn-replay"
+                  data-delivery-id="${id}"
+                >
+                  Replay
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      deliveriesBody.querySelectorAll(".btn-replay").forEach((btn) => {
+        btn.addEventListener("click", () => handleReplay(btn.dataset.deliveryId, btn));
+      });
+    }
+
+    async function fetchDeliveries() {
+      btnFetch.disabled = true;
+      try {
+        const status = encodeURIComponent(statusSelect.value);
+        const limit = Math.min(Math.max(Number(limitInput.value) || 20, 1), 100);
+        const result = await adminRequest(`/webhooks/deliveries?status=${status}&limit=${limit}`);
+        const deliveries = result.data?.deliveries || [];
+        renderDeliveries(deliveries);
+        setRawOutput(result);
+        showBanner(`Se cargaron ${deliveries.length} entrega(s) con estado "${statusSelect.value}".`, "ok");
+      } catch (err) {
+        showBanner(err.message, "warn");
+      } finally {
+        btnFetch.disabled = false;
+      }
+    }
+
+    async function handleTestWebhook() {
+      btnTest.disabled = true;
+      try {
+        const result = await adminRequest("/webhooks/test", { method: "POST" });
+        setRawOutput(result);
+        const testId = result.data?.delivery?.id || "creado";
+        showBanner(`Webhook de prueba enviado. Delivery ID: ${testId}`, "ok");
+      } catch (err) {
+        showBanner(err.message, "warn");
+      } finally {
+        btnTest.disabled = false;
+      }
+    }
+
+    async function handleReplay(deliveryId, buttonEl) {
+      if (!deliveryId) return;
+      buttonEl.disabled = true;
+      try {
+        const result = await adminRequest(`/webhooks/deliveries/${encodeURIComponent(deliveryId)}/replay`, {
+          method: "POST",
+        });
+        setRawOutput(result);
+        showBanner(`Replay disparado para ${deliveryId} (estado: ${result.data?.delivery?.status || "pending"}).`, "ok");
+      } catch (err) {
+        showBanner(`Error en replay de ${deliveryId}: ${err.message}`, "warn");
+      } finally {
+        buttonEl.disabled = false;
+      }
+    }
+
+    btnFetch.addEventListener("click", fetchDeliveries);
+    btnTest.addEventListener("click", handleTestWebhook);
+    btnFetchPendingOrders.addEventListener("click", fetchPendingOrders);
+    btnFetchProducts.addEventListener("click", fetchProducts);
+    btnRecalcCatalog.addEventListener("click", () => {
+      updateCalculatorSummary();
+      renderProducts(cachedProducts);
+      showBanner("Precios en Bs recalculados en el panel.", "ok");
+    });
+  </script>
+</body>
+</html>

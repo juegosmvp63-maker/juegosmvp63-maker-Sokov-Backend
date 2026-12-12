@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sokovmcdigital — Recargas de Juegos en Bs</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #16090d;
+      color: #f8ece8;
+      padding: 16px;
+    }
+
+    .catalog-section {
+      max-width: 1140px;
+      margin: 24px auto;
+      padding: 22px;
+      background: #230e15;
+      border: 1px solid #4a1d2c;
+      border-radius: 16px;
+      color: #f8ece8;
+    }
+
+    .catalog-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .catalog-header h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .catalog-header p {
+      margin: 6px 0 0;
+      color: #c9a7a2;
+      font-size: 0.92rem;
+    }
+
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .catalog-controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: #c9a7a2;
+    }
+
+    .catalog-controls input {
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #4a1d2c;
+      background: #16090d;
+      color: #f8ece8;
+      font-size: 0.9rem;
+      min-width: 130px;
+    }
+
+    .catalog-controls button {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #4a1d2c;
+      background: #2c121b;
+      color: #f8ece8;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .catalog-controls button:hover {
+      background: #3a1724;
+    }
+
+    #applySokov77Btn {
+      background: #d9385a;
+      border-color: #d9385a;
+      color: #fff;
+    }
+
+    #applySokov77Btn:hover {
+      background: #b82948;
+    }
+
+    .game-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #4a1d2c;
+      background: #16090d;
+      color: #d8b8b3;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #d9385a;
+      border-color: #d9385a;
+      color: #fff;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      background: #2c121b;
+      border: 1px solid #4a1d2c;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .product-card.unavailable {
+      opacity: 0.65;
+    }
+
+    .product-game {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #ff9cb0;
+      background: rgba(217, 56, 90, 0.16);
+      border: 1px solid #5c2336;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .product-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .product-sku {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #c9a7a2;
+    }
+
+    .product-sku code {
+      background: #16090d;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #ffd0da;
+    }
+
+    .product-price {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .product-price strong {
+      font-size: 1.22rem;
+      color: #fff;
+    }
+
+    .coupon-tag {
+      font-size: 0.78rem;
+      color: #7be0b4;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-buy {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: none;
+      background: #d9385a;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-buy:hover {
+      background: #b82948;
+    }
+
+    .btn-wa-secondary {
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #5c2336;
+      background: #16090d;
+      color: #f8ece8;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .stock-out {
+      font-size: 0.85rem;
+      color: #f5be6c;
+      font-weight: 600;
+    }
+
+    .order-modal[hidden] {
+      display: none;
+    }
+
+    .order-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 4, 6, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .order-modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      background: #230e15;
+      border: 1px solid #5c2336;
+      border-radius: 16px;
+      padding: 22px;
+      color: #f8ece8;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    #closeOrderModalBtn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #16090d;
+      color: #f8ece8;
+      border: 1px solid #4a1d2c;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+    }
+
+    .modal-subtitle {
+      color: #c9a7a2;
+      font-size: 0.88rem;
+      margin: 6px 0 16px;
+    }
+
+    #orderForm {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #orderForm label {
+      font-size: 0.82rem;
+      color: #c9a7a2;
+    }
+
+    #orderForm input {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #4a1d2c;
+      background: #16090d;
+      color: #f8ece8;
+      font-size: 0.92rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    #submitOrderBtn {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #d9385a;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #modalWhatsappFallback {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #5c2336;
+      background: #16090d;
+      color: #f8ece8;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .order-result {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      border: 1px solid #4a1d2c;
+    }
+
+    .order-result.success {
+      background: rgba(46, 160, 115, 0.16);
+      color: #9ce8c7;
+    }
+
+    .order-result.error {
+      background: rgba(217, 56, 90, 0.18);
+      color: #ffb3c2;
+    }
+
+    .order-result.pending {
+      background: rgba(224, 152, 60, 0.16);
+      color: #f7ca83;
+    }
+
+    .empty-msg,
+    .loading-msg,
+    .error-msg {
+      grid-column: 1 / -1;
+      color: #c9a7a2;
+      padding: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <section id="catalogo-sokov" class="catalog-section">
+    <div class="catalog-header">
+      <div>
+        <h2>Catálogo en Bs — sokovmcdigital</h2>
+        <p id="rateInfo">Cargando tasa Binance P2P...</p>
+      </div>
+
+      <div class="catalog-controls">
+        <label>
+          Tasa P2P (Bs/USD)
+          <input type="number" id="p2pRateInput" step="0.01" min="0.01" placeholder="Auto / Manual" />
+        </label>
+
+        <label>
+          Cupón
+          <input type="text" id="couponInput" placeholder="Sokov77" />
+        </label>
+
+        <button type="button" id="applySokov77Btn">Aplicar Sokov77 (-2.5%)</button>
+        <button type="button" id="reloadCatalogBtn">Actualizar</button>
+      </div>
+    </div>
+
+    <div id="gameTabs" class="game-tabs" role="tablist"></div>
+    <div id="catalogGrid" class="catalog-grid"></div>
+  </section>
+
+  <div id="orderModal" class="order-modal" hidden>
+    <div class="order-modal-box">
+      <button type="button" id="closeOrderModalBtn" aria-label="Cerrar">✕</button>
+      <h3 id="modalTitle">Completar recarga</h3>
+      <p id="modalSubtitle" class="modal-subtitle"></p>
+
+      <form id="orderForm">
+        <label for="playerIdInput">ID de jugador (<code>player_id</code>)</label>
+        <input type="text" id="playerIdInput" name="player_id" required placeholder="Ej. 123456789" />
+
+        <label for="serverIdInput">ID de servidor / zona (opcional)</label>
+        <input type="text" id="serverIdInput" name="server_id" placeholder="Ej. 1234 (si aplica)" />
+
+        <label for="quantityInput">Cantidad</label>
+        <input type="number" id="quantityInput" name="quantity" min="1" max="20" value="1" required />
+
+        <label for="paymentRefInput">Referencia de Pago Móvil</label>
+        <input type="text" id="paymentRefInput" name="payment_reference" required placeholder="Ej. 00123456" />
+
+        <label for="receiptNotesInput">Comprobante / banco emisor (opcional)</label>
+        <input type="text" id="receiptNotesInput" name="receipt_notes" placeholder="Ej. Banesco / monto exacto" />
+
+        <div class="modal-actions">
+          <button type="submit" id="submitOrderBtn">Registrar pedido y comprobante</button>
+          <a id="modalWhatsappFallback" href="#" target="_blank" rel="noopener">WhatsApp 04128043503</a>
+        </div>
+      </form>
+
+      <div id="orderResultBox" class="order-result" hidden></div>
+    </div>
+  </div>
+
+  <script>
+    const STORE_GAMES = [
+      "Todos",
+      "Free Fire",
+      "Blood Strike",
+      "PUBG Mobile",
+      "Arena Breakout",
+      "Mobile Legends",
+    ];
+    const WHATSAPP_NUMBER = "584128043503";
+
+    const gameTabsEl = document.getElementById("gameTabs");
+    const catalogGridEl = document.getElementById("catalogGrid");
+    const rateInfoEl = document.getElementById("rateInfo");
+    const p2pRateInput = document.getElementById("p2pRateInput");
+    const couponInput = document.getElementById("couponInput");
+    const applySokov77Btn = document.getElementById("applySokov77Btn");
+    const reloadCatalogBtn = document.getElementById("reloadCatalogBtn");
+
+    const orderModal = document.getElementById("orderModal");
+    const closeOrderModalBtn = document.getElementById("closeOrderModalBtn");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const orderForm = document.getElementById("orderForm");
+    const playerIdInput = document.getElementById("playerIdInput");
+    const serverIdInput = document.getElementById("serverIdInput");
+    const quantityInput = document.getElementById("quantityInput");
+    const paymentRefInput = document.getElementById("paymentRefInput");
+    const receiptNotesInput = document.getElementById("receiptNotesInput");
+    const submitOrderBtn = document.getElementById("submitOrderBtn");
+    const modalWhatsappFallback = document.getElementById("modalWhatsappFallback");
+    const orderResultBox = document.getElementById("orderResultBox");
+
+    let selectedGame = "Todos";
+    let currentItems = [];
+    let activeProduct = null;
+    let activeIdempotencyKey = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function buildWhatsappUrl(text) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderTabs() {
+      gameTabsEl.innerHTML = STORE_GAMES.map((game) => {
+        const active = game === selectedGame ? "active" : "";
+        return `<button type="button" class="tab-btn ${active}" data-game="${escapeHtml(game)}">${escapeHtml(game)}</button>`;
+      }).join("");
+
+      gameTabsEl.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedGame = btn.dataset.game;
+          renderTabs();
+          renderCards();
+        });
+      });
+    }
+
+    function bindCardOrderButtons() {
+      catalogGridEl.querySelectorAll(".btn-order-api").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sku = btn.dataset.sku;
+          const found = currentItems.find((i) => i.sku === sku);
+          if (found) openOrderModal(found);
+        });
+      });
+    }
+
+    function renderCards() {
+      const filtered =
+        selectedGame === "Todos"
+          ? currentItems
+          : currentItems.filter((item) => item.game === selectedGame);
+
+      if (!filtered.length) {
+        catalogGridEl.innerHTML = `<p class="empty-msg">No hay recargas disponibles en ${escapeHtml(selectedGame)} por el momento.</p>`;
+        return;
+      }
+
+      catalogGridEl.innerHTML = filtered
+        .map((item) => {
+          const available = Boolean(item.in_catalog && item.in_stock);
+          const priceBs = item.pricing?.finalPriceBs
+            ? `${escapeHtml(item.pricing.finalPriceBs)} Bs`
+            : "Consultar tasa";
+          const couponTag = item.pricing?.couponApplied
+            ? `<span class="coupon-tag">Cupón ${escapeHtml(item.pricing.couponApplied)} (-2.5%)</span>`
+            : "";
+
+          const waMessage = `Hola sokovmcdigital, quiero recargar *${item.name}* (${item.game}, SKU: ${item.sku}) por *${priceBs}*` +
+            (item.pricing?.couponApplied ? ` usando cupón ${item.pricing.couponApplied}` : "") +
+            ".";
+          const waUrl = buildWhatsappUrl(waMessage);
+
+          return `
+            <article class="product-card ${available ? "" : "unavailable"}">
+              <div class="product-game">${escapeHtml(item.game)}</div>
+              <h3>${escapeHtml(item.name)}</h3>
+              <p class="product-sku">SKU: <code>${escapeHtml(item.sku)}</code></p>
+              <div class="product-price">
+                <strong>${priceBs}</strong>
+                ${couponTag}
+              </div>
+              <div class="product-actions">
+                ${
+                  available
+                    ? `
+                        <button type="button" class="btn-buy btn-order-api" data-sku="${escapeHtml(item.sku)}">
+                          Comprar (${priceBs})
+                        </button>
+                        <a class="btn-wa-secondary" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
+                      `
+                    : `<span class="stock-out">Agotado</span>`
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      bindCardOrderButtons();
+    }
+
+    function openOrderModal(item) {
+      activeProduct = item;
+      activeIdempotencyKey = `sokov-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
+
+      const priceBs = item.pricing?.finalPriceBs ? `${item.pricing.finalPriceBs} Bs` : "Consultar";
+      modalTitle.textContent = `${item.name} (${item.game})`;
+      modalSubtitle.textContent = `SKU: ${item.sku} — Total: ${priceBs}${
+        item.pricing?.couponApplied ? ` (${item.pricing.couponApplied} -2.5%)` : ""
+      }`;
+
+      playerIdInput.value = "";
+      serverIdInput.value = "";
+      quantityInput.value = "1";
+      paymentRefInput.value = "";
+      receiptNotesInput.value = "";
+      orderResultBox.hidden = true;
+      orderResultBox.innerHTML = "";
+      submitOrderBtn.disabled = false;
+
+      modalWhatsappFallback.href = buildWhatsappUrl(
+        `Hola sokovmcdigital, quiero pedir *${item.name}* (${item.game}, SKU: ${item.sku}) por *${priceBs}*.`
+      );
+
+      orderModal.hidden = false;
+      playerIdInput.focus();
+    }
+
+    function closeOrderModal() {
+      orderModal.hidden = true;
+      activeProduct = null;
+      activeIdempotencyKey = null;
+    }
+
+    closeOrderModalBtn.addEventListener("click", closeOrderModal);
+    orderModal.addEventListener("click", (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeProduct || !activeIdempotencyKey) return;
+
+      const playerId = playerIdInput.value.trim();
+      const serverId = serverIdInput.value.trim() || null;
+      const quantity = Math.max(1, Number(quantityInput.value) || 1);
+      const paymentReference = paymentRefInput.value.trim() || null;
+      const receiptNotes = receiptNotesInput.value.trim() || null;
+
+      if (!playerId) return;
+
+      submitOrderBtn.disabled = true;
+      orderResultBox.hidden = false;
+      orderResultBox.className = "order-result pending";
+      orderResultBox.innerHTML = `Registrando pedido (clave <code>${escapeHtml(activeIdempotencyKey)}</code>)...`;
+
+      try {
+        const response = await fetch("/api/orders", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Idempotency-Key": activeIdempotencyKey,
+          },
+          body: JSON.stringify({
+            game: activeProduct.game,
+            sku: activeProduct.sku,
+            player_id: playerId,
+            server_id: serverId,
+            quantity,
+            final_price_bs: activeProduct.pricing?.finalPriceBs ?? null,
+            coupon_code: activeProduct.pricing?.couponApplied ?? null,
+            payment_reference: paymentReference,
+            receipt_notes: receiptNotes,
+          }),
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok) {
+          throw new Error(data.error || `Error HTTP ${response.status}`);
+        }
+
+        const ord = data.order || {};
+        const priceLabel = activeProduct.pricing?.finalPriceBs
+          ? `${activeProduct.pricing.finalPriceBs} Bs`
+          : "N/A";
+
+        const waConfirmUrl = buildWhatsappUrl(
+          `Hola sokovmcdigital, registré el pedido *${ord.idempotencyKey}* ` +
+            `(${activeProduct.game} - ${activeProduct.name}, Player ID: ${playerId}, ` +
+            `Ref Pago Móvil: ${paymentReference || "N/A"}, Total: ${priceLabel}).`
+        );
+
+        orderResultBox.className = "order-result success";
+        orderResultBox.innerHTML = `
+          <p><strong>Pedido registrado en espera de validación de Pago Móvil</strong></p>
+          <p>Clave: <code>${escapeHtml(ord.idempotencyKey)}</code> | Ref: <code>${escapeHtml(paymentReference || "-")}</code></p>
+          <p>El despacho a Central One se ejecuta tras verificar el Pago Móvil y el comprobante.</p>
+          <a href="${waConfirmUrl}" target="_blank" rel="noopener">Enviar comprobante por WhatsApp (04128043503)</a>
+        `;
+      } catch (err) {
+        submitOrderBtn.disabled = false;
+        orderResultBox.className = "order-result error";
+        orderResultBox.innerHTML = `
+          <p><strong>No se pudo registrar el pedido:</strong> ${escapeHtml(err.message)}</p>
+          <p>Puedes reintentar conservando tu <code>Idempotency-Key</code> o escribir al WhatsApp <strong>04128043503</strong>.</p>
+        `;
+      }
+    });
+
+    async function loadCatalog() {
+      const params = new URLSearchParams();
+      const manualRate = Number(p2pRateInput.value);
+      const coupon = couponInput.value.trim();
+
+      if (Number.isFinite(manualRate) && manualRate > 0) {
+        params.set("rate_bs", String(manualRate));
+      }
+      if (coupon) {
+        params.set("coupon", coupon);
+      }
+
+      const queryString = params.toString();
+      const url = queryString ? `/api/catalog?${queryString}` : "/api/catalog";
+
+      catalogGridEl.innerHTML = `<p class="loading-msg">Actualizando precios en Bs...</p>`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "No se pudo cargar el catalogo");
+        }
+
+        currentItems = Array.isArray(data.items) ? data.items : [];
+        const activeRate = data.rate_bs ? `${data.rate_bs} Bs/USD` : "no configurada";
+        const activeCoupon = data.coupon_applied
+          ? ` | Descuento ${data.coupon_applied} (-2.5%) activo`
+          : "";
+
+        rateInfoEl.textContent = `Referencia Binance P2P: ${activeRate}${activeCoupon}`;
+        renderTabs();
+        renderCards();
+      } catch (err) {
+        catalogGridEl.innerHTML = `<p class="error-msg">${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    applySokov77Btn.addEventListener("click", () => {
+      couponInput.value = "Sokov77";
+      loadCatalog();
+    });
+
+    reloadCatalogBtn.addEventListener("click", loadCatalog);
+    p2pRateInput.addEventListener("change", loadCatalog);
+    couponInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        loadCatalog();
+      }
+    });
+
+    renderTabs();
+    loadCatalog();
+  </script>
+</body>
+</html>
