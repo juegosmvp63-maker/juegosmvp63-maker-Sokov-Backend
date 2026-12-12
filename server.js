@@ -12,7 +12,7 @@ app.get("/health", (req, res) => {
   res.status(200).json({
     status: "ok",
     service: "sokovmcdigital",
-    version: "1797048946"
+    version: "1797055000"
   });
 });
 
