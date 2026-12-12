@@ -15,13 +15,14 @@ const publicDir = path.join(__dirname, "Public");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
+const startedAt = Date.now();
 
 const GAMES = [
   "Free Fire",
   "Blood Strike",
+  "Mobile Legends",
   "PUBG Mobile",
   "Arena Breakout",
-  "Mobile Legends",
 ];
 
 function detectGameFromProduct(row) {
@@ -60,6 +61,7 @@ app.get("/api/health", async (_req, res) => {
     res.status(200).json({
       ok: true,
       service: "sokovmcdigital",
+      uptime_seconds: Math.floor((Date.now() - startedAt) / 1000),
       timestamp: new Date().toISOString(),
     });
   } catch (err) {

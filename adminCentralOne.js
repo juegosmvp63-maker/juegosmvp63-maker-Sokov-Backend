@@ -2,6 +2,22 @@ import express from "express";
 import { centralOneApi } from "./centralOne.js";
 import { verifyPaymentAndDispatchOrder } from "./orders.js";
 
+function mapAdminOrderStatus(row) {
+  if (row.status === "rejected" || row.payment_status === "rejected") {
+    return "rejected";
+  }
+  if (
+    row.co_order_id ||
+    row.payment_status === "payment_verified" ||
+    row.status === "completed" ||
+    row.status === "confirmed" ||
+    row.status === "partially_completed"
+  ) {
+    return "approved";
+  }
+  return "pending";
+}
+
 export function mountAdminCentralOneRoutes(app, pool) {
   const router = express.Router();
 
@@ -68,7 +84,7 @@ export function mountAdminCentralOneRoutes(app, pool) {
 
   router.get("/orders", async (req, res) => {
     try {
-      const paymentStatus = req.query.payment_status || "awaiting_payment";
+      const paymentStatus = req.query.payment_status || "all";
       const { rows } = await pool.query(
         `SELECT id, local_order_ref, idempotency_key, co_order_id, co_reference_code,
                 game, sku, player_id, server_id, quantity, final_price_bs, coupon_code,
@@ -76,10 +92,23 @@ export function mountAdminCentralOneRoutes(app, pool) {
          FROM central_one_orders
          WHERE ($1 = 'all' OR payment_status = $1)
          ORDER BY id DESC
-         LIMIT 50`,
+         LIMIT 100`,
         [paymentStatus]
       );
-      res.json({ ok: true, orders: rows });
+
+      const enriched = rows.map((row) => ({
+        ...row,
+        admin_status: mapAdminOrderStatus(row),
+      }));
+
+      const counts = {
+        total: enriched.length,
+        pending: enriched.filter((r) => r.admin_status === "pending").length,
+        approved: enriched.filter((r) => r.admin_status === "approved").length,
+        rejected: enriched.filter((r) => r.admin_status === "rejected").length,
+      };
+
+      res.json({ ok: true, orders: enriched, counts });
     } catch (err) {
       res.status(500).json({ ok: false, error: err.message });
     }
@@ -98,6 +127,35 @@ export function mountAdminCentralOneRoutes(app, pool) {
       res.json({ ok: true, ...result });
     } catch (err) {
       res.status(err.status || 400).json({ ok: false, error: err.message });
+    }
+  });
+
+  router.post("/orders/:idempotencyKey/reject", async (req, res) => {
+    try {
+      const { idempotencyKey } = req.params;
+      const reason = String(req.body?.reason || "Pago no verificado").trim();
+
+      const { rows } = await pool.query(
+        `UPDATE central_one_orders
+         SET payment_status = 'rejected',
+             status = 'rejected',
+             receipt_notes = CASE
+               WHEN receipt_notes IS NULL OR receipt_notes = '' THEN $2
+               ELSE receipt_notes || ' | Rechazo: ' || $2
+             END,
+             updated_at = NOW()
+         WHERE idempotency_key = $1
+         RETURNING *`,
+        [idempotencyKey, reason]
+      );
+
+      if (!rows.length) {
+        return res.status(404).json({ ok: false, error: "Pedido no encontrado" });
+      }
+
+      res.json({ ok: true, order: { ...rows[0], admin_status: "rejected" } });
+    } catch (err) {
+      res.status(400).json({ ok: false, error: err.message });
     }
   });
 
