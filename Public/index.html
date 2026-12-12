@@ -3,705 +3,1593 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>sokovmcdigital — Recargas de Juegos en Bs</title>
+  <title>sokovmcdigital — Recargas con tu ID</title>
   <style>
+    :root {
+      --bg-night: #12060a;
+      --bg-crimson: #220b13;
+      --bg-card: #2c0f19;
+      --bg-card-hover: #381421;
+      --border-soft: rgba(244, 114, 150, 0.24);
+      --border-strong: rgba(244, 114, 150, 0.52);
+      --text-main: #fff5f7;
+      --text-muted: #d6adb7;
+      --accent-rose: #e11d48;
+      --accent-rose-2: #be123c;
+      --accent-gold: #f59e0b;
+      --ok-text: #86efac;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --err-text: #fda4af;
+      --err-bg: rgba(225, 29, 72, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #16090d;
-      color: #f8ece8;
-      padding: 16px;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(225, 29, 72, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 15% 25%, rgba(190, 24, 93, 0.18) 0%, transparent 50%),
+        linear-gradient(180deg, #1a080f 0%, var(--bg-night) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 92px;
     }
 
-    .catalog-section {
-      max-width: 1140px;
-      margin: 24px auto;
-      padding: 22px;
-      background: #230e15;
-      border: 1px solid #4a1d2c;
-      border-radius: 16px;
-      color: #f8ece8;
-    }
-
-    .catalog-header {
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .catalog-header h2 {
-      margin: 0;
-      font-size: 1.35rem;
-    }
-
-    .catalog-header p {
-      margin: 6px 0 0;
-      color: #c9a7a2;
-      font-size: 0.92rem;
-    }
-
-    .catalog-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
       gap: 10px;
+      padding: 12px 16px;
+      background: rgba(22, 8, 13, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
     }
 
-    .catalog-controls label {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #be123c, #e11d48, #f59e0b);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(225, 29, 72, 0.35);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #fda4af;
+      letter-spacing: 0.4px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rate-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .rate-pill input {
+      width: 64px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0;
+      text-align: right;
+    }
+
+    .rate-pill input:focus {
+      outline: none;
+    }
+
+    .btn-admin-link {
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 0.8rem;
-      color: #c9a7a2;
-    }
-
-    .catalog-controls input {
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid #4a1d2c;
-      background: #16090d;
-      color: #f8ece8;
-      font-size: 0.9rem;
-      min-width: 130px;
-    }
-
-    .catalog-controls button {
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid #4a1d2c;
-      background: #2c121b;
-      color: #f8ece8;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .catalog-controls button:hover {
-      background: #3a1724;
-    }
-
-    #applySokov77Btn {
-      background: #d9385a;
-      border-color: #d9385a;
-      color: #fff;
-    }
-
-    #applySokov77Btn:hover {
-      background: #b82948;
-    }
-
-    .game-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .tab-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid #4a1d2c;
-      background: #16090d;
-      color: #d8b8b3;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: #d9385a;
-      border-color: #d9385a;
-      color: #fff;
-    }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 16px;
     }
 
-    .product-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      background: #2c121b;
-      border: 1px solid #4a1d2c;
-      border-radius: 14px;
-      padding: 16px;
+    .hero-card {
+      border-radius: 20px;
+      padding: 18px;
+      background:
+        linear-gradient(135deg, rgba(225, 29, 72, 0.32) 0%, rgba(44, 15, 25, 0.94) 58%, rgba(20, 7, 12, 0.98) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
-    .product-card.unavailable {
-      opacity: 0.65;
-    }
-
-    .product-game {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 0.76rem;
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: #ff9cb0;
-      background: rgba(217, 56, 90, 0.16);
-      border: 1px solid #5c2336;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fecdd3;
+      background: rgba(225, 29, 72, 0.25);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.15;
+    }
+
+    .hero-card p {
+      margin: 6px 0 14px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.82rem;
+    }
+
+    .hero-stats strong {
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .hero-badge-today {
+      color: #86efac;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.14);
       padding: 3px 9px;
       border-radius: 999px;
     }
 
-    .product-card h3 {
+    .section-card {
+      background: var(--bg-crimson);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
     }
 
-    .product-sku {
-      margin: 0;
-      font-size: 0.82rem;
-      color: #c9a7a2;
+    .section-head span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
-    .product-sku code {
-      background: #16090d;
-      padding: 2px 6px;
-      border-radius: 5px;
-      color: #ffd0da;
+    .games-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
     }
 
-    .product-price {
+    .game-tile {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-    }
-
-    .product-price strong {
-      font-size: 1.22rem;
-      color: #fff;
-    }
-
-    .coupon-tag {
-      font-size: 0.78rem;
-      color: #7be0b4;
-    }
-
-    .product-actions {
-      display: flex;
-      gap: 8px;
       align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
-    .btn-buy {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: none;
-      background: #d9385a;
+    .game-tile:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .game-tile.active {
+      background: linear-gradient(160deg, rgba(225, 29, 72, 0.35), var(--bg-card));
+      border-color: #fb7185;
+      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.35);
+    }
+
+    .game-chip-tag {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #e11d48;
       color: #fff;
-      font-weight: 600;
+    }
+
+    .game-chip-tag.bonus {
+      background: #d97706;
+    }
+
+    .game-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fecdd3;
+    }
+
+    .game-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .selected-game-banner {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(18, 6, 10, 0.72);
+      border: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .selected-game-banner strong {
+      color: #fff;
+    }
+
+    .step-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      color: #fff;
+      font-weight: 800;
       font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .step-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .last-id-chip {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px dashed rgba(251, 113, 133, 0.5);
+      color: #ffe4e6;
+      font-size: 0.8rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #14060b;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #fb7185;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-verify {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: rgba(225, 29, 72, 0.24);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
-    .btn-buy:hover {
-      background: #b82948;
+    .btn-verify:hover {
+      background: rgba(225, 29, 72, 0.38);
     }
 
-    .btn-wa-secondary {
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid #5c2336;
-      background: #16090d;
-      color: #f8ece8;
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    .stock-out {
-      font-size: 0.85rem;
-      color: #f5be6c;
-      font-weight: 600;
-    }
-
-    .order-modal[hidden] {
+    .id-verified-msg {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--ok-text);
       display: none;
     }
 
-    .order-modal {
+    .id-verified-msg.show {
+      display: block;
+    }
+
+    .subtabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      background: #14060b;
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+    }
+
+    .subtab-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      color: #fff;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pkg-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      padding: 12px 8px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .pkg-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .pkg-card.selected {
+      border-color: #fb7185;
+      background: linear-gradient(160deg, rgba(225, 29, 72, 0.34), var(--bg-card));
+      box-shadow: 0 0 0 1px #fb7185;
+    }
+
+    .pkg-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #e11d48;
+      color: #fff;
+    }
+
+    .pkg-badge.max {
+      background: #d97706;
+    }
+
+    .pkg-gem {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fecdd3;
+      margin-bottom: 2px;
+    }
+
+    .pkg-amount {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .pkg-bonus {
+      font-size: 0.72rem;
+      color: #fda4af;
+    }
+
+    .pkg-price {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .coupon-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-apply-coupon {
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: rgba(225, 29, 72, 0.25);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pm-box {
+      border-radius: 14px;
+      padding: 12px;
+      background: #14060b;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      margin-bottom: 12px;
+    }
+
+    .pm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pm-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fecdd3;
+    }
+
+    .pm-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(225, 29, 72, 0.25);
+      color: #fda4af;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .pm-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .pm-details strong {
+      color: #fff;
+    }
+
+    .submit-order-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+    }
+
+    .submit-order-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .result-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      display: none;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-box.ok {
+      background: var(--ok-bg);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      color: var(--ok-text);
+    }
+
+    .result-box.err {
+      background: var(--err-bg);
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      color: var(--err-text);
+    }
+
+    .result-box a {
+      display: inline-block;
+      margin-top: 8px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .feature-tile {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+    }
+
+    .feature-tile strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+
+    .feature-tile span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .redeem-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-check-code {
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--border-soft);
+      padding: 11px 0;
+    }
+
+    .faq-item:first-of-type {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .sticky-checkout-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: rgba(20, 7, 12, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .sticky-summary {
+      min-width: 0;
+    }
+
+    .sticky-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .sticky-value {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sticky-buy-btn {
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .fab-support {
+      position: fixed;
+      right: 16px;
+      bottom: 72px;
+      z-index: 50;
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.45);
+    }
+
+    .support-modal[hidden] {
+      display: none;
+    }
+
+    .support-modal {
       position: fixed;
       inset: 0;
-      background: rgba(10, 4, 6, 0.78);
+      z-index: 80;
+      background: rgba(8, 3, 5, 0.8);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 999;
     }
 
-    .order-modal-box {
+    .support-box {
       position: relative;
       width: 100%;
-      max-width: 450px;
-      background: #230e15;
-      border: 1px solid #5c2336;
-      border-radius: 16px;
-      padding: 22px;
-      color: #f8ece8;
-      max-height: 92vh;
-      overflow-y: auto;
+      max-width: 440px;
+      background: var(--bg-crimson);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px;
     }
 
-    #closeOrderModalBtn {
+    .support-close {
       position: absolute;
       top: 14px;
       right: 14px;
-      background: #16090d;
-      color: #f8ece8;
-      border: 1px solid #4a1d2c;
-      border-radius: 8px;
       width: 32px;
       height: 32px;
-      cursor: pointer;
-    }
-
-    .modal-subtitle {
-      color: #c9a7a2;
-      font-size: 0.88rem;
-      margin: 6px 0 16px;
-    }
-
-    #orderForm {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    #orderForm label {
-      font-size: 0.82rem;
-      color: #c9a7a2;
-    }
-
-    #orderForm input {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #4a1d2c;
-      background: #16090d;
-      color: #f8ece8;
-      font-size: 0.92rem;
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    #submitOrderBtn {
-      flex: 1;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: none;
-      background: #d9385a;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: #14060b;
       color: #fff;
-      font-weight: 600;
       cursor: pointer;
     }
 
-    #modalWhatsappFallback {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #5c2336;
-      background: #16090d;
-      color: #f8ece8;
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
+    .support-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .order-result {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      border: 1px solid #4a1d2c;
+    .support-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    .order-result.success {
-      background: rgba(46, 160, 115, 0.16);
-      color: #9ce8c7;
+    .btn-cancel-sup {
+      flex: 1;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #14060b;
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .order-result.error {
-      background: rgba(217, 56, 90, 0.18);
-      color: #ffb3c2;
-    }
-
-    .order-result.pending {
-      background: rgba(224, 152, 60, 0.16);
-      color: #f7ca83;
-    }
-
-    .empty-msg,
-    .loading-msg,
-    .error-msg {
-      grid-column: 1 / -1;
-      color: #c9a7a2;
-      padding: 12px 0;
+    .btn-send-wa {
+      flex: 1.4;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <section id="catalogo-sokov" class="catalog-section">
-    <div class="catalog-header">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">SM</div>
       <div>
-        <h2>Catálogo en Bs — sokovmcdigital</h2>
-        <p id="rateInfo">Cargando tasa Binance P2P...</p>
-      </div>
-
-      <div class="catalog-controls">
-        <label>
-          Tasa P2P (Bs/USD)
-          <input type="number" id="p2pRateInput" step="0.01" min="0.01" placeholder="Auto / Manual" />
-        </label>
-
-        <label>
-          Cupón
-          <input type="text" id="couponInput" placeholder="Sokov77" />
-        </label>
-
-        <button type="button" id="applySokov77Btn">Aplicar Sokov77 (-2.5%)</button>
-        <button type="button" id="reloadCatalogBtn">Actualizar</button>
+        <div class="brand-title">sokovmcdigital</div>
+        <div class="brand-sub">RECARGAS • KURUMI STYLE</div>
       </div>
     </div>
 
-    <div id="gameTabs" class="game-tabs" role="tablist"></div>
-    <div id="catalogGrid" class="catalog-grid"></div>
-  </section>
+    <div class="topbar-controls">
+      <label class="rate-pill" title="Tasa P2P Bs/USD">
+        <span>VE • Bs</span>
+        <input type="number" id="topbarRateInput" step="0.01" min="0.01" placeholder="50.00" />
+      </label>
+      <a class="btn-admin-link" href="/admin">Admin</a>
+    </div>
+  </header>
 
-  <div id="orderModal" class="order-modal" hidden>
-    <div class="order-modal-box">
-      <button type="button" id="closeOrderModalBtn" aria-label="Cerrar">✕</button>
-      <h3 id="modalTitle">Completar recarga</h3>
-      <p id="modalSubtitle" class="modal-subtitle"></p>
-
-      <form id="orderForm">
-        <label for="playerIdInput">ID de jugador (<code>player_id</code>)</label>
-        <input type="text" id="playerIdInput" name="player_id" required placeholder="Ej. 123456789" />
-
-        <label for="serverIdInput">ID de servidor / zona (opcional)</label>
-        <input type="text" id="serverIdInput" name="server_id" placeholder="Ej. 1234 (si aplica)" />
-
-        <label for="quantityInput">Cantidad</label>
-        <input type="number" id="quantityInput" name="quantity" min="1" max="20" value="1" required />
-
-        <label for="paymentRefInput">Referencia de Pago Móvil</label>
-        <input type="text" id="paymentRefInput" name="payment_reference" required placeholder="Ej. 00123456" />
-
-        <label for="receiptNotesInput">Comprobante / banco emisor (opcional)</label>
-        <input type="text" id="receiptNotesInput" name="receipt_notes" placeholder="Ej. Banesco / monto exacto" />
-
-        <div class="modal-actions">
-          <button type="submit" id="submitOrderBtn">Registrar pedido y comprobante</button>
-          <a id="modalWhatsappFallback" href="#" target="_blank" rel="noopener">WhatsApp 04128043503</a>
+  <main class="app-shell">
+    <section class="hero-card">
+      <div class="hero-tag">RECARGA AL INSTANTE • SOKOVMCDIGITAL</div>
+      <h1 id="heroTitle">Free Fire</h1>
+      <p id="heroSubtitle">Recargue diamantes con su ID y Pago Móvil</p>
+      <div class="hero-stats">
+        <div>
+          <strong>32.902 recargas</strong>
+          <span style="color: var(--text-muted);"> entregadas</span>
         </div>
-      </form>
+        <span class="hero-badge-today">+19 hoy</span>
+      </div>
+    </section>
 
-      <div id="orderResultBox" class="order-result" hidden></div>
+    <section class="section-card">
+      <div class="section-head">
+        <h2>Elija su juego</h2>
+        <span>5 juegos</span>
+      </div>
+
+      <div id="gamesRow" class="games-row"></div>
+
+      <div class="selected-game-banner">
+        <div>
+          <strong id="bannerGameName">Free Fire</strong>
+          <div>Pago 100% seguro • Entrega rápida</div>
+        </div>
+        <span id="bannerCouponStatus" style="color: #fda4af; font-weight: 700;">Sokov77 (-2.5%)</span>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="step-badge-row">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Ingrese su ID</div>
+          <div class="step-desc">Lo encuentra en su perfil dentro del juego</div>
+        </div>
+      </div>
+
+      <button type="button" id="useLastIdBtn" class="last-id-chip">
+        <span>Usar último ID: <strong id="lastIdText">9419714061 • ꧁༺M༻꧂ L-MC★</strong></span>
+        <span>Usar</span>
+      </button>
+
+      <label for="playerIdInput">ID de jugador</label>
+      <input type="text" id="playerIdInput" placeholder="Ej: 123456789" />
+
+      <div class="field-row-2">
+        <div>
+          <label for="serverIdInput">Servidor / Zona (opcional)</label>
+          <input type="text" id="serverIdInput" placeholder="Ej: 1234" />
+        </div>
+        <div>
+          <label for="whatsappInput">Su WhatsApp</label>
+          <input type="text" id="whatsappInput" value="04128043503" />
+        </div>
+      </div>
+
+      <button type="button" id="verifyIdBtn" class="btn-verify">Verificar ID</button>
+      <div id="idVerifiedMsg" class="id-verified-msg">ID verificado para recarga directa.</div>
+    </section>
+
+    <section class="section-card">
+      <div class="step-badge-row">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Elija su recarga</div>
+          <div id="pkgCategoryLabel" class="step-desc">Diamantes</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" data-tab="main">Paquetes</button>
+        <button type="button" class="subtab-btn" data-tab="passes">Pases / Especiales</button>
+      </div>
+
+      <div id="packagesGrid" class="packages-grid"></div>
+    </section>
+
+    <section class="section-card">
+      <div class="step-badge-row">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Pague y coloque la referencia</div>
+          <div class="step-desc">Aplique su cupón y registre su Pago Móvil</div>
+        </div>
+      </div>
+
+      <div class="coupon-row">
+        <input type="text" id="couponInput" value="Sokov77" placeholder="Código de descuento" />
+        <button type="button" id="applyCouponBtn" class="btn-apply-coupon">Aplicar</button>
+      </div>
+
+      <div class="pm-box">
+        <div class="pm-header">
+          <span class="pm-title">Pago Móvil — sokovmcdigital</span>
+          <span class="pm-tag">Todos los bancos</span>
+        </div>
+        <div class="pm-details">
+          <div>Teléfono: <strong>04128043503</strong></div>
+          <div>Titular: <strong>Luis Carrasquel</strong></div>
+          <div>Canal: <strong>sokovmcdigital</strong></div>
+          <div>Monto a pagar: <strong id="summaryPayAmount">Bs 0,00</strong></div>
+        </div>
+      </div>
+
+      <label for="paymentRefInput">Referencia de Pago Móvil</label>
+      <input type="text" id="paymentRefInput" placeholder="Ej: 00481920" />
+
+      <div style="margin-top: 10px;">
+        <label for="receiptNotesInput">Comprobante / banco emisor (opcional)</label>
+        <input type="text" id="receiptNotesInput" placeholder="Ej: Banesco / pago exacto" />
+      </div>
+
+      <button type="button" id="submitOrderBtn" class="submit-order-btn">
+        Registrar pedido y enviar comprobante
+      </button>
+
+      <div id="orderResultBox" class="result-box"></div>
+    </section>
+
+    <section class="section-card">
+      <div class="features-grid">
+        <div class="feature-tile">
+          <strong>Entrega rápida</strong>
+          <span>Directo a su ID</span>
+        </div>
+        <div class="feature-tile">
+          <strong>Pago seguro</strong>
+          <span>Verificado</span>
+        </div>
+        <div class="feature-tile">
+          <strong>Soporte</strong>
+          <span>WhatsApp 04128043503</span>
+        </div>
+        <div class="feature-tile">
+          <strong>Mejores precios</strong>
+          <span>En bolívares (Bs)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 style="margin: 0 0 6px; font-size: 1.05rem;">Canjear código</h2>
+      <p style="margin: 0 0 10px; font-size: 0.8rem; color: var(--text-muted);">
+        ¿Tiene un código de sokovmcdigital? Escríbalo aquí y la recarga llegará a su ID.
+      </p>
+      <div class="redeem-row">
+        <input type="text" id="redeemCodeInput" placeholder="SKV-1234-ABC" />
+        <button type="button" id="redeemCodeBtn" class="btn-check-code">Revisar</button>
+      </div>
+      <div id="redeemCodeMsg" style="margin-top: 8px; font-size: 0.8rem; color: #fda4af;"></div>
+    </section>
+
+    <section class="section-card">
+      <h2 style="margin: 0 0 8px; font-size: 1.05rem;">Preguntas frecuentes</h2>
+      <div class="faq-item">
+        <button type="button" class="faq-q"><span>¿Dónde encuentro mi ID?</span><span>+</span></button>
+        <div class="faq-a">Abre tu perfil dentro del juego y copia tu ID numérico exacto antes de enviar el pedido.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q"><span>¿Cuánto tarda la recarga?</span><span>+</span></button>
+        <div class="faq-a">Una vez verificado tu Pago Móvil, el despacho se procesa de inmediato.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q"><span>¿Necesito mi contraseña?</span><span>+</span></button>
+        <div class="faq-a">No. Nunca pedimos tu contraseña; solo tu ID de jugador (y servidor si el juego lo requiere).</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q"><span>¿Qué pasa si escribo mal el ID?</span><span>+</span></button>
+        <div class="faq-a">Verifica siempre el ID antes de confirmar y avisa de inmediato al WhatsApp 04128043503 si notas algún error.</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-checkout-bar">
+    <div class="sticky-summary">
+      <div id="stickyGamePkg" class="sticky-label">Elija una recarga</div>
+      <div id="stickyPrice" class="sticky-value">Bs 0,00</div>
+    </div>
+    <button type="button" id="stickyBuyBtn" class="sticky-buy-btn">Comprar ahora</button>
+  </div>
+
+  <button type="button" id="openSupportFab" class="fab-support" aria-label="Soporte WhatsApp">WA</button>
+
+  <div id="supportModal" class="support-modal" hidden>
+    <div class="support-box">
+      <button type="button" id="closeSupportBtn" class="support-close">✕</button>
+      <h3 style="margin: 0 0 4px;">Escríbanos a soporte</h3>
+      <p style="margin: 0 0 12px; font-size: 0.8rem; color: var(--text-muted);">
+        Complete estos datos y lo atenderemos más rápido por WhatsApp (04128043503).
+      </p>
+
+      <div class="support-grid-2">
+        <div>
+          <label for="supName">Su nombre</label>
+          <input type="text" id="supName" placeholder="Ej: Luis" />
+        </div>
+        <div>
+          <label for="supGame">Juego</label>
+          <input type="text" id="supGame" readonly />
+        </div>
+      </div>
+
+      <div class="support-grid-2">
+        <div>
+          <label for="supProduct">Producto</label>
+          <input type="text" id="supProduct" readonly />
+        </div>
+        <div>
+          <label for="supPlayerId">ID de jugador</label>
+          <input type="text" id="supPlayerId" placeholder="Ej: 123456789" />
+        </div>
+      </div>
+
+      <div class="support-grid-2">
+        <div>
+          <label for="supPayRef">Referencia del pago</label>
+          <input type="text" id="supPayRef" placeholder="Ej: 00481920" />
+        </div>
+        <div>
+          <label for="supOrderCode">Código de orden (si lo tiene)</label>
+          <input type="text" id="supOrderCode" placeholder="SKV-..." />
+        </div>
+      </div>
+
+      <div>
+        <label for="supMsg">¿Qué pasó?</label>
+        <textarea id="supMsg" rows="2" placeholder="Cuéntenos en pocas palabras"></textarea>
+      </div>
+
+      <div class="support-actions">
+        <button type="button" id="cancelSupportBtn" class="btn-cancel-sup">Cancelar</button>
+        <button type="button" id="sendSupportWaBtn" class="btn-send-wa">Enviar por WhatsApp</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const STORE_GAMES = [
-      "Todos",
-      "Free Fire",
-      "Blood Strike",
-      "PUBG Mobile",
-      "Arena Breakout",
-      "Mobile Legends",
+    const SUPPORT_WA = "584128043503";
+    const RATE_KEY = "sokov_kurumi_rate_bs";
+    const LAST_ID_KEY = "sokov_kurumi_last_player_id";
+    const SOKOV77_RATE = 0.025;
+    const MARGIN_RATE = 0.08;
+
+    const GAMES_CONFIG = [
+      {
+        name: "Free Fire",
+        code: "FF",
+        tag: "HOT",
+        subtitle: "Recargue diamantes con su ID y Pago Móvil",
+        currencyLabel: "Diamantes",
+        main: [
+          { sku: "FF-100-DIAS", amount: "100", bonus: "+10 bono", priceUsd: 1.05, badge: "HOT" },
+          { sku: "FF-310-DIAS", amount: "310", bonus: "+31 bono", priceUsd: 2.95, badge: "" },
+          { sku: "FF-520-DIAS", amount: "520", bonus: "+52 bono", priceUsd: 4.85, badge: "" },
+          { sku: "FF-1060-DIAS", amount: "1.060", bonus: "+106 bono", priceUsd: 9.75, badge: "HOT" },
+          { sku: "FF-2180-DIAS", amount: "2.180", bonus: "+218 bono", priceUsd: 19.60, badge: "" },
+          { sku: "FF-5600-DIAS", amount: "5.600", bonus: "+560 bono", priceUsd: 48.90, badge: "MAX" },
+        ],
+        passes: [
+          { sku: "FF-PASE-BOOYAH", amount: "Pase Booyah", bonus: "Nivel +50", priceUsd: 3.40, badge: "HOT" },
+          { sku: "FF-MEM-SEMANAL", amount: "Membresía Semanal", bonus: "450 Diamantes", priceUsd: 1.95, badge: "" },
+          { sku: "FF-MEM-MENSUAL", amount: "Membresía Mensual", bonus: "2.610 Diamantes", priceUsd: 9.40, badge: "MAX" },
+        ],
+      },
+      {
+        name: "Blood Strike",
+        code: "BS",
+        tag: "Bonus",
+        subtitle: "Recargue oro y pases de batalla con su ID",
+        currencyLabel: "Oro",
+        main: [
+          { sku: "BS-100-ORO", amount: "100", bonus: "+5 Oro", priceUsd: 1.10, badge: "HOT" },
+          { sku: "BS-300-ORO", amount: "300", bonus: "+20 Oro", priceUsd: 3.15, badge: "" },
+          { sku: "BS-500-ORO", amount: "500", bonus: "+40 Oro", priceUsd: 5.10, badge: "" },
+          { sku: "BS-1000-ORO", amount: "1.000", bonus: "+100 Oro", priceUsd: 9.95, badge: "HOT" },
+          { sku: "BS-2000-ORO", amount: "2.000", bonus: "+220 Oro", priceUsd: 19.40, badge: "" },
+          { sku: "BS-5000-ORO", amount: "5.000", bonus: "+600 Oro", priceUsd: 47.50, badge: "MAX" },
+        ],
+        passes: [
+          { sku: "BS-STRIKE-PASS", amount: "Strike Pass Elite", bonus: "Pase temporada", priceUsd: 4.60, badge: "HOT" },
+          { sku: "BS-STRIKE-PREM", amount: "Strike Pass Premium", bonus: "Niveles + bono", priceUsd: 9.90, badge: "MAX" },
+        ],
+      },
+      {
+        name: "Mobile Legends",
+        code: "ML",
+        tag: "HOT",
+        subtitle: "Recargue diamantes MLBB con ID y Zona",
+        currencyLabel: "Diamantes",
+        main: [
+          { sku: "ML-86-DIAS", amount: "86", bonus: "+8 bono", priceUsd: 1.35, badge: "HOT" },
+          { sku: "ML-172-DIAS", amount: "172", bonus: "+16 bono", priceUsd: 2.65, badge: "" },
+          { sku: "ML-257-DIAS", amount: "257", bonus: "+28 bono", priceUsd: 3.95, badge: "" },
+          { sku: "ML-706-DIAS", amount: "706", bonus: "+75 bono", priceUsd: 10.60, badge: "HOT" },
+          { sku: "ML-1412-DIAS", amount: "1.412", bonus: "+150 bono", priceUsd: 21.10, badge: "" },
+          { sku: "ML-2195-DIAS", amount: "2.195", bonus: "+250 bono", priceUsd: 32.40, badge: "MAX" },
+        ],
+        passes: [
+          { sku: "ML-TWILIGHT", amount: "Twilight Pass", bonus: "Recompensas exclusivas", priceUsd: 9.60, badge: "HOT" },
+          { sku: "ML-STARLIGHT", amount: "Starlight Card", bonus: "Skin + ventajas", priceUsd: 6.20, badge: "" },
+        ],
+      },
+      {
+        name: "PUBG Mobile",
+        code: "PM",
+        tag: "HOT",
+        subtitle: "Recargue UC directo a su ID de jugador",
+        currencyLabel: "UC",
+        main: [
+          { sku: "PM-60-UC", amount: "60", bonus: "UC directo", priceUsd: 1.05, badge: "HOT" },
+          { sku: "PM-300-UC", amount: "300", bonus: "+25 UC", priceUsd: 4.95, badge: "" },
+          { sku: "PM-600-UC", amount: "600", bonus: "+60 UC", priceUsd: 9.80, badge: "HOT" },
+          { sku: "PM-1500-UC", amount: "1.500", bonus: "+300 UC", priceUsd: 24.20, badge: "" },
+          { sku: "PM-3000-UC", amount: "3.000", bonus: "+850 UC", priceUsd: 47.80, badge: "MAX" },
+        ],
+        passes: [
+          { sku: "PM-ROYALE-PASS", amount: "Royale Pass", bonus: "Pase de temporada", priceUsd: 9.90, badge: "HOT" },
+          { sku: "PM-ELITE-PASS", amount: "Elite Pass Plus", bonus: "Desbloqueo rápido", priceUsd: 24.50, badge: "MAX" },
+        ],
+      },
+      {
+        name: "Arena Breakout",
+        code: "AB",
+        tag: "NUEVO",
+        subtitle: "Recargue Bonds con su ID de operador",
+        currencyLabel: "Bonds",
+        main: [
+          { sku: "AB-60-BONDS", amount: "60", bonus: "Bonds directo", priceUsd: 1.05, badge: "HOT" },
+          { sku: "AB-300-BONDS", amount: "300", bonus: "+15 bono", priceUsd: 4.95, badge: "" },
+          { sku: "AB-600-BONDS", amount: "600", bonus: "+40 bono", priceUsd: 9.85, badge: "HOT" },
+          { sku: "AB-1200-BONDS", amount: "1.200", bonus: "+100 bono", priceUsd: 19.60, badge: "" },
+          { sku: "AB-3000-BONDS", amount: "3.000", bonus: "+300 bono", priceUsd: 48.20, badge: "MAX" },
+        ],
+        passes: [
+          { sku: "AB-BATTLE-PASS", amount: "Battle Pass", bonus: "Temporada activa", priceUsd: 6.50, badge: "HOT" },
+          { sku: "AB-COMPOSITE-CASE", amount: "Caja Compuesta", bonus: "30 días", priceUsd: 8.90, badge: "MAX" },
+        ],
+      },
     ];
-    const WHATSAPP_NUMBER = "584128043503";
 
-    const gameTabsEl = document.getElementById("gameTabs");
-    const catalogGridEl = document.getElementById("catalogGrid");
-    const rateInfoEl = document.getElementById("rateInfo");
-    const p2pRateInput = document.getElementById("p2pRateInput");
-    const couponInput = document.getElementById("couponInput");
-    const applySokov77Btn = document.getElementById("applySokov77Btn");
-    const reloadCatalogBtn = document.getElementById("reloadCatalogBtn");
+    const topbarRateInput = document.getElementById("topbarRateInput");
+    const gamesRowEl = document.getElementById("gamesRow");
+    const heroTitleEl = document.getElementById("heroTitle");
+    const heroSubtitleEl = document.getElementById("heroSubtitle");
+    const bannerGameNameEl = document.getElementById("bannerGameName");
+    const bannerCouponStatusEl = document.getElementById("bannerCouponStatus");
+    const pkgCategoryLabelEl = document.getElementById("pkgCategoryLabel");
+    const packagesGridEl = document.getElementById("packagesGrid");
 
-    const orderModal = document.getElementById("orderModal");
-    const closeOrderModalBtn = document.getElementById("closeOrderModalBtn");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalSubtitle = document.getElementById("modalSubtitle");
-    const orderForm = document.getElementById("orderForm");
+    const useLastIdBtn = document.getElementById("useLastIdBtn");
+    const lastIdTextEl = document.getElementById("lastIdText");
     const playerIdInput = document.getElementById("playerIdInput");
     const serverIdInput = document.getElementById("serverIdInput");
-    const quantityInput = document.getElementById("quantityInput");
+    const whatsappInput = document.getElementById("whatsappInput");
+    const verifyIdBtn = document.getElementById("verifyIdBtn");
+    const idVerifiedMsgEl = document.getElementById("idVerifiedMsg");
+
+    const couponInput = document.getElementById("couponInput");
+    const applyCouponBtn = document.getElementById("applyCouponBtn");
+    const summaryPayAmountEl = document.getElementById("summaryPayAmount");
     const paymentRefInput = document.getElementById("paymentRefInput");
     const receiptNotesInput = document.getElementById("receiptNotesInput");
     const submitOrderBtn = document.getElementById("submitOrderBtn");
-    const modalWhatsappFallback = document.getElementById("modalWhatsappFallback");
-    const orderResultBox = document.getElementById("orderResultBox");
+    const orderResultBoxEl = document.getElementById("orderResultBox");
 
-    let selectedGame = "Todos";
-    let currentItems = [];
-    let activeProduct = null;
-    let activeIdempotencyKey = null;
+    const stickyGamePkgEl = document.getElementById("stickyGamePkg");
+    const stickyPriceEl = document.getElementById("stickyPrice");
+    const stickyBuyBtn = document.getElementById("stickyBuyBtn");
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
+    const redeemCodeInput = document.getElementById("redeemCodeInput");
+    const redeemCodeBtn = document.getElementById("redeemCodeBtn");
+    const redeemCodeMsgEl = document.getElementById("redeemCodeMsg");
+
+    const supportModal = document.getElementById("supportModal");
+    const openSupportFab = document.getElementById("openSupportFab");
+    const closeSupportBtn = document.getElementById("closeSupportBtn");
+    const cancelSupportBtn = document.getElementById("cancelSupportBtn");
+    const sendSupportWaBtn = document.getElementById("sendSupportWaBtn");
+
+    let activeGameIdx = 0;
+    let activeTab = "main";
+    let selectedPkg = null;
+    let lastCreatedOrderKey = "";
+
+    const savedRate = localStorage.getItem(RATE_KEY);
+    topbarRateInput.value = savedRate && Number(savedRate) > 0 ? savedRate : "50.00";
+
+    const savedLastId = localStorage.getItem(LAST_ID_KEY);
+    if (savedLastId) {
+      lastIdTextEl.textContent = savedLastId;
     }
 
-    function buildWhatsappUrl(text) {
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    function getRateBs() {
+      const val = Number(topbarRateInput.value);
+      return Number.isFinite(val) && val > 0 ? val : 50;
     }
 
-    function renderTabs() {
-      gameTabsEl.innerHTML = STORE_GAMES.map((game) => {
-        const active = game === selectedGame ? "active" : "";
-        return `<button type="button" class="tab-btn ${active}" data-game="${escapeHtml(game)}">${escapeHtml(game)}</button>`;
+    function hasSokov77() {
+      return couponInput.value.trim().toUpperCase() === "SOKOV77";
+    }
+
+    function calcBs(priceUsd) {
+      const rate = getRateBs();
+      const base = priceUsd * rate * (1 + MARGIN_RATE);
+      const discounted = hasSokov77() ? base * (1 - SOKOV77_RATE) : base;
+      const rounded = Math.ceil(discounted * 100) / 100;
+      return rounded.toFixed(2);
+    }
+
+    function formatBsDisplay(numStr) {
+      const parts = String(numStr).split(".");
+      const intWithDots = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return `Bs ${intWithDots},${parts[1] || "00"}`;
+    }
+
+    function getCurrentGame() {
+      return GAMES_CONFIG[activeGameIdx] || GAMES_CONFIG[0];
+    }
+
+    function renderGames() {
+      gamesRowEl.innerHTML = GAMES_CONFIG.map((g, idx) => {
+        const active = idx === activeGameIdx ? "active" : "";
+        const bonusCls = g.tag === "Bonus" ? "bonus" : "";
+        return `
+          <button type="button" class="game-tile ${active}" data-idx="${idx}">
+            <span class="game-chip-tag ${bonusCls}">${g.tag}</span>
+            <div class="game-icon-box">${g.code}</div>
+            <div class="game-name">${g.name}</div>
+          </button>
+        `;
       }).join("");
 
-      gameTabsEl.querySelectorAll(".tab-btn").forEach((btn) => {
+      gamesRowEl.querySelectorAll(".game-tile").forEach((btn) => {
         btn.addEventListener("click", () => {
-          selectedGame = btn.dataset.game;
-          renderTabs();
-          renderCards();
+          activeGameIdx = Number(btn.dataset.idx);
+          selectedPkg = null;
+          syncGameHeader();
+          renderGames();
+          renderPackages();
+          updateSummary();
         });
       });
     }
 
-    function bindCardOrderButtons() {
-      catalogGridEl.querySelectorAll(".btn-order-api").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const sku = btn.dataset.sku;
-          const found = currentItems.find((i) => i.sku === sku);
-          if (found) openOrderModal(found);
+    function syncGameHeader() {
+      const game = getCurrentGame();
+      heroTitleEl.textContent = game.name;
+      heroSubtitleEl.textContent = game.subtitle;
+      bannerGameNameEl.textContent = game.name;
+      pkgCategoryLabelEl.textContent =
+        activeTab === "main" ? game.currencyLabel : "Pases / Especiales";
+      bannerCouponStatusEl.textContent = hasSokov77()
+        ? "Sokov77 (-2.5%) activo"
+        : "Sin cupón";
+    }
+
+    function renderPackages() {
+      const game = getCurrentGame();
+      const list = activeTab === "main" ? game.main : game.passes;
+
+      packagesGridEl.innerHTML = list.map((pkg) => {
+        const isSel = selectedPkg && selectedPkg.sku === pkg.sku;
+        const bsVal = calcBs(pkg.priceUsd);
+        const badgeHtml = pkg.badge
+          ? `<span class="pkg-badge ${pkg.badge === "MAX" ? "max" : ""}">${pkg.badge}</span>`
+          : "";
+
+        return `
+          <button type="button" class="pkg-card ${isSel ? "selected" : ""}" data-sku="${pkg.sku}">
+            ${badgeHtml}
+            <div class="pkg-gem">${game.code}</div>
+            <div class="pkg-amount">${pkg.amount}</div>
+            <div class="pkg-bonus">${pkg.bonus}</div>
+            <div class="pkg-price">${formatBsDisplay(bsVal)}</div>
+          </button>
+        `;
+      }).join("");
+
+      packagesGridEl.querySelectorAll(".pkg-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const found = list.find((p) => p.sku === card.dataset.sku);
+          if (found) {
+            selectedPkg = found;
+            renderPackages();
+            updateSummary();
+          }
         });
       });
     }
 
-    function renderCards() {
-      const filtered =
-        selectedGame === "Todos"
-          ? currentItems
-          : currentItems.filter((item) => item.game === selectedGame);
-
-      if (!filtered.length) {
-        catalogGridEl.innerHTML = `<p class="empty-msg">No hay recargas disponibles en ${escapeHtml(selectedGame)} por el momento.</p>`;
+    function updateSummary() {
+      syncGameHeader();
+      if (!selectedPkg) {
+        summaryPayAmountEl.textContent = "Bs 0,00";
+        stickyGamePkgEl.textContent = "Elija una recarga";
+        stickyPriceEl.textContent = "Bs 0,00";
         return;
       }
 
-      catalogGridEl.innerHTML = filtered
-        .map((item) => {
-          const available = Boolean(item.in_catalog && item.in_stock);
-          const priceBs = item.pricing?.finalPriceBs
-            ? `${escapeHtml(item.pricing.finalPriceBs)} Bs`
-            : "Consultar tasa";
-          const couponTag = item.pricing?.couponApplied
-            ? `<span class="coupon-tag">Cupón ${escapeHtml(item.pricing.couponApplied)} (-2.5%)</span>`
-            : "";
+      const game = getCurrentGame();
+      const bsRaw = calcBs(selectedPkg.priceUsd);
+      const formatted = formatBsDisplay(bsRaw);
 
-          const waMessage = `Hola sokovmcdigital, quiero recargar *${item.name}* (${item.game}, SKU: ${item.sku}) por *${priceBs}*` +
-            (item.pricing?.couponApplied ? ` usando cupón ${item.pricing.couponApplied}` : "") +
-            ".";
-          const waUrl = buildWhatsappUrl(waMessage);
-
-          return `
-            <article class="product-card ${available ? "" : "unavailable"}">
-              <div class="product-game">${escapeHtml(item.game)}</div>
-              <h3>${escapeHtml(item.name)}</h3>
-              <p class="product-sku">SKU: <code>${escapeHtml(item.sku)}</code></p>
-              <div class="product-price">
-                <strong>${priceBs}</strong>
-                ${couponTag}
-              </div>
-              <div class="product-actions">
-                ${
-                  available
-                    ? `
-                        <button type="button" class="btn-buy btn-order-api" data-sku="${escapeHtml(item.sku)}">
-                          Comprar (${priceBs})
-                        </button>
-                        <a class="btn-wa-secondary" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
-                      `
-                    : `<span class="stock-out">Agotado</span>`
-                }
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-
-      bindCardOrderButtons();
+      summaryPayAmountEl.textContent = formatted;
+      stickyGamePkgEl.textContent = `${game.name} • ${selectedPkg.amount}`;
+      stickyPriceEl.textContent = formatted;
     }
 
-    function openOrderModal(item) {
-      activeProduct = item;
-      activeIdempotencyKey = `sokov-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
-
-      const priceBs = item.pricing?.finalPriceBs ? `${item.pricing.finalPriceBs} Bs` : "Consultar";
-      modalTitle.textContent = `${item.name} (${item.game})`;
-      modalSubtitle.textContent = `SKU: ${item.sku} — Total: ${priceBs}${
-        item.pricing?.couponApplied ? ` (${item.pricing.couponApplied} -2.5%)` : ""
-      }`;
-
-      playerIdInput.value = "";
-      serverIdInput.value = "";
-      quantityInput.value = "1";
-      paymentRefInput.value = "";
-      receiptNotesInput.value = "";
-      orderResultBox.hidden = true;
-      orderResultBox.innerHTML = "";
-      submitOrderBtn.disabled = false;
-
-      modalWhatsappFallback.href = buildWhatsappUrl(
-        `Hola sokovmcdigital, quiero pedir *${item.name}* (${item.game}, SKU: ${item.sku}) por *${priceBs}*.`
-      );
-
-      orderModal.hidden = false;
-      playerIdInput.focus();
-    }
-
-    function closeOrderModal() {
-      orderModal.hidden = true;
-      activeProduct = null;
-      activeIdempotencyKey = null;
-    }
-
-    closeOrderModalBtn.addEventListener("click", closeOrderModal);
-    orderModal.addEventListener("click", (e) => {
-      if (e.target === orderModal) closeOrderModal();
+    topbarRateInput.addEventListener("input", () => {
+      const val = topbarRateInput.value.trim();
+      if (val && Number(val) > 0) {
+        localStorage.setItem(RATE_KEY, val);
+      }
+      renderPackages();
+      updateSummary();
     });
 
-    orderForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!activeProduct || !activeIdempotencyKey) return;
+    document.querySelectorAll(".subtab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPkg = null;
+        renderPackages();
+        updateSummary();
+      });
+    });
 
+    useLastIdBtn.addEventListener("click", () => {
+      const raw = lastIdTextEl.textContent.split("•")[0].trim();
+      playerIdInput.value = raw;
+      idVerifiedMsgEl.textContent = `ID cargado: ${raw}`;
+      idVerifiedMsgEl.classList.add("show");
+    });
+
+    verifyIdBtn.addEventListener("click", () => {
+      const pid = playerIdInput.value.trim();
+      if (!pid) {
+        playerIdInput.focus();
+        return;
+      }
+      localStorage.setItem(LAST_ID_KEY, pid);
+      lastIdTextEl.textContent = pid;
+      idVerifiedMsgEl.textContent = `ID ${pid} listo para recarga.`;
+      idVerifiedMsgEl.classList.add("show");
+    });
+
+    applyCouponBtn.addEventListener("click", () => {
+      if (!couponInput.value.trim()) {
+        couponInput.value = "Sokov77";
+      }
+      renderPackages();
+      updateSummary();
+    });
+
+    stickyBuyBtn.addEventListener("click", () => {
+      if (!selectedPkg) {
+        packagesGridEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      if (!playerIdInput.value.trim()) {
+        playerIdInput.focus();
+        playerIdInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      paymentRefInput.focus();
+      paymentRefInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    submitOrderBtn.addEventListener("click", async () => {
+      const game = getCurrentGame();
       const playerId = playerIdInput.value.trim();
       const serverId = serverIdInput.value.trim() || null;
-      const quantity = Math.max(1, Number(quantityInput.value) || 1);
-      const paymentReference = paymentRefInput.value.trim() || null;
-      const receiptNotes = receiptNotesInput.value.trim() || null;
+      const paymentRef = paymentRefInput.value.trim();
+      const notes = receiptNotesInput.value.trim() || null;
 
-      if (!playerId) return;
+      if (!selectedPkg) {
+        showOrderResult("err", "Primero selecciona un paquete en el paso 2.");
+        return;
+      }
+      if (!playerId) {
+        showOrderResult("err", "Ingresa el ID de jugador en el paso 1.");
+        playerIdInput.focus();
+        return;
+      }
+      if (!paymentRef) {
+        showOrderResult("err", "Ingresa la referencia de Pago Móvil en el paso 3.");
+        paymentRefInput.focus();
+        return;
+      }
 
+      const finalBs = calcBs(selectedPkg.priceUsd);
+      const idempotencyKey = `sokov-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
       submitOrderBtn.disabled = true;
-      orderResultBox.hidden = false;
-      orderResultBox.className = "order-result pending";
-      orderResultBox.innerHTML = `Registrando pedido (clave <code>${escapeHtml(activeIdempotencyKey)}</code>)...`;
 
       try {
-        const response = await fetch("/api/orders", {
+        const res = await fetch("/api/orders", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Idempotency-Key": activeIdempotencyKey,
+            "Idempotency-Key": idempotencyKey,
           },
           body: JSON.stringify({
-            game: activeProduct.game,
-            sku: activeProduct.sku,
+            game: game.name,
+            sku: selectedPkg.sku,
             player_id: playerId,
             server_id: serverId,
-            quantity,
-            final_price_bs: activeProduct.pricing?.finalPriceBs ?? null,
-            coupon_code: activeProduct.pricing?.couponApplied ?? null,
-            payment_reference: paymentReference,
-            receipt_notes: receiptNotes,
+            quantity: 1,
+            final_price_bs: finalBs,
+            coupon_code: hasSokov77() ? "Sokov77" : null,
+            payment_reference: paymentRef,
+            receipt_notes: notes,
           }),
         });
 
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.ok) {
-          throw new Error(data.error || `Error HTTP ${response.status}`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `Error HTTP ${res.status}`);
         }
 
-        const ord = data.order || {};
-        const priceLabel = activeProduct.pricing?.finalPriceBs
-          ? `${activeProduct.pricing.finalPriceBs} Bs`
-          : "N/A";
+        lastCreatedOrderKey = data.order?.idempotencyKey || idempotencyKey;
+        localStorage.setItem(LAST_ID_KEY, playerId);
+        lastIdTextEl.textContent = playerId;
 
-        const waConfirmUrl = buildWhatsappUrl(
-          `Hola sokovmcdigital, registré el pedido *${ord.idempotencyKey}* ` +
-            `(${activeProduct.game} - ${activeProduct.name}, Player ID: ${playerId}, ` +
-            `Ref Pago Móvil: ${paymentReference || "N/A"}, Total: ${priceLabel}).`
+        const waMsg =
+          `Hola sokovmcdigital, registré mi pedido *${lastCreatedOrderKey}* ` +
+          `(${game.name} - ${selectedPkg.amount}, ID: ${playerId}, ` +
+          `Ref Pago Móvil: ${paymentRef}, Monto: ${formatBsDisplay(finalBs)}).`;
+        const waUrl = `https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent(waMsg)}`;
+
+        showOrderResult(
+          "ok",
+          `<strong>Pedido registrado (${lastCreatedOrderKey})</strong> — En espera de validación de Pago Móvil (${paymentRef}). ` +
+            `<a href="${waUrl}" target="_blank" rel="noopener">Confirmar comprobante por WhatsApp (04128043503)</a>`
         );
-
-        orderResultBox.className = "order-result success";
-        orderResultBox.innerHTML = `
-          <p><strong>Pedido registrado en espera de validación de Pago Móvil</strong></p>
-          <p>Clave: <code>${escapeHtml(ord.idempotencyKey)}</code> | Ref: <code>${escapeHtml(paymentReference || "-")}</code></p>
-          <p>El despacho a Central One se ejecuta tras verificar el Pago Móvil y el comprobante.</p>
-          <a href="${waConfirmUrl}" target="_blank" rel="noopener">Enviar comprobante por WhatsApp (04128043503)</a>
-        `;
       } catch (err) {
+        showOrderResult("err", `No se pudo registrar el pedido: ${err.message}`);
+      } finally {
         submitOrderBtn.disabled = false;
-        orderResultBox.className = "order-result error";
-        orderResultBox.innerHTML = `
-          <p><strong>No se pudo registrar el pedido:</strong> ${escapeHtml(err.message)}</p>
-          <p>Puedes reintentar conservando tu <code>Idempotency-Key</code> o escribir al WhatsApp <strong>04128043503</strong>.</p>
-        `;
       }
     });
 
-    async function loadCatalog() {
-      const params = new URLSearchParams();
-      const manualRate = Number(p2pRateInput.value);
-      const coupon = couponInput.value.trim();
-
-      if (Number.isFinite(manualRate) && manualRate > 0) {
-        params.set("rate_bs", String(manualRate));
-      }
-      if (coupon) {
-        params.set("coupon", coupon);
-      }
-
-      const queryString = params.toString();
-      const url = queryString ? `/api/catalog?${queryString}` : "/api/catalog";
-
-      catalogGridEl.innerHTML = `<p class="loading-msg">Actualizando precios en Bs...</p>`;
-
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || "No se pudo cargar el catalogo");
-        }
-
-        currentItems = Array.isArray(data.items) ? data.items : [];
-        const activeRate = data.rate_bs ? `${data.rate_bs} Bs/USD` : "no configurada";
-        const activeCoupon = data.coupon_applied
-          ? ` | Descuento ${data.coupon_applied} (-2.5%) activo`
-          : "";
-
-        rateInfoEl.textContent = `Referencia Binance P2P: ${activeRate}${activeCoupon}`;
-        renderTabs();
-        renderCards();
-      } catch (err) {
-        catalogGridEl.innerHTML = `<p class="error-msg">${escapeHtml(err.message)}</p>`;
-      }
+    function showOrderResult(kind, html) {
+      orderResultBoxEl.className = `result-box show ${kind}`;
+      orderResultBoxEl.innerHTML = html;
     }
 
-    applySokov77Btn.addEventListener("click", () => {
-      couponInput.value = "Sokov77";
-      loadCatalog();
-    });
-
-    reloadCatalogBtn.addEventListener("click", loadCatalog);
-    p2pRateInput.addEventListener("change", loadCatalog);
-    couponInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        loadCatalog();
+    redeemCodeBtn.addEventListener("click", () => {
+      const code = redeemCodeInput.value.trim();
+      if (!code) {
+        redeemCodeMsgEl.textContent = "Escribe un código para revisar.";
+        return;
       }
+      redeemCodeMsgEl.textContent =
+        `Código ${code} anotado. Si necesitas canje directo, escríbenos al WhatsApp 04128043503.`;
     });
 
-    renderTabs();
-    loadCatalog();
+    document.querySelectorAll(".faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        item.classList.toggle("open");
+        const sign = btn.querySelector("span:last-child");
+        if (sign) sign.textContent = item.classList.contains("open") ? "−" : "+";
+      });
+    });
+
+    function openSupportModal() {
+      const game = getCurrentGame();
+      document.getElementById("supGame").value = game.name;
+      document.getElementById("supProduct").value = selectedPkg
+        ? `${selectedPkg.amount} (${formatBsDisplay(calcBs(selectedPkg.priceUsd))})`
+        : "Sin seleccionar";
+      document.getElementById("supPlayerId").value = playerIdInput.value.trim();
+      document.getElementById("supPayRef").value = paymentRefInput.value.trim();
+      document.getElementById("supOrderCode").value = lastCreatedOrderKey;
+      supportModal.hidden = false;
+    }
+
+    function closeSupportModal() {
+      supportModal.hidden = true;
+    }
+
+    openSupportFab.addEventListener("click", openSupportModal);
+    closeSupportBtn.addEventListener("click", closeSupportModal);
+    cancelSupportBtn.addEventListener("click", closeSupportModal);
+    supportModal.addEventListener("click", (e) => {
+      if (e.target === supportModal) closeSupportModal();
+    });
+
+    sendSupportWaBtn.addEventListener("click", () => {
+      const name = document.getElementById("supName").value.trim() || "Cliente";
+      const game = document.getElementById("supGame").value.trim();
+      const prod = document.getElementById("supProduct").value.trim();
+      const pid = document.getElementById("supPlayerId").value.trim();
+      const pref = document.getElementById("supPayRef").value.trim();
+      const ocode = document.getElementById("supOrderCode").value.trim();
+      const msg = document.getElementById("supMsg").value.trim();
+
+      const text =
+        `Hola sokovmcdigital (04128043503), soy *${name}*.
+` +
+        `Juego: ${game} | Producto: ${prod}
+` +
+        `ID Jugador: ${pid || "-"} | Ref Pago Móvil: ${pref || "-"}
+` +
+        (ocode ? `Orden: ${ocode}
+` : "") +
+        `Mensaje: ${msg || "Consulta de recarga"}`;
+
+      window.open(`https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      closeSupportModal();
+    });
+
+    renderGames();
+    renderPackages();
+    updateSummary();
   </script>
 </body>
 </html>
