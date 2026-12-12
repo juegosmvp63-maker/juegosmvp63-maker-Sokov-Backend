@@ -1,4 +1,4 @@
-// Build stamp: 1797046952
+// Build stamp: 1797047891 | UI: classic-cards-menu
 import express from 'express';
 import fetch from 'node-fetch';
 import dotenv from 'dotenv';
@@ -196,6 +196,8 @@ app.post('/api/player/validate', async (req, res) => {
   if (game?.toLowerCase().includes('free')) game = 'free-fire';
   if (game?.toLowerCase().includes('blood')) game = 'blood-strike';
   if (game?.toLowerCase().includes('mobile')) game = 'mobile-legends';
+  if (game?.toLowerCase().includes('pubg')) game = 'pubg-mobile';
+  if (game?.toLowerCase().includes('arena')) game = 'arena-breakout';
 
   const apiRes = await callCentralOne('/player/validate', {
     method: 'POST',
@@ -223,4 +225,4 @@ app.post('/api/player/validate', async (req, res) => {
   });
 });
 
-app.listen(PORT, () => console.log(`Servidor en puerto ${PORT} (build 1797046952)`));
+app.listen(PORT, () => console.log(`Servidor en puerto ${PORT} (build 1797047891 | classic-cards-menu)`));
