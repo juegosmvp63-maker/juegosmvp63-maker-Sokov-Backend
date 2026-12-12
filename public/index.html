@@ -51,12 +51,28 @@
     .zafkiel-backdrop {
       position: fixed;
       inset: 0;
-      z-index: -2;
-      background:
+      z-index: -3;
+      background-color: #070306;
+      background-image:
         radial-gradient(circle at 80% 14%, rgba(201, 24, 58, 0.26), transparent 44%),
         radial-gradient(circle at 18% 72%, rgba(120, 10, 35, 0.24), transparent 50%),
         radial-gradient(circle at 50% 35%, rgba(230, 184, 92, 0.06), transparent 55%),
         linear-gradient(175deg, #090307 0%, #12040a 52%, #070205 100%);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .zafkiel-backdrop.has-custom-bg {
+      background-blend-mode: screen, screen, normal, normal;
+    }
+
+    .zafkiel-backdrop::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(7, 3, 6, 0.42) 0%, rgba(7, 3, 6, 0.82) 100%);
+      pointer-events: none;
     }
 
     .zafkiel-clock {
@@ -217,7 +233,7 @@
 
     .tabs-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -666,7 +682,7 @@
   </style>
 </head>
 <body>
-  <div class="zafkiel-backdrop"></div>
+  <div id="zafkielBackdrop" class="zafkiel-backdrop"></div>
   <div class="zafkiel-clock"></div>
 
   <div class="container">
@@ -685,13 +701,14 @@
         <div class="currency-pill">🇻🇪 VE · Bs</div>
         <button class="btn-mini" type="button" onclick="document.getElementById('logoInput').click()">Logo</button>
         <input id="logoInput" type="file" accept="image/*" style="display:none" />
+        <button class="btn-mini" type="button" onclick="document.getElementById('bgInput').click()">Fondo</button>
+        <input id="bgInput" type="file" accept="image/*" style="display:none" />
       </div>
     </header>
 
     <div class="tabs-bar">
       <button class="tab-btn active" type="button" data-tab="juegos" onclick="switchTab('juegos')">Juegos</button>
       <button class="tab-btn" type="button" data-tab="tarjetas" onclick="switchTab('tarjetas')">Tarjetas</button>
-      <button class="tab-btn" type="button" data-tab="wallet" onclick="switchTab('wallet')">Wallet</button>
     </div>
 
     <div id="gamesStrip" class="games-strip"></div>
@@ -860,17 +877,6 @@
           packages: [
             { id: "pm-1", amount: "Mensual x1", bonus: "30 días activos", basePrice: 4920, badge: "HOT" },
             { id: "pm-2", amount: "Mensual + Semanal", bonus: "Combo completo", basePrice: 5900, badge: "" }
-          ]
-        }
-      ],
-      wallet: [
-        {
-          id: "saldo-ve",
-          name: "Recarga Saldo",
-          tag: "Billetera",
-          packages: [
-            { id: "w-1", amount: "Saldo 5$", bonus: "Acreditación rápida", basePrice: 4420, badge: "" },
-            { id: "w-2", amount: "Saldo 10$", bonus: "Acreditación rápida", basePrice: 8820, badge: "TOP" }
           ]
         }
       ]
@@ -1054,6 +1060,18 @@ Teléfono: 04128043503");
         img.src = ev.target.result;
         img.classList.add("loaded");
         mark.classList.add("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("bgInput").addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const backdrop = document.getElementById("zafkielBackdrop");
+        backdrop.style.backgroundImage = `url('${ev.target.result}')`;
+        backdrop.classList.add("has-custom-bg");
       };
       reader.readAsDataURL(file);
     });
