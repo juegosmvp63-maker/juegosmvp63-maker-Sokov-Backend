@@ -1,18 +1,13 @@
 {
-  "name": "sokovmcdigital-central-one",
+  "name": "sokovmcdigital",
   "version": "1.0.0",
-  "description": "Tienda digital sokovmcdigital.com integrada con Central One API, webhooks HMAC, precios en Bs (Binance P2P + Sokov77) y validacion de Pago Movil.",
-  "type": "module",
+  "description": "Tienda de recargas para videojuegos con sokovmcdigital",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "pg": "^8.13.1"
-  },
-  "engines": {
-    "node": ">=18.0.0"
   }
 }
