@@ -3,496 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pedidos SokovmcDigital — Admin</title>
+  <title>Admin — sokovmcdigital</title>
   <style>
-    :root {
-      --bg-base: #13060b;
-      --bg-card: #1e0a12;
-      --bg-card-2: #280d18;
-      --border: rgba(244, 114, 150, 0.24);
-      --text-main: #fff5f7;
-      --text-muted: #d3aab4;
-      --rose: #e11d48;
-      --rose-dark: #be123c;
-      --amber: #f59e0b;
-      --green: #22c55e;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, rgba(225, 29, 72, 0.2) 0%, var(--bg-base) 55%);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 18px 14px 48px;
+      background: #14050a;
+      color: #fff5f7;
+      padding: 18px;
     }
-
-    .wrap {
-      max-width: 680px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-    }
-
-    .title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .sub-meta {
-      margin-top: 6px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .auth-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .auth-row input {
-      flex: 1;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #100408;
-      color: #fff;
-      font-size: 0.86rem;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .btn-update {
-      background: linear-gradient(135deg, var(--rose-dark), var(--rose));
-      color: #fff;
-    }
-
-    .btn-exit {
-      background: var(--bg-card-2);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
-    .stats-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .stat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 10px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 1.4rem;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .stat-box.total .stat-num { color: #fff; }
-    .stat-box.pending .stat-num { color: var(--amber); }
-    .stat-box.approved .stat-num { color: #86efac; }
-
-    .stat-label {
-      margin-top: 4px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .filter-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .ftab {
-      background: transparent;
-      color: var(--text-muted);
-      padding: 8px 6px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-    }
-
-    .ftab.active {
-      background: linear-gradient(135deg, var(--rose-dark), var(--rose));
-      color: #fff;
-    }
-
-    .status-msg {
-      text-align: center;
-      padding: 20px 10px;
-      font-size: 0.88rem;
-      color: #fda4af;
-    }
-
-    .status-msg.ok {
-      color: #86efac;
-    }
-
-    .order-card {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.84rem;
-    }
-
-    .order-top {
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-weight: 800;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-
-    .badge-st {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d;
+    .top a { color: #fda4af; text-decoration: none; font-weight: 700; }
+    .card {
+      background: #240913;
+      border: 1px solid rgba(251, 113, 133, 0.28);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
-
-    .badge-st.approved {
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
-    }
-
-    .badge-st.rejected {
-      background: rgba(225, 29, 72, 0.25);
-      color: #fda4af;
-    }
-
-    .order-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .btn-approve {
-      background: #16a34a;
+    .auth-row { display: flex; gap: 10px; }
+    input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 113, 133, 0.28);
+      background: #120408;
       color: #fff;
-      padding: 7px 12px;
-      font-size: 0.8rem;
     }
-
-    .btn-reject {
-      background: rgba(225, 29, 72, 0.22);
-      color: #fda4af;
-      border: 1px solid rgba(253, 164, 175, 0.35);
-      padding: 7px 12px;
-      font-size: 0.8rem;
+    button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #e11d48;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
     }
-
-    code {
-      background: #100408;
-      padding: 2px 6px;
-      border-radius: 5px;
-      color: #fecdd3;
-      font-size: 0.78rem;
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; margin-right: 4px; }
+    .btn-ok { background: #15803d; }
+    .btn-no { background: #9f1239; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid rgba(251, 113, 133, 0.16);
+      text-align: left;
     }
+    th { color: #fda4af; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <section class="panel">
-      <div class="title-row">
-        <span>⚡</span>
-        <span>Pedidos SokovmcDigital</span>
-      </div>
-      <div id="metaLine" class="sub-meta">
-        Base de datos: PostgreSQL Central One • Uptime: cargando...
-      </div>
+    <div class="top">
+      <h1 style="margin: 0; font-size: 1.3rem;">Panel Admin — sokovmcdigital</h1>
+      <a href="/">← Volver a la tienda</a>
+    </div>
 
+    <div class="card">
       <div class="auth-row">
-        <input
-          type="password"
-          id="adminTokenInput"
-          placeholder="Token ADMIN_API_TOKEN (x-admin-token)"
-          autocomplete="off"
-        />
+        <input type="password" id="adminKeyInput" placeholder="Clave ADMIN_KEY" />
+        <button type="button" id="loadBtn">Cargar pedidos</button>
       </div>
+      <div id="statusText" style="margin-top: 8px; font-size: 0.82rem; color: #fda4af;"></div>
+    </div>
 
-      <div class="top-actions">
-        <button type="button" id="btnRefresh" class="btn-update">🔄 Actualizar</button>
-        <button type="button" id="btnExit" class="btn-exit">Salir</button>
-      </div>
-    </section>
-
-    <section class="stats-3">
-      <div class="stat-box total">
-        <div id="statTotal" class="stat-num">0</div>
-        <div class="stat-label">Total</div>
-      </div>
-      <div class="stat-box pending">
-        <div id="statPending" class="stat-num">0</div>
-        <div class="stat-label">Pendientes</div>
-      </div>
-      <div class="stat-box approved">
-        <div id="statApproved" class="stat-num">0</div>
-        <div class="stat-label">Aprobados</div>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div id="filterTabs" class="filter-tabs">
-        <button type="button" class="ftab active" data-filter="all">Todos</button>
-        <button type="button" class="ftab" data-filter="pending">Pendientes</button>
-        <button type="button" class="ftab" data-filter="approved">Aprobados</button>
-        <button type="button" class="ftab" data-filter="rejected">Rechazados</button>
-      </div>
-
-      <div id="ordersListContainer">
-        <div id="statusMsg" class="status-msg">Error al cargar pedidos.</div>
-      </div>
-    </section>
+    <div class="card" style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Juego</th>
+            <th>Paquete</th>
+            <th>ID / Región</th>
+            <th>Ref</th>
+            <th>Monto</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </div>
   </div>
 
   <script>
-    const TOKEN_KEY = "sokov_kurumi_admin_token";
-    const API_ADMIN = "/api/admin/central-one";
+    const keyInput = document.getElementById("adminKeyInput");
+    const loadBtn = document.getElementById("loadBtn");
+    const statusText = document.getElementById("statusText");
+    const ordersBody = document.getElementById("ordersBody");
 
-    const adminTokenInput = document.getElementById("adminTokenInput");
-    const metaLineEl = document.getElementById("metaLine");
-    const btnRefresh = document.getElementById("btnRefresh");
-    const btnExit = document.getElementById("btnExit");
-    const statTotalEl = document.getElementById("statTotal");
-    const statPendingEl = document.getElementById("statPending");
-    const statApprovedEl = document.getElementById("statApproved");
-    const filterTabsEl = document.getElementById("filterTabs");
-    const ordersListContainerEl = document.getElementById("ordersListContainer");
+    keyInput.value = sessionStorage.getItem("skv_admin_key") || "";
 
-    let currentFilter = "all";
-    let allOrders = [];
+    async function loadOrders() {
+      const key = keyInput.value.trim();
+      sessionStorage.setItem("skv_admin_key", key);
+      statusText.textContent = "Cargando...";
 
-    adminTokenInput.value = sessionStorage.getItem(TOKEN_KEY) || "";
-
-    function formatUptime(sec) {
-      if (typeof sec !== "number" || Number.isNaN(sec)) return "activo";
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      return h > 0 ? `${h}h ${m}m` : `${m}m`;
-    }
-
-    async function loadHealthUptime() {
-      try {
-        const res = await fetch("/api/health");
-        const data = await res.json();
-        if (res.ok && data.ok) {
-          metaLineEl.textContent =
-            `Base de datos: PostgreSQL Central One • Uptime: ${formatUptime(data.uptime_seconds)}`;
-        }
-      } catch {
-        metaLineEl.textContent = "Base de datos: PostgreSQL Central One • Uptime: en línea";
-      }
-    }
-
-    function escapeHtml(v) {
-      return String(v ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-
-    function updateCounters(orders) {
-      const total = orders.length;
-      const pending = orders.filter((o) => o.admin_status === "pending").length;
-      const approved = orders.filter((o) => o.admin_status === "approved").length;
-      statTotalEl.textContent = String(total);
-      statPendingEl.textContent = String(pending);
-      statApprovedEl.textContent = String(approved);
-    }
-
-    function renderFilteredOrders() {
-      const list =
-        currentFilter === "all"
-          ? allOrders
-          : allOrders.filter((o) => o.admin_status === currentFilter);
-
-      if (!list.length) {
-        ordersListContainerEl.innerHTML =
-          `<div class="status-msg ok">No hay pedidos en este filtro.</div>`;
+      const res = await fetch("/api/orders", {
+        headers: { "x-admin-key": key },
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        statusText.textContent = data.error || "No autorizado";
+        ordersBody.innerHTML = "";
         return;
       }
 
-      ordersListContainerEl.innerHTML = list.map((o) => {
-        const st = o.admin_status || "pending";
-        const stLabel =
-          st === "approved" ? "Aprobado" : st === "rejected" ? "Rechazado" : "Pendiente";
-        const idem = escapeHtml(o.idempotency_key);
-        const refPay = escapeHtml(o.payment_reference || "-");
-        const priceBs = o.final_price_bs ? `${escapeHtml(o.final_price_bs)} Bs` : "-";
+      statusText.textContent = `Pedidos cargados: ${data.orders.length}`;
+      ordersBody.innerHTML = data.orders
+        .map(
+          (o) => `
+          <tr>
+            <td><strong>${o.order_code}</strong></td>
+            <td>${o.game}</td>
+            <td>${o.package_name}</td>
+            <td>${o.player_id} (${o.region})</td>
+            <td>${o.payment_ref}</td>
+            <td>Bs ${o.price_bs}</td>
+            <td>${o.status}</td>
+            <td>
+              <button class="btn-sm btn-ok" onclick="setStatus(${o.id}, 'entregado')">Entregado</button>
+              <button class="btn-sm btn-no" onclick="setStatus(${o.id}, 'rechazado')">Rechazar</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
 
-        return `
-          <article class="order-card">
-            <div class="order-top">
-              <span>${escapeHtml(o.game || "Juego")} • <code>${escapeHtml(o.sku || "")}</code></span>
-              <span class="badge-st ${st}">${stLabel}</span>
-            </div>
-            <div>ID Jugador: <code>${escapeHtml(o.player_id || "-")}</code> ${o.server_id ? `• Srv: <code>${escapeHtml(o.server_id)}</code>` : ""}</div>
-            <div>Monto: <strong>${priceBs}</strong> ${o.coupon_code ? `(${escapeHtml(o.coupon_code)})` : ""} • Ref Pago Móvil: <code>${refPay}</code></div>
-            <div style="color: var(--text-muted); font-size: 0.76rem;">Clave: <code>${idem}</code></div>
-            ${
-              st === "pending"
-                ? `
-                  <div class="order-actions">
-                    <button type="button" class="btn-approve" data-key="${idem}" data-ref="${refPay}">Aprobar y enviar</button>
-                    <button type="button" class="btn-reject" data-key="${idem}">Rechazar</button>
-                  </div>
-                `
-                : ""
-            }
-          </article>
-        `;
-      }).join("");
-
-      ordersListContainerEl.querySelectorAll(".btn-approve").forEach((btn) => {
-        btn.addEventListener("click", () => approveOrder(btn.dataset.key, btn.dataset.ref, btn));
+    async function setStatus(id, status) {
+      const key = keyInput.value.trim();
+      const res = await fetch(`/api/orders/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-key": key,
+        },
+        body: JSON.stringify({ status }),
       });
-
-      ordersListContainerEl.querySelectorAll(".btn-reject").forEach((btn) => {
-        btn.addEventListener("click", () => rejectOrder(btn.dataset.key, btn));
-      });
-    }
-
-    async function fetchOrders() {
-      const token = adminTokenInput.value.trim();
-      if (!token) {
-        ordersListContainerEl.innerHTML =
-          `<div class="status-msg">Ingresa tu ADMIN_API_TOKEN y pulsa Actualizar.</div>`;
-        return;
-      }
-
-      sessionStorage.setItem(TOKEN_KEY, token);
-      btnRefresh.disabled = true;
-
-      try {
-        const res = await fetch(`${API_ADMIN}/orders?payment_status=all`, {
-          headers: { "x-admin-token": token },
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || "Error al cargar pedidos.");
-        }
-        allOrders = Array.isArray(data.orders) ? data.orders : [];
-        updateCounters(allOrders);
-        renderFilteredOrders();
-      } catch (err) {
-        ordersListContainerEl.innerHTML =
-          `<div class="status-msg">${escapeHtml(err.message || "Error al cargar pedidos.")}</div>`;
-      } finally {
-        btnRefresh.disabled = false;
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        loadOrders();
+      } else {
+        alert(data.error || "Error al actualizar");
       }
     }
 
-    async function approveOrder(key, currentRef, btn) {
-      const ref = window.prompt("Confirmar referencia de Pago Móvil:", currentRef === "-" ? "" : currentRef);
-      if (ref === null) return;
-      btn.disabled = true;
-      try {
-        const res = await fetch(`${API_ADMIN}/orders/${encodeURIComponent(key)}/verify-payment`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-admin-token": adminTokenInput.value.trim(),
-          },
-          body: JSON.stringify({ payment_reference: ref.trim() || null }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo aprobar");
-        await fetchOrders();
-      } catch (err) {
-        alert(err.message);
-        btn.disabled = false;
-      }
-    }
-
-    async function rejectOrder(key, btn) {
-      const reason = window.prompt("Motivo del rechazo:", "Pago no verificado");
-      if (reason === null) return;
-      btn.disabled = true;
-      try {
-        const res = await fetch(`${API_ADMIN}/orders/${encodeURIComponent(key)}/reject`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-admin-token": adminTokenInput.value.trim(),
-          },
-          body: JSON.stringify({ reason }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo rechazar");
-        await fetchOrders();
-      } catch (err) {
-        alert(err.message);
-        btn.disabled = false;
-      }
-    }
-
-    filterTabsEl.querySelectorAll(".ftab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        currentFilter = tab.dataset.filter;
-        filterTabsEl.querySelectorAll(".ftab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        renderFilteredOrders();
-      });
-    });
-
-    btnRefresh.addEventListener("click", fetchOrders);
-    btnExit.addEventListener("click", () => {
-      adminTokenInput.value = "";
-      sessionStorage.removeItem(TOKEN_KEY);
-      allOrders = [];
-      updateCounters([]);
-      ordersListContainerEl.innerHTML =
-        `<div class="status-msg">Sesión cerrada. Ingresa tu token para cargar pedidos.</div>`;
-    });
-
-    loadHealthUptime();
-    if (adminTokenInput.value.trim()) {
-      fetchOrders();
-    }
+    loadBtn.addEventListener("click", loadOrders);
+    if (keyInput.value) loadOrders();
   </script>
 </body>
 </html>
