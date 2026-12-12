@@ -1,6 +1,6 @@
 import express from "express";
-import { centralOneApi } from "../services/centralOne.js";
-import { verifyPaymentAndDispatchOrder } from "../services/orders.js";
+import { centralOneApi } from "./centralOne.js";
+import { verifyPaymentAndDispatchOrder } from "./orders.js";
 
 export function mountAdminCentralOneRoutes(app, pool) {
   const router = express.Router();

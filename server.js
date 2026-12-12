@@ -4,13 +4,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import pg from "pg";
-import { verifyCentralOneSignature } from "./services/centralOne.js";
-import { registerPendingPaymentOrder } from "./services/orders.js";
-import { calculateCatalogPriceBs } from "./services/pricing.js";
-import { mountAdminCentralOneRoutes } from "./routes/adminCentralOne.js";
+import { verifyCentralOneSignature } from "./centralOne.js";
+import { registerPendingPaymentOrder } from "./orders.js";
+import { calculateCatalogPriceBs } from "./pricing.js";
+import { mountAdminCentralOneRoutes } from "./adminCentralOne.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const publicDir = path.join(__dirname, "Public");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -46,7 +47,7 @@ pool.on("error", (err) => {
 });
 
 async function initDatabase() {
-  const schemaPath = path.join(__dirname, "sql", "schema.sql");
+  const schemaPath = path.join(__dirname, "schema.sql");
   if (fs.existsSync(schemaPath)) {
     const sql = fs.readFileSync(schemaPath, "utf8");
     await pool.query(sql);
@@ -183,7 +184,11 @@ app.post(
 );
 
 app.use(express.json({ limit: "1mb" }));
-app.use(express.static(__dirname));
+app.use(express.static(publicDir));
+
+app.get(["/admin", "/admin.html"], (_req, res) => {
+  res.sendFile(path.join(publicDir, "admin.html"));
+});
 
 app.get("/api/catalog", async (req, res) => {
   try {
@@ -254,7 +259,6 @@ app.post("/api/quote", (req, res) => {
   }
 });
 
-// Registra el pedido con comprobante/Pago Movil en estado awaiting_payment hasta su validacion
 app.post("/api/orders", async (req, res) => {
   try {
     const idempotencyKey =
