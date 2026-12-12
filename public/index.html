@@ -24,24 +24,19 @@
     .spirit-glow { animation: pulseGlow 3s ease-in-out infinite; }
   </style>
 </head>
-<body class="bg-slate-950 text-white font-sans min-h-screen pb-24 relative">
-  <!-- Fondo de Kurumi Tokisaki con respaldo de color garantizado -->
+<body class="bg-slate-950 text-white font-sans min-h-screen pb-28 relative">
   <div class="fixed inset-0 w-full h-full z-[-2] bg-cover bg-center bg-no-repeat bg-[#120408]" style="background-image: url('/kurumi-bg.jpg');"></div>
   <div class="fixed inset-0 z-[-1] bg-slate-950/35 backdrop-blur-[1px]"></div>
 
-  <!-- Banner SokovmcDigital -->
   <header class="relative bg-slate-950/50 backdrop-blur-md py-8 px-4 text-center overflow-hidden shadow-2xl border-b border-rose-500/30">
     <div class="relative max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="text-left">
         <span class="bg-rose-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow">SokovmcDigital</span>
         <h1 class="text-3xl md:text-5xl font-black mt-2 bg-gradient-to-r from-cyan-400 via-purple-400 to-rose-400 bg-clip-text text-transparent">TIENDA OFICIAL</h1>
-        <p class="text-slate-200 text-xs md:text-sm mt-1">Recargas oficiales y 100% seguras para tus juegos favoritos.</p>
+        <p class="text-slate-200 text-xs md:text-sm mt-1">Recargas oficiales y seguras para tus juegos favoritos.</p>
       </div>
-      
-      <!-- Emblemas de los 3 Espíritus (Date A Live) -->
+
       <div class="flex gap-3 animate-float spirit-glow">
-        
-        <!-- 1. Kurumi Tokisaki (Nightmare - Zafkiel) -->
         <div class="bg-rose-950/60 border border-rose-500/80 px-3 py-2.5 rounded-2xl text-center backdrop-blur-md shadow-[0_0_15px_rgba(244,63,94,0.4)] flex flex-col items-center justify-center min-w-[82px]">
           <svg class="w-8 h-8 text-amber-400 animate-spin-slow" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
             <circle cx="32" cy="32" r="26" stroke="#f43f5e" stroke-dasharray="4 3"/>
@@ -54,7 +49,6 @@
           <span class="text-[8px] text-amber-300/90 font-semibold">Zafkiel</span>
         </div>
 
-        <!-- 2. Tohka Yatogami (Princess - Sandalphon) -->
         <div class="bg-purple-950/60 border border-purple-400/80 px-3 py-2.5 rounded-2xl text-center backdrop-blur-md shadow-[0_0_15px_rgba(168,85,247,0.4)] flex flex-col items-center justify-center min-w-[82px]">
           <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
             <polygon points="32,4 52,24 32,60 12,24" fill="url(#tohkaGrad)" stroke="#e879f9" stroke-width="2.5"/>
@@ -70,7 +64,6 @@
           <span class="text-[8px] text-fuchsia-300/90 font-semibold">Sandalphon</span>
         </div>
 
-        <!-- 3. Origami Tobiichi / Yoshino (Angel / Hermit) -->
         <div class="bg-cyan-950/60 border border-cyan-400/80 px-3 py-2.5 rounded-2xl text-center backdrop-blur-md shadow-[0_0_15px_rgba(34,211,238,0.4)] flex flex-col items-center justify-center min-w-[82px]">
           <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
             <polygon points="32,6 38,24 58,24 42,36 48,54 32,43 16,54 22,36 6,24 26,24" fill="url(#angelGrad)" stroke="#67e8f9" stroke-width="2"/>
@@ -85,41 +78,34 @@
           <span class="block text-[9px] text-cyan-300 font-black tracking-wider mt-1.5">ANGEL</span>
           <span class="text-[8px] text-sky-200/90 font-semibold">Metatron</span>
         </div>
-
       </div>
     </div>
   </header>
 
   <main class="max-w-3xl mx-auto px-4 mt-6">
-    
-    <!-- Botones de Selección de Juego -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
       <button type="button" onclick="seleccionarJuego('Free Fire')" id="btn-ff" class="py-3.5 px-3 bg-gradient-to-r from-blue-600 to-indigo-600 font-black rounded-2xl shadow-xl transition transform active:scale-95 border border-blue-400 flex flex-col items-center justify-center gap-1">
-        <span class="text-base">⚡ Free Fire</span>
-        <span class="text-[11px] font-normal text-blue-100">Diamantes, Cajas y EVO</span>
+        <span class="text-sm sm:text-base">⚡ Free Fire</span>
+        <span class="text-[11px] font-normal text-blue-100">Diamantes y Pases</span>
       </button>
       <button type="button" onclick="seleccionarJuego('Blood Strike')" id="btn-bs" class="py-3.5 px-3 bg-slate-950/60 backdrop-blur-md text-slate-300 font-bold rounded-2xl shadow-xl transition transform active:scale-95 border border-slate-700/60 flex flex-col items-center justify-center gap-1 hover:border-purple-500/60">
-        <span class="text-base">🔥 Blood Strike</span>
-        <span class="text-[11px] font-normal text-slate-400">Oro y Pases Élite</span>
+        <span class="text-sm sm:text-base">🔥 Blood Strike</span>
+        <span class="text-[11px] font-normal text-slate-400">BC y Pases</span>
       </button>
       <button type="button" onclick="seleccionarJuego('Mobile Legends Bang Bang')" id="btn-ml" class="py-3.5 px-3 bg-slate-950/60 backdrop-blur-md text-slate-300 font-bold rounded-2xl shadow-xl transition transform active:scale-95 border border-slate-700/60 flex flex-col items-center justify-center gap-1 hover:border-cyan-500/60">
-        <span class="text-base">💎 Mobile Legends</span>
+        <span class="text-sm sm:text-base">💎 Mobile Legends</span>
         <span class="text-[11px] font-normal text-slate-400">Diamantes y Pases</span>
+      </button>
+      <button type="button" onclick="seleccionarJuego('PUBG Mobile')" id="btn-pubg" class="py-3.5 px-3 bg-slate-950/60 backdrop-blur-md text-slate-300 font-bold rounded-2xl shadow-xl transition transform active:scale-95 border border-slate-700/60 flex flex-col items-center justify-center gap-1 hover:border-amber-500/60">
+        <span class="text-sm sm:text-base">🎯 PUBG Mobile</span>
+        <span class="text-[11px] font-normal text-slate-400">UC Globales</span>
+      </button>
+      <button type="button" onclick="seleccionarJuego('Arena Breakout')" id="btn-arena" class="col-span-2 sm:col-span-2 py-3.5 px-3 bg-slate-950/60 backdrop-blur-md text-slate-300 font-bold rounded-2xl shadow-xl transition transform active:scale-95 border border-slate-700/60 flex flex-col items-center justify-center gap-1 hover:border-emerald-500/60">
+        <span class="text-sm sm:text-base">🪖 Arena Breakout</span>
+        <span class="text-[11px] font-normal text-slate-400">Bonds Oficiales</span>
       </button>
     </div>
 
-    <!-- Streaming y Contacto -->
-    <div class="bg-slate-950/60 backdrop-blur-md border border-purple-500/30 rounded-2xl p-5 mb-6 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>
-        <h3 class="text-base font-bold text-purple-300 flex items-center gap-2">📺 Cuentas de Streaming Disponibles</h3>
-        <p class="text-xs text-slate-300 mt-0.5">Netflix, Disney+, Max, Prime Video, YouTube Premium y más.</p>
-      </div>
-      <a href="https://wa.me/584128043503?text=Hola,%20vengo%20de%20SokovmcDigital%20y%20quiero%20pedir%20información%20de%20cuentas%20de%20streaming." target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2 whitespace-nowrap active:scale-95">
-        💬 Pedir Streaming x WhatsApp
-      </a>
-    </div>
-
-    <!-- Datos de Pago -->
     <div class="bg-slate-950/60 backdrop-blur-md border border-rose-500/30 rounded-2xl p-5 mb-6 shadow-2xl">
       <h3 class="text-base font-bold text-cyan-400 mb-3 flex items-center gap-2">💳 Métodos de Pago Oficiales</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -132,24 +118,23 @@
           <p class="text-slate-300 mt-1">Teléfono: <span class="font-mono text-white select-all font-bold">04128043503</span></p>
           <button type="button" onclick="copiarPagoMovil()" class="mt-2.5 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] py-2 rounded-lg transition active:scale-95">📋 Copiar Datos Pago Móvil</button>
         </div>
-        
+
         <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
           <div class="font-bold text-yellow-400 mb-1.5 flex justify-between items-center">
             <span>🟡 Binance Pay</span>
             <span class="text-[10px] bg-yellow-500/20 text-yellow-300 px-2 py-0.5 rounded">USDT</span>
           </div>
-          <p class="text-slate-300">Binance Pay ID:</p>
+          <p class="text-slate-300">Binance Pay ID (Luis Carrasquel 10):</p>
           <p class="font-mono text-white select-all font-bold text-sm mt-0.5">1103263593</p>
           <button type="button" onclick="copiarBinance()" class="mt-2.5 w-full bg-yellow-600 hover:bg-yellow-500 text-black font-bold text-[11px] py-2 rounded-lg transition active:scale-95">📋 Copiar Binance ID</button>
         </div>
       </div>
     </div>
 
-    <!-- Formulario -->
     <form id="order-form" onsubmit="enviarPedido(event)" class="bg-slate-950/60 backdrop-blur-md border border-rose-500/30 rounded-2xl p-6 shadow-2xl space-y-4">
       <input type="hidden" id="selected-game" value="Free Fire">
       <input type="hidden" id="player_region" value="LATAM">
-      
+
       <div class="flex items-center justify-between bg-slate-950/80 px-4 py-2.5 rounded-xl border border-slate-800">
         <span class="text-xs text-slate-400">Juego Seleccionado:</span>
         <span id="game-badge" class="font-extrabold text-cyan-400 text-sm">Free Fire</span>
@@ -159,9 +144,7 @@
         <label class="block text-xs font-semibold mb-1 text-slate-200">🎮 ID de Jugador</label>
         <div class="flex flex-col sm:flex-row gap-2">
           <input type="text" id="player_id" required placeholder="Ingresa tu ID de usuario" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 font-mono">
-          
           <input type="text" id="zone_id" placeholder="Zone ID (Ej: 1234)" class="hidden sm:w-44 bg-slate-950/90 border border-cyan-500/60 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-400 font-mono">
-          
           <button type="button" onclick="validarJugador()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-4 py-3 sm:py-0 rounded-xl shadow transition whitespace-nowrap active:scale-95">
             🔍 Verificar
           </button>
@@ -173,12 +156,12 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold mb-1 text-slate-200">📦 Paquete, Cajas o Fragmentos EVO</label>
+          <label class="block text-xs font-semibold mb-1 text-slate-200">📦 Paquete o Pase</label>
           <select id="package_name" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500">
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold mb-1 text-slate-200">📱 Tu Teléfono (Pago Móvil)</label>
+          <label class="block text-xs font-semibold mb-1 text-slate-200">📱 Tu Teléfono / WhatsApp</label>
           <input type="text" id="phone" required placeholder="04120000000" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 font-mono">
         </div>
       </div>
@@ -193,7 +176,7 @@
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1 text-slate-200">🔢 Número de Referencia</label>
-          <input type="text" id="reference" required placeholder="Últimos dígitos o referencia" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 font-mono">
+          <input type="text" id="reference" required minlength="6" placeholder="Mínimo 6 dígitos de referencia" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 font-mono">
         </div>
       </div>
 
@@ -206,36 +189,79 @@
     </form>
   </main>
 
+  <a href="https://wa.me/584128043503?text=Hola%20SokovmcDigital%2C%20necesito%20soporte%20con%20una%20recarga."
+     target="_blank" rel="noopener"
+     class="fixed bottom-5 right-5 z-50 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm px-4 py-3.5 rounded-full shadow-[0_0_25px_rgba(16,185,129,0.55)] flex items-center gap-2 transition transform hover:scale-105 active:scale-95">
+    <span class="text-base">💬</span>
+    <span>Soporte WhatsApp</span>
+  </a>
+
   <script>
     const paquetesFreeFire = [
-      "110 Diamantes -> 830 Bs / $0.83",
-      "341 Diamantes -> 2.485 Bs / $2.49",
-      "572 Diamantes -> 4.100 Bs / $4.10",
-      "1.166 Diamantes -> 7.690 Bs / $7.70",
-      "2.398 Diamantes -> 14.972 Bs / $14.97",
-      "6.160 Diamantes -> 37.935 Bs / $37.94",
-      "Membresía: Tarjeta Semanal -> 1.910 Bs / $1.91",
-      "Membresía: Tarjeta Mensual -> 8.576 Bs / $8.58",
-      "50 Cajas de Fragmentos Evo -> 7.020 Bs / $7.02",
-      "100 Cajas de Fragmentos Evo -> 14.040 Bs / $14.04",
-      "Fragmentos Evo (AWM / Woodpecker) -> Consultar / $5.50"
+      "110 Diamantes -> Bs 860 / $0.79",
+      "341 Diamantes -> Bs 2.580 / $2.36",
+      "572 Diamantes -> Bs 4.230 / $3.86",
+      "1.166 Diamantes -> Bs 8.105 / $7.40",
+      "2.398 Diamantes -> Bs 16.030 / $14.64",
+      "6.160 Diamantes -> Bs 40.820 / $37.28",
+      "Pase Booyah -> Bs 2.880 / $2.63",
+      "Tarjeta Semanal Básica -> Bs 475 / $0.43",
+      "Tarjeta Semanal -> Bs 1.830 / $1.67",
+      "Tarjeta Mensual -> Bs 8.540 / $7.80",
+      "Paquete de Nivel Nv. 6 -> Bs 310 / $0.28",
+      "Paquete de Nivel Nv. 10-25 -> Bs 495 / $0.45",
+      "Paquete de Nivel Nv. 30 -> Bs 820 / $0.75"
     ];
 
     const paquetesBloodStrike = [
-      "105 Oro -> 830,00 Bs / $0.83",
-      "320 Oro -> 2.487,00 Bs / $2.49",
-      "540 Oro -> 4.146,00 Bs / $4.15",
-      "1,100 Oro -> 8.288,00 Bs / $8.29",
-      "2,260 Oro -> 16.573,00 Bs / $16.57",
-      "Pase élite básico -> 3.551,00 Bs / $3.55"
+      "105 BC -> Bs 880 / $0.80",
+      "320 BC -> Bs 2.640 / $2.41",
+      "540 BC -> Bs 4.400 / $4.02",
+      "645 BC -> Bs 5.315 / $4.85",
+      "860 BC -> Bs 7.090 / $6.47",
+      "1.100 BC -> Bs 8.800 / $8.04",
+      "1.310 BC -> Bs 10.655 / $9.73",
+      "1.640 BC -> Bs 13.315 / $12.16",
+      "2.260 BC -> Bs 17.590 / $16.06",
+      "2.800 BC -> Bs 22.195 / $20.27",
+      "3.360 BC -> Bs 26.650 / $24.34",
+      "5.800 BC -> Bs 43.970 / $40.16",
+      "9.160 BC -> Bs 71.065 / $64.90",
+      "10.260 BC -> Bs 79.945 / $73.01",
+      "17.400 BC -> Bs 133.240 / $121.68",
+      "23.200 BC -> Bs 177.655 / $162.24",
+      "29.000 BC -> Bs 222.070 / $202.80",
+      "58.000 BC -> Bs 444.140 / $405.61",
+      "Lucky Bag Week -> Bs 955 / $0.87",
+      "Season Pass -> Bs 1.040 / $0.95",
+      "Level Up Pass -> Bs 1.940 / $1.77",
+      "Strike Pass Elite -> Bs 3.765 / $3.44",
+      "Strike Pass Premium -> Bs 8.610 / $7.86"
     ];
 
     const paquetesMobileLegends = [
-      "50+5 Diamantes -> 831 Bs / $0.83",
-      "150+15 Diamantes -> 2.490 Bs / $2.49",
-      "250+25 Diamantes -> 3.994 Bs / $3.99",
-      "500+65 Diamantes -> 8.202 Bs / $8.20",
-      "Pase Semanal -> 1.599 Bs / $1.60"
+      "86 Diamantes -> Bs 1.390 / $1.27",
+      "172 Diamantes -> Bs 2.775 / $2.53",
+      "257 Diamantes -> Bs 3.990 / $3.64",
+      "706 Diamantes -> Bs 11.030 / $10.07",
+      "2.195 Diamantes -> Bs 32.410 / $29.59",
+      "Pase Semanal -> Bs 1.705 / $1.56"
+    ];
+
+    const paquetesPubgMobile = [
+      "60 UC -> Bs 990 / $0.90",
+      "325 UC -> Bs 4.995 / $4.56",
+      "660 UC -> Bs 9.975 / $9.11",
+      "1.800 UC -> Bs 25.025 / $22.85",
+      "3.850 UC -> Bs 49.915 / $45.58"
+    ];
+
+    const paquetesArenaBreakout = [
+      "66 Bonds -> Bs 860 / $0.78",
+      "335 Bonds -> Bs 4.350 / $3.97",
+      "675 Bonds -> Bs 8.725 / $7.96",
+      "1.690 Bonds -> Bs 21.750 / $19.86",
+      "3.400 Bonds -> Bs 43.550 / $39.77"
     ];
 
     function seleccionarJuego(juego) {
@@ -248,6 +274,8 @@
       const btnFF = document.getElementById('btn-ff');
       const btnBS = document.getElementById('btn-bs');
       const btnML = document.getElementById('btn-ml');
+      const btnPubg = document.getElementById('btn-pubg');
+      const btnArena = document.getElementById('btn-arena');
       const badge = document.getElementById('game-badge');
       const zoneInput = document.getElementById('zone_id');
 
@@ -256,44 +284,49 @@
       btnFF.className = inactiveClass + " hover:border-blue-500/60";
       btnBS.className = inactiveClass + " hover:border-purple-500/60";
       btnML.className = inactiveClass + " hover:border-cyan-500/60";
+      btnPubg.className = inactiveClass + " hover:border-amber-500/60";
+      btnArena.className = "col-span-2 sm:col-span-2 " + inactiveClass + " hover:border-emerald-500/60";
+
+      let lista = paquetesFreeFire;
 
       if (juego === 'Free Fire') {
         badge.innerText = "Free Fire";
         btnFF.className = "py-3.5 px-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black rounded-2xl shadow-xl transition transform active:scale-95 border border-blue-400 flex flex-col items-center justify-center gap-1";
         zoneInput.classList.add('hidden');
         zoneInput.required = false;
-
-        paquetesFreeFire.forEach(pkg => {
-          const opt = document.createElement('option');
-          opt.value = pkg;
-          opt.textContent = pkg;
-          selectPkg.appendChild(opt);
-        });
+        lista = paquetesFreeFire;
       } else if (juego === 'Blood Strike') {
         badge.innerText = "Blood Strike";
         btnBS.className = "py-3.5 px-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-black rounded-2xl shadow-xl transition transform active:scale-95 border border-purple-400 flex flex-col items-center justify-center gap-1";
         zoneInput.classList.add('hidden');
         zoneInput.required = false;
-
-        paquetesBloodStrike.forEach(pkg => {
-          const opt = document.createElement('option');
-          opt.value = pkg;
-          opt.textContent = pkg;
-          selectPkg.appendChild(opt);
-        });
-      } else {
+        lista = paquetesBloodStrike;
+      } else if (juego === 'Mobile Legends Bang Bang') {
         badge.innerText = "Mobile Legends Bang Bang";
         btnML.className = "py-3.5 px-3 bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-black rounded-2xl shadow-xl transition transform active:scale-95 border border-cyan-400 flex flex-col items-center justify-center gap-1";
         zoneInput.classList.remove('hidden');
         zoneInput.required = true;
-
-        paquetesMobileLegends.forEach(pkg => {
-          const opt = document.createElement('option');
-          opt.value = pkg;
-          opt.textContent = pkg;
-          selectPkg.appendChild(opt);
-        });
+        lista = paquetesMobileLegends;
+      } else if (juego === 'PUBG Mobile') {
+        badge.innerText = "PUBG Mobile";
+        btnPubg.className = "py-3.5 px-3 bg-gradient-to-r from-amber-600 to-orange-600 text-white font-black rounded-2xl shadow-xl transition transform active:scale-95 border border-amber-400 flex flex-col items-center justify-center gap-1";
+        zoneInput.classList.add('hidden');
+        zoneInput.required = false;
+        lista = paquetesPubgMobile;
+      } else if (juego === 'Arena Breakout') {
+        badge.innerText = "Arena Breakout";
+        btnArena.className = "col-span-2 sm:col-span-2 py-3.5 px-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black rounded-2xl shadow-xl transition transform active:scale-95 border border-emerald-400 flex flex-col items-center justify-center gap-1";
+        zoneInput.classList.add('hidden');
+        zoneInput.required = false;
+        lista = paquetesArenaBreakout;
       }
+
+      lista.forEach(pkg => {
+        const opt = document.createElement('option');
+        opt.value = pkg;
+        opt.textContent = pkg;
+        selectPkg.appendChild(opt);
+      });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -355,9 +388,17 @@
 
     async function enviarPedido(e) {
       e.preventDefault();
+      const rawRef = document.getElementById('reference').value.trim();
+      const cleanDigits = rawRef.replace(/\D/g, '');
+
+      if (cleanDigits.length < 6) {
+        alert('⚠️ El número de referencia debe contener al menos 6 dígitos.');
+        return;
+      }
+
       const btn = document.getElementById('submit-btn');
       btn.disabled = true;
-      btn.innerText = '⏳ Verificando y enviando...';
+      btn.innerText = '⏳ Verificando comprobante...';
 
       try {
         const formData = new FormData();
@@ -365,20 +406,23 @@
         const zoneId = document.getElementById('zone_id').value.trim();
 
         formData.append('game', game);
-        formData.append('player_id', document.getElementById('player_id').value);
+        formData.append('player_id', document.getElementById('player_id').value.trim());
         formData.append('server', zoneId || document.getElementById('player_region').value);
         if (zoneId) formData.append('zone', zoneId);
         formData.append('package_name', document.getElementById('package_name').value);
-        formData.append('phone', document.getElementById('phone').value);
+        formData.append('phone', document.getElementById('phone').value.trim());
         formData.append('payment_method', document.getElementById('payment_method').value);
-        formData.append('reference', document.getElementById('reference').value);
+        formData.append('reference', rawRef);
         formData.append('receipt', document.getElementById('receipt').files[0]);
 
         const res = await fetch('/api/orders/submit', { method: 'POST', body: formData });
         const data = await res.json();
-        
-        if(data.success) {
-          alert('✅ ¡Pedido enviado con éxito!');
+
+        if (data.success) {
+          const msgExtra = data.autoApproved
+            ? '\n⚡ Pago verificado automáticamente y recarga procesada.'
+            : '\n📋 Comprobante validado y registrado sin duplicados.';
+          alert('✅ ¡Pedido enviado con éxito!' + msgExtra);
           document.getElementById('order-form').reset();
           document.getElementById('player-info-box').classList.add('hidden');
           seleccionarJuego(game);
