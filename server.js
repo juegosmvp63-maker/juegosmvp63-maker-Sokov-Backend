@@ -1,4 +1,4 @@
-// Build stamp: 1797047891 | UI: classic-cards-menu
+// Build stamp: 1797048354 | UI: classic-cards-fixed-js
 import express from 'express';
 import fetch from 'node-fetch';
 import dotenv from 'dotenv';
@@ -225,4 +225,4 @@ app.post('/api/player/validate', async (req, res) => {
   });
 });
 
-app.listen(PORT, () => console.log(`Servidor en puerto ${PORT} (build 1797047891 | classic-cards-menu)`));
+app.listen(PORT, () => console.log(`Servidor en puerto ${PORT} (build 1797048354 | classic-cards-fixed-js)`));
