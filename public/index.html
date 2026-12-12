@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="sokov-build" content="1797048946" />
-  <meta name="sokov-ui" content="classic-cards-fixed-js" />
+  <meta name="sokov-build" content="1797055000" />
+  <meta name="sokov-ui" content="classic-cards-v7" />
   <title>SokovmcDigital - Tienda Oficial</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -490,6 +490,8 @@
     .pkg-card {
       position: relative;
       background: var(--bg-card);
+      width: 100%;
+      font-family: inherit;
       border: 1.5px solid rgba(255, 255, 255, 0.1);
       border-radius: 15px;
       padding: 13px;
@@ -976,7 +978,7 @@
       const strip = document.getElementById("gamesStrip");
       const list = CATALOG[state.tab] || CATALOG.juegos;
       strip.innerHTML = list.map((g, i) => `
-        <button class="game-chip ${i === state.gameIndex ? "active" : ""}" type="button" onclick="selectGame(${i})">
+        <button class="game-chip ${i === state.gameIndex ? "active" : ""}" type="button" data-game-index="${i}">
           <div class="game-chip-title">${g.name}</div>
           <div class="game-chip-tag">${g.tag}</div>
         </button>
@@ -992,7 +994,7 @@
         const finalPrice = getDiscountedPrice(pkg.basePrice);
         const isSelected = pkg.id === getSelectedPackage().id;
         return `
-          <div class="pkg-card ${isSelected ? "selected" : ""}" onclick="selectPackage('${pkg.id}')">
+          <button class="pkg-card ${isSelected ? "selected" : ""}" type="button" data-pkg-id="${pkg.id}">
             <div class="pkg-top">
               <div class="pkg-amount">${pkg.amount}</div>
               ${pkg.badge ? `<span class="pkg-badge">${pkg.badge}</span>` : ""}
@@ -1000,7 +1002,7 @@
             <div class="pkg-bonus">${pkg.bonus}</div>
             ${state.couponApplied ? `<span class="pkg-strike">${formatBs(pkg.basePrice)}</span>` : ""}
             <div class="pkg-price ${state.couponApplied ? "discounted" : ""}">${formatBs(finalPrice)}</div>
-          </div>
+          </button>
         `;
       }).join("");
     }
@@ -1046,7 +1048,8 @@ Teléfono: 04128043503");
       const pkg = getSelectedPackage();
       const finalPrice = getDiscountedPrice(pkg.basePrice);
       const codeInfo = state.couponApplied ? ` | Código: ${state.activeCode}` : "";
-      const msg = `Hola sokovmcdigital, quiero realizar una recarga:%0A• Juego: ${encodeURIComponent(game.name)}%0A• ID: ${encodeURIComponent(playerId)}%0A• Paquete: ${encodeURIComponent(pkg.amount)}%0A• Total: ${encodeURIComponent(formatBs(finalPrice))}${encodeURIComponent(codeInfo)}`;
+      const rawMsg = `Hola sokovmcdigital, quiero realizar una recarga:\n• Juego: ${game.name}\n• ID: ${playerId}\n• Paquete: ${pkg.amount}\n• Total: ${formatBs(finalPrice)}${codeInfo}`;
+      const msg = encodeURIComponent(rawMsg);
       window.open(`https://wa.me/584128043503?text=${msg}`, "_blank", "noopener,noreferrer");
     }
 
