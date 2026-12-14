@@ -1,7 +1,9 @@
 require("dotenv").config();
 const path = require("path");
+const fs = require("fs");
 const crypto = require("crypto");
 const express = require("express");
+const multer = require("multer");
 const { Pool } = require("pg");
 const {
   generateIdempotencyKey,
@@ -16,6 +18,47 @@ const PORT = Number(process.env.PORT || 3000);
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false
+});
+
+function resolvePublicDir() {
+  const candidates = [
+    path.join(__dirname, "public"),
+    path.join(__dirname, "..", "public"),
+    path.join(process.cwd(), "public"),
+    path.join(process.cwd(), "sok77", "public")
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(path.join(p, "index.html"))) return p;
+  }
+  return candidates[0];
+}
+
+function resolvePublicFile(filename) {
+  return path.join(resolvePublicDir(), filename);
+}
+
+const uploadsDir = path.join(resolvePublicDir(), "uploads");
+fs.mkdirSync(uploadsDir, { recursive: true });
+
+const storage = multer.diskStorage({
+  destination: (_req, _file, cb) => cb(null, uploadsDir),
+  filename: (_req, file, cb) => {
+    const ext = path.extname(file.originalname || "").toLowerCase().replace(/[^a-z0-9.]/g, "") || ".jpg";
+    const safeExt = [".jpg", ".jpeg", ".png", ".webp", ".pdf"].includes(ext) ? ext : ".jpg";
+    cb(null, `comp_${Date.now()}_${crypto.randomBytes(4).toString("hex")}${safeExt}`);
+  }
+});
+
+const uploadReceipt = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const allowed = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+    if (!allowed.includes(file.mimetype)) {
+      return cb(new Error("invalid_receipt_type"));
+    }
+    return cb(null, true);
+  }
 });
 
 function getWebhookSecret() {
@@ -66,7 +109,7 @@ const FREE_FIRE_SEED = [
   { productKey: "ff-110-dias", name: "110 Diamantes", priceBs: 890 },
   { productKey: "ff-341-dias", name: "341 Diamantes", priceBs: 2610 },
   { productKey: "ff-572-dias", name: "572 Diamantes", priceBs: 4260 },
-  { productKey: "ff-1166-dias", name: "1.166 Diamantes", priceBs: 8135 },
+  { productKey: "ff-1166-dias", name: "1.166 Diamantes", price_bs: 8135 },
   { productKey: "ff-2398-dias", name: "2.398 Diamantes", priceBs: 16060 },
   { productKey: "ff-6160-dias", name: "6.160 Diamantes", priceBs: 40850 },
   { productKey: "ff-pase-booyah", name: "Pase Booyah", priceBs: 2910 },
@@ -76,7 +119,7 @@ const FREE_FIRE_SEED = [
   { productKey: "ff-nivel-6", name: "Paquete de Nivel - Nv. 6", priceBs: 340 },
   { productKey: "ff-nivel-10-25", name: "Paquete de Nivel - Nv. 10-25", priceBs: 515 },
   { productKey: "ff-nivel-30", name: "Paquete de Nivel - Nv. 30", priceBs: 850 }
-];
+].map((x) => ({ ...x, priceBs: x.priceBs ?? x.price_bs }));
 
 const BLOOD_STRIKE_SEED = [
   { productKey: "bs-105-bc", name: "105 BC", priceBs: 880 },
@@ -170,6 +213,10 @@ async function ensureDefaultCatalog(client) {
   }
 }
 
+async function ensureOrdersSchema(client) {
+  await client.query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS receipt_url VARCHAR(255)`);
+}
+
 app.post("/webhooks/central-one", express.raw({ type: "*/*" }), async (req, res) => {
   const signature =
     req.header("X-CentralOne-Signature") ||
@@ -229,7 +276,7 @@ app.post("/webhooks/central-one", express.raw({ type: "*/*" }), async (req, res)
 });
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(resolvePublicDir()));
 
 app.get("/api/config/pago-movil", (_req, res) => {
   return res.status(200).json({
@@ -282,7 +329,17 @@ app.get("/api/catalog", async (_req, res) => {
   }
 });
 
-app.post("/api/orders", async (req, res) => {
+function handleOrderUpload(req, res, next) {
+  uploadReceipt.single("receiptFile")(req, res, (err) => {
+    if (!err) return next();
+    if (err.code === "LIMIT_FILE_SIZE") {
+      return res.status(400).json({ ok: false, error: "receipt_too_large", message: "El comprobante supera el limite de 5 MB." });
+    }
+    return res.status(400).json({ ok: false, error: "invalid_receipt", message: "Formato de comprobante no valido (usa JPG, PNG, WEBP o PDF)." });
+  });
+}
+
+app.post("/api/orders", handleOrderUpload, async (req, res) => {
   const { productKey, playerId, zoneId, paymentRef, reportedAmountBs, couponCode } = req.body || {};
 
   if (!productKey || !playerId || !paymentRef) {
@@ -295,10 +352,13 @@ app.post("/api/orders", async (req, res) => {
     return res.status(400).json({ ok: false, error: "invalid_reported_amount" });
   }
 
+  const receiptUrl = req.file ? `/uploads/${req.file.filename}` : null;
+
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
     await ensureDefaultCatalog(client);
+    await ensureOrdersSchema(client);
 
     const dupRef = await client.query(`SELECT id FROM orders WHERE payment_ref = $1`, [cleanRef]);
     if (dupRef.rowCount > 0) {
@@ -334,10 +394,10 @@ app.post("/api/orders", async (req, res) => {
       `
       INSERT INTO orders (
         order_code, product_key, game, package_name, player_id, zone_id,
-        payment_ref, reported_amount_bs, base_price_bs, coupon_code,
+        payment_ref, receipt_url, reported_amount_bs, base_price_bs, coupon_code,
         discount_bs, expected_amount_bs, amount_mismatch, status
       )
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, 'pending_review')
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, 'pending_review')
       RETURNING *
       `,
       [
@@ -348,6 +408,7 @@ app.post("/api/orders", async (req, res) => {
         String(playerId).trim(),
         zoneId ? String(zoneId).trim() : null,
         cleanRef,
+        receiptUrl,
         numericAmount,
         basePriceBs,
         couponInfo.appliedCoupon || null,
@@ -375,6 +436,7 @@ app.post("/api/orders", async (req, res) => {
         playerId: created.player_id,
         zoneId: created.zone_id,
         paymentRef: created.payment_ref,
+        receiptUrl: created.receipt_url,
         reportedAmountBs: Number(created.reported_amount_bs),
         expectedAmountBs: Number(created.expected_amount_bs),
         amountMismatch: created.amount_mismatch,
@@ -548,7 +610,7 @@ app.post("/api/admin/orders/:id/reject", requireAdmin, async (req, res) => {
 });
 
 app.get("*", (_req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+  res.sendFile(resolvePublicFile("index.html"));
 });
 
 app.listen(PORT, () => {

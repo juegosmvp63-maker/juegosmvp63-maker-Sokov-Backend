@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS orders (
   player_id VARCHAR(120) NOT NULL,
   zone_id VARCHAR(80),
   payment_ref VARCHAR(120) UNIQUE NOT NULL,
+  receipt_url VARCHAR(255),
   reported_amount_bs NUMERIC(12, 2) NOT NULL,
   base_price_bs NUMERIC(12, 2) NOT NULL,
   coupon_code VARCHAR(60),
