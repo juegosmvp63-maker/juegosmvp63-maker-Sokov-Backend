@@ -245,23 +245,40 @@ app.get("/api/config/pago-movil", (_req, res) => {
 });
 
 app.get("/api/catalog", async (_req, res) => {
-  const client = await pool.connect();
   try {
-    await ensureDefaultCatalog(client);
-    const result = await client.query(
-      `
-      SELECT product_key, product_id, sku, game, name, price_bs, in_stock, available_for_sale
-      FROM catalog_products
-      WHERE available_for_sale = TRUE AND in_catalog = TRUE
-      ORDER BY game ASC, price_bs ASC
-      `
-    );
-    return res.status(200).json({ ok: true, products: result.rows });
+    if (!process.env.DATABASE_URL) {
+      return res.status(200).json({
+        ok: true,
+        products: ALL_SEEDS.map((x) => ({
+          product_key: x.productKey,
+          product_id: null,
+          sku: null,
+          game: x.game,
+          name: x.name,
+          price_bs: x.priceBs,
+          in_stock: true,
+          available_for_sale: true
+        }))
+      });
+    }
+    const client = await pool.connect();
+    try {
+      await ensureDefaultCatalog(client);
+      const result = await client.query(
+        `
+        SELECT product_key, product_id, sku, game, name, price_bs, in_stock, available_for_sale
+        FROM catalog_products
+        WHERE available_for_sale = TRUE AND in_catalog = TRUE
+        ORDER BY game ASC, price_bs ASC
+        `
+      );
+      return res.status(200).json({ ok: true, products: result.rows });
+    } finally {
+      client.release();
+    }
   } catch (err) {
     console.error("Error obteniendo catalogo:", err);
     return res.status(500).json({ ok: false, error: "catalog_error" });
-  } finally {
-    client.release();
   }
 });
 
