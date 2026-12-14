@@ -61,88 +61,88 @@ function aplicarCuponBs(priceBs, rawCouponCode) {
   };
 }
 
-// Catalogo con +30 Bs. aplicado a cada precio base
+// Precios de lista (sin los +30 Bs. adicionales)
 const FREE_FIRE_SEED = [
-  { productKey: "ff-110-dias", name: "110 Diamantes", priceBs: 920 },
-  { productKey: "ff-341-dias", name: "341 Diamantes", priceBs: 2640 },
-  { productKey: "ff-572-dias", name: "572 Diamantes", priceBs: 4290 },
-  { productKey: "ff-1166-dias", name: "1.166 Diamantes", priceBs: 8165 },
-  { productKey: "ff-2398-dias", name: "2.398 Diamantes", priceBs: 16090 },
-  { productKey: "ff-6160-dias", name: "6.160 Diamantes", priceBs: 40880 },
-  { productKey: "ff-pase-booyah", name: "Pase Booyah", priceBs: 2940 },
-  { productKey: "ff-semanal-basica", name: "Tarjeta Semanal Basica", priceBs: 530 },
-  { productKey: "ff-semanal", name: "Tarjeta Semanal", priceBs: 1890 },
-  { productKey: "ff-mensual", name: "Tarjeta Mensual", priceBs: 8600 },
-  { productKey: "ff-nivel-6", name: "Paquete de Nivel - Nv. 6", priceBs: 370 },
-  { productKey: "ff-nivel-10-25", name: "Paquete de Nivel - Nv. 10-25", priceBs: 545 },
-  { productKey: "ff-nivel-30", name: "Paquete de Nivel - Nv. 30", priceBs: 880 }
-];
+  { productKey: "ff-110-dias", name: "110 Diamantes", priceBs: 890 },
+  { productKey: "ff-341-dias", name: "341 Diamantes", priceBs: 2610 },
+  { productKey: "ff-572-dias", name: "572 Diamantes", priceBs: 4260 },
+  { productKey: "ff-1166-dias", name: "1.166 Diamantes", price_bs: 8135 },
+  { productKey: "ff-2398-dias", name: "2.398 Diamantes", priceBs: 16060 },
+  { productKey: "ff-6160-dias", name: "6.160 Diamantes", priceBs: 40850 },
+  { productKey: "ff-pase-booyah", name: "Pase Booyah", priceBs: 2910 },
+  { productKey: "ff-semanal-basica", name: "Tarjeta Semanal Basica", priceBs: 500 },
+  { productKey: "ff-semanal", name: "Tarjeta Semanal", priceBs: 1860 },
+  { productKey: "ff-mensual", name: "Tarjeta Mensual", priceBs: 8570 },
+  { productKey: "ff-nivel-6", name: "Paquete de Nivel - Nv. 6", priceBs: 340 },
+  { productKey: "ff-nivel-10-25", name: "Paquete de Nivel - Nv. 10-25", priceBs: 515 },
+  { productKey: "ff-nivel-30", name: "Paquete de Nivel - Nv. 30", priceBs: 850 }
+].map((x) => ({ ...x, priceBs: x.priceBs ?? x.price_bs }));
 
 const BLOOD_STRIKE_SEED = [
-  { productKey: "bs-105-bc", name: "105 BC", priceBs: 910 },
-  { productKey: "bs-320-bc", name: "320 BC", priceBs: 2670 },
-  { productKey: "bs-540-bc", name: "540 BC", priceBs: 4430 },
-  { productKey: "bs-645-bc", name: "645 BC", priceBs: 5345 },
-  { productKey: "bs-860-bc", name: "860 BC", priceBs: 7120 },
-  { productKey: "bs-1100-bc", name: "1.100 BC", priceBs: 8830 },
-  { productKey: "bs-1310-bc", name: "1.310 BC", priceBs: 10685 },
-  { productKey: "bs-1640-bc", name: "1.640 BC", priceBs: 13345 },
-  { productKey: "bs-2260-bc", name: "2.260 BC", priceBs: 17620 },
-  { productKey: "bs-2800-bc", name: "2.800 BC", priceBs: 22225 },
-  { productKey: "bs-3360-bc", name: "3.360 BC", priceBs: 26680 },
-  { productKey: "bs-5800-bc", name: "5.800 BC", priceBs: 44000 },
-  { productKey: "bs-9160-bc", name: "9.160 BC", priceBs: 71095 },
-  { productKey: "bs-10260-bc", name: "10.260 BC", priceBs: 79975 },
-  { productKey: "bs-17400-bc", name: "17.400 BC", priceBs: 133270 },
-  { productKey: "bs-23200-bc", name: "23.200 BC", priceBs: 177685 },
-  { productKey: "bs-29000-bc", name: "29.000 BC", priceBs: 222100 },
-  { productKey: "bs-58000-bc", name: "58.000 BC", priceBs: 444170 },
-  { productKey: "bs-lucky-bag-week", name: "Lucky Bag Week", priceBs: 985 },
-  { productKey: "bs-season-pass", name: "Season Pass", priceBs: 1070 },
-  { productKey: "bs-level-up-pass", name: "Level Up Pass", priceBs: 1970 },
-  { productKey: "bs-strike-pass-elite", name: "Strike Pass Elite", priceBs: 3795 },
-  { productKey: "bs-strike-pass-premium", name: "Strike Pass Premium", priceBs: 8640 }
+  { productKey: "bs-105-bc", name: "105 BC", priceBs: 880 },
+  { productKey: "bs-320-bc", name: "320 BC", priceBs: 2640 },
+  { productKey: "bs-540-bc", name: "540 BC", priceBs: 4400 },
+  { productKey: "bs-645-bc", name: "645 BC", priceBs: 5315 },
+  { productKey: "bs-860-bc", name: "860 BC", priceBs: 7090 },
+  { productKey: "bs-1100-bc", name: "1.100 BC", priceBs: 8800 },
+  { productKey: "bs-1310-bc", name: "1.310 BC", priceBs: 10655 },
+  { productKey: "bs-1640-bc", name: "1.640 BC", priceBs: 13315 },
+  { productKey: "bs-2260-bc", name: "2.260 BC", priceBs: 17590 },
+  { productKey: "bs-2800-bc", name: "2.800 BC", priceBs: 22195 },
+  { productKey: "bs-3360-bc", name: "3.360 BC", priceBs: 26650 },
+  { productKey: "bs-5800-bc", name: "5.800 BC", priceBs: 43970 },
+  { productKey: "bs-9160-bc", name: "9.160 BC", priceBs: 71065 },
+  { productKey: "bs-10260-bc", name: "10.260 BC", priceBs: 79945 },
+  { productKey: "bs-17400-bc", name: "17.400 BC", priceBs: 133240 },
+  { productKey: "bs-23200-bc", name: "23.200 BC", priceBs: 177655 },
+  { productKey: "bs-29000-bc", name: "29.000 BC", priceBs: 222070 },
+  { productKey: "bs-58000-bc", name: "58.000 BC", priceBs: 444140 },
+  { productKey: "bs-lucky-bag-week", name: "Lucky Bag Week", priceBs: 955 },
+  { productKey: "bs-season-pass", name: "Season Pass", priceBs: 1040 },
+  { productKey: "bs-level-up-pass", name: "Level Up Pass", priceBs: 1940 },
+  { productKey: "bs-strike-pass-elite", name: "Strike Pass Elite", priceBs: 3765 },
+  { productKey: "bs-strike-pass-premium", name: "Strike Pass Premium", priceBs: 8610 }
 ];
 
 const ARENA_BREAKOUT_SEED = [
-  { productKey: "abg-66-bonds", name: "66 Bonds", priceBs: 1090, costUsdt: 0.95 },
-  { productKey: "abg-335-bonds", name: "335 Bonds", priceBs: 5030, costUsdt: 4.65 },
-  { productKey: "abg-675-bonds", name: "675 Bonds", priceBs: 10030, costUsdt: 9.15 },
-  { productKey: "abg-monthly-advanced", name: "Monthly Advanced", priceBs: 1200, costUsdt: 1.05 },
-  { productKey: "abg-monthly-premium", name: "Monthly Premium", priceBs: 4300, costUsdt: 4.10 }
+  { productKey: "abg-66-bonds", name: "66 Bonds", priceBs: 1060, costUsdt: 0.95 },
+  { productKey: "abg-335-bonds", name: "335 Bonds", priceBs: 5000, costUsdt: 4.65 },
+  { productKey: "abg-675-bonds", name: "675 Bonds", priceBs: 10000, costUsdt: 9.15 },
+  { productKey: "abg-monthly-advanced", name: "Monthly Advanced", priceBs: 1170, costUsdt: 1.05 },
+  { productKey: "abg-monthly-premium", name: "Monthly Premium", priceBs: 4270, costUsdt: 4.10 }
 ];
 
 const HONOR_OF_KINGS_SEED = [
-  { productKey: "hok-16-tokens", name: "16 Tokens", priceBs: 275, costUsdt: 0.22 },
-  { productKey: "hok-80-tokens", name: "80 Tokens", priceBs: 1170, costUsdt: 1.02 },
-  { productKey: "hok-240-tokens", name: "240 Tokens", priceBs: 3180, costUsdt: 3.00 },
-  { productKey: "hok-400-tokens", name: "400 Tokens", priceBs: 5330, costUsdt: 4.95 },
-  { productKey: "hok-560-tokens", name: "560 Tokens", priceBs: 7355, costUsdt: 6.90 },
-  { productKey: "hok-830-tokens", name: "830 Tokens", priceBs: 10200, costUsdt: 9.75 },
-  { productKey: "hok-weekly-card", name: "Weekly Card", priceBs: 1280, costUsdt: 1.12 },
-  { productKey: "hok-weekly-card-plus", name: "Weekly Card Plus", priceBs: 3430, costUsdt: 3.30 }
+  { productKey: "hok-16-tokens", name: "16 Tokens", priceBs: 245, costUsdt: 0.22 },
+  { productKey: "hok-80-tokens", name: "80 Tokens", priceBs: 1140, costUsdt: 1.02 },
+  { productKey: "hok-240-tokens", name: "240 Tokens", priceBs: 3150, costUsdt: 3.00 },
+  { productKey: "hok-400-tokens", name: "400 Tokens", priceBs: 5300, costUsdt: 4.95 },
+  { productKey: "hok-560-tokens", name: "560 Tokens", priceBs: 7325, costUsdt: 6.90 },
+  { productKey: "hok-830-tokens", name: "830 Tokens", priceBs: 10170, costUsdt: 9.75 },
+  { productKey: "hok-weekly-card", name: "Weekly Card", priceBs: 1250, costUsdt: 1.12 },
+  { productKey: "hok-weekly-card-plus", name: "Weekly Card Plus", priceBs: 3400, costUsdt: 3.30 }
 ];
 
 const MOBILE_LEGENDS_SEED = [
-  { productKey: "mlbb-86-dias", name: "86 Diamantes", priceBs: 1705, costUsdt: 1.50 },
-  { productKey: "mlbb-172-dias", name: "172 Diamantes", priceBs: 3220, costUsdt: 2.95 },
-  { productKey: "mlbb-257-dias", name: "257 Diamantes", priceBs: 4300, costUsdt: 4.10 },
-  { productKey: "mlbb-343-dias", name: "343 Diamantes", priceBs: 6105, costUsdt: 5.45 },
-  { productKey: "mlbb-514-dias", name: "514 Diamantes", priceBs: 9050, costUsdt: 8.10 },
-  { productKey: "mlbb-elite-semanal", name: "Paquete Elite Semanal", priceBs: 1090, costUsdt: 0.95 },
-  { productKey: "mlbb-pase-semanal", name: "Pase Semanal", priceBs: 2040, costUsdt: 1.80 },
-  { productKey: "mlbb-elite-mensual", name: "Paquete Elite Mensual", priceBs: 4110, costUsdt: 4.50 },
-  { productKey: "mlbb-twilight-pass", name: "Twilight Pass", priceBs: 10130, costUsdt: 9.15 }
+  { productKey: "mlbb-86-dias", name: "86 Diamantes", priceBs: 1675, costUsdt: 1.50 },
+  { productKey: "mlbb-172-dias", name: "172 Diamantes", priceBs: 3190, costUsdt: 2.95 },
+  { productKey: "mlbb-257-dias", name: "257 Diamantes", priceBs: 4270, costUsdt: 4.10 },
+  { productKey: "mlbb-343-dias", name: "343 Diamantes", priceBs: 6075, costUsdt: 5.45 },
+  { productKey: "mlbb-514-dias", name: "514 Diamantes", priceBs: 9020, costUsdt: 8.10 },
+  { productKey: "mlbb-elite-semanal", name: "Paquete Elite Semanal", priceBs: 1060, costUsdt: 0.95 },
+  { productKey: "mlbb-pase-semanal", name: "Pase Semanal", priceBs: 2010, costUsdt: 1.80 },
+  { productKey: "mlbb-elite-mensual", name: "Paquete Elite Mensual", priceBs: 4080, costUsdt: 4.50 },
+  { productKey: "mlbb-twilight-pass", name: "Twilight Pass", priceBs: 10100, costUsdt: 9.15 }
 ];
 
 const PUBG_MOBILE_SEED = [
-  { productKey: "pubgm-60-uc", name: "60 UC", priceBs: 1100, costUsdt: 1.05 },
-  { productKey: "pubgm-325-uc", name: "325 UC", priceBs: 5380, costUsdt: 5.25 },
-  { productKey: "pubgm-1800-uc", name: "1800 UC", priceBs: 28795, costUsdt: 25.80 },
-  { productKey: "pubgm-elite-pass-50", name: "Elite Pass (LV1-50)", priceBs: 6230, costUsdt: 5.90 },
-  { productKey: "pubgm-elite-pass-100", name: "Elite Pass (LV1-100)", priceBs: 12075, costUsdt: 11.70 },
-  { productKey: "pubgm-prime-1m", name: "Prime (1 Mes)", priceBs: 1150, costUsdt: 1.05 },
-  { productKey: "pubgm-prime-plus-1m", name: "Prime Plus (1 Mes)", priceBs: 10230, costUsdt: 9.75 }
+  { productKey: "pubgm-60-uc", name: "60 UC", priceBs: 1070, costUsdt: 1.05 },
+  { productKey: "pubgm-325-uc", name: "325 UC", priceBs: 5350, costUsdt: 5.25 },
+  { productKey: "pubgm-1800-uc", name: "1800 UC", priceBs: 28765, costUsdt: 25.80 },
+  { productKey: "pubgm-elite-pass-50", name: "Elite Pass (LV1-50)", priceBs: 6200, costUsdt: 5.90 },
+  { productKey: "pubgm-elite-pass-100", name: "Elite Pass (LV1-100)", priceBs: 12045, costUsdt: 11.70 },
+  { productKey: "pubgm-prime-1m", name: "Prime (1 Mes)", priceBs: 1120, costUsdt: 1.05 },
+  { productKey: "pubgm-prime-plus-1m", name: "Prime Plus (1 Mes)", priceBs: 10200, costUsdt: 9.75 }
 ];
 
 const ALL_SEEDS = [
