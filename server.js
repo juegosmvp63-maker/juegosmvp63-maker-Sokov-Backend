@@ -9,7 +9,8 @@ const {
   generateIdempotencyKey,
   verifyWebhookSignature,
   normalizeCentralOneEvent,
-  createCentralOneOrder
+  createCentralOneOrder,
+  verifyPlayerAccount
 } = require("./centralOne");
 
 const app = express();
@@ -288,6 +289,48 @@ app.get("/api/config/pago-movil", (_req, res) => {
       phone: process.env.PAGO_MOVIL_PHONE || "04128043503",
       whatsapp: process.env.SUPPORT_WHATSAPP || "04128043503"
     }
+  });
+});
+
+app.post("/api/verify-player", async (req, res) => {
+  const { game, playerId, zoneId, productKey } = req.body || {};
+  const cleanId = String(playerId || "").trim();
+  if (!cleanId) {
+    return res.status(400).json({ ok: false, error: "missing_player_id", message: "Ingresa un ID de Jugador / UID." });
+  }
+
+  let prod = null;
+  if (productKey && process.env.DATABASE_URL) {
+    try {
+      const r = await pool.query(`SELECT sku, product_id FROM catalog_products WHERE product_key = $1`, [String(productKey).trim()]);
+      if (r.rowCount > 0) prod = r.rows[0];
+    } catch (_e) {}
+  }
+
+  const result = await verifyPlayerAccount({
+    apiBaseUrl: process.env.CO_API_BASE_URL,
+    apiKey: process.env.CO_API_KEY,
+    game: game || "Juego",
+    playerId: cleanId,
+    zoneId: zoneId || null,
+    productKey: productKey || null,
+    sku: prod?.sku || null,
+    productId: prod?.product_id || null
+  });
+
+  if (!result.ok || result.verified === false) {
+    return res.status(400).json({
+      ok: false,
+      verified: false,
+      message: result.message || "No se pudo verificar el ID ingresado."
+    });
+  }
+
+  return res.status(200).json({
+    ok: true,
+    verified: true,
+    simulated: Boolean(result.simulated),
+    nickname: result.nickname || `UID ${cleanId}`
   });
 });
 

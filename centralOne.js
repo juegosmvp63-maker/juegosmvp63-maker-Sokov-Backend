@@ -81,9 +81,75 @@ async function createCentralOneOrder({ apiBaseUrl, apiKey, orderPayload, idempot
   };
 }
 
+async function verifyPlayerAccount({ apiBaseUrl, apiKey, game, playerId, zoneId, productKey, sku, productId }) {
+  const baseUrl = (apiBaseUrl || process.env.CO_API_BASE_URL || "https://api.centralone.global").replace(/\/$/, "");
+
+  if (!apiKey) {
+    return {
+      ok: true,
+      simulated: true,
+      verified: true,
+      playerId: String(playerId || "").trim(),
+      zoneId: zoneId ? String(zoneId).trim() : null,
+      nickname: `UID ${String(playerId || "").trim()} (sin API configurada)`
+    };
+  }
+
+  const endpoints = [
+    `${baseUrl}/players/verify`,
+    `${baseUrl}/account/check`
+  ];
+
+  for (const endpoint of endpoints) {
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          game,
+          playerId: String(playerId || "").trim(),
+          zoneId: zoneId ? String(zoneId).trim() : undefined,
+          productKey: productKey || undefined,
+          sku: sku || undefined,
+          productId: productId || undefined
+        })
+      });
+      if (response.status === 404) continue;
+      const data = await response.json().catch(() => ({}));
+      const nickname =
+        data?.nickname ||
+        data?.playerName ||
+        data?.accountName ||
+        data?.data?.nickname ||
+        data?.data?.playerName ||
+        null;
+      return {
+        ok: response.ok,
+        httpStatus: response.status,
+        verified: Boolean(response.ok && (data?.valid !== false)),
+        nickname,
+        raw: data
+      };
+    } catch (_err) {
+      // probar siguiente endpoint si existe
+    }
+  }
+
+  return {
+    ok: false,
+    verified: false,
+    error: "verify_endpoint_unavailable",
+    message: "No se pudo verificar el ID con el proveedor en este momento."
+  };
+}
+
 module.exports = {
   generateIdempotencyKey,
   verifyWebhookSignature,
   normalizeCentralOneEvent,
-  createCentralOneOrder
+  createCentralOneOrder,
+  verifyPlayerAccount
 };
