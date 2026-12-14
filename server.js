@@ -66,7 +66,7 @@ const FREE_FIRE_SEED = [
   { productKey: "ff-110-dias", name: "110 Diamantes", priceBs: 890 },
   { productKey: "ff-341-dias", name: "341 Diamantes", priceBs: 2610 },
   { productKey: "ff-572-dias", name: "572 Diamantes", priceBs: 4260 },
-  { productKey: "ff-1166-dias", name: "1.166 Diamantes", price_bs: 8135 },
+  { productKey: "ff-1166-dias", name: "1.166 Diamantes", priceBs: 8135 },
   { productKey: "ff-2398-dias", name: "2.398 Diamantes", priceBs: 16060 },
   { productKey: "ff-6160-dias", name: "6.160 Diamantes", priceBs: 40850 },
   { productKey: "ff-pase-booyah", name: "Pase Booyah", priceBs: 2910 },
@@ -76,7 +76,7 @@ const FREE_FIRE_SEED = [
   { productKey: "ff-nivel-6", name: "Paquete de Nivel - Nv. 6", priceBs: 340 },
   { productKey: "ff-nivel-10-25", name: "Paquete de Nivel - Nv. 10-25", priceBs: 515 },
   { productKey: "ff-nivel-30", name: "Paquete de Nivel - Nv. 30", priceBs: 850 }
-].map((x) => ({ ...x, priceBs: x.priceBs ?? x.price_bs }));
+];
 
 const BLOOD_STRIKE_SEED = [
   { productKey: "bs-105-bc", name: "105 BC", priceBs: 880 },
