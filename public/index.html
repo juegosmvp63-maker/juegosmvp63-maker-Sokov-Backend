@@ -185,7 +185,7 @@
     }
     .field { margin-bottom: 12px; }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
-    input {
+    input[type="text"], input[type="number"] {
       width: 100%;
       background: #0e0b1d;
       border: 1px solid var(--border);
@@ -195,7 +195,59 @@
       font-size: 0.95rem;
       outline: none;
     }
-    input:focus { border-color: #a855f7; }
+    input[type="text"]:focus, input[type="number"]:focus { border-color: #a855f7; }
+    .file-input-hidden { display: none; }
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-2);
+      color: #f3e8ff;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .upload-btn:hover {
+      background: rgba(168, 85, 247, 0.25);
+      border-color: #c084fc;
+    }
+    .clear-file-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: none;
+    }
+    .clear-file-btn:hover { color: #ffffff; border-color: rgba(239, 68, 68, 0.6); }
+    .file-meta {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .receipt-preview {
+      margin-top: 8px;
+      max-width: 100%;
+      max-height: 150px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: none;
+      object-fit: contain;
+      background: #0e0b1d;
+    }
     .total-bar {
       display: flex;
       justify-content: space-between;
@@ -289,6 +341,16 @@
           <div class="field">
             <label for="paymentRef">Referencia de Pago Movil</label>
             <input id="paymentRef" name="paymentRef" type="text" required placeholder="Ultimos digitos o referencia completa" />
+          </div>
+          <div class="field">
+            <label for="receiptFile">Comprobante de Pago Movil (opcional)</label>
+            <input id="receiptFile" name="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="file-input-hidden" />
+            <div class="upload-row">
+              <button type="button" class="upload-btn" id="uploadReceiptBtn">Subir comprobante</button>
+              <button type="button" class="clear-file-btn" id="clearReceiptBtn">Quitar</button>
+            </div>
+            <div class="file-meta" id="receiptMeta">Sin archivo adjunto (JPG, PNG, WEBP o PDF, max. 5 MB)</div>
+            <img id="receiptPreview" class="receipt-preview" alt="Vista previa del comprobante" />
           </div>
           <div class="field">
             <label for="reportedAmountBs">Monto transferido (Bs.)</label>
@@ -503,6 +565,47 @@
       };
     }
 
+    function bindReceiptUpload() {
+      const fileInput = document.getElementById("receiptFile");
+      const uploadBtn = document.getElementById("uploadReceiptBtn");
+      const clearBtn = document.getElementById("clearReceiptBtn");
+      const metaEl = document.getElementById("receiptMeta");
+      const previewEl = document.getElementById("receiptPreview");
+
+      uploadBtn.onclick = () => fileInput.click();
+
+      clearBtn.onclick = () => {
+        fileInput.value = "";
+        metaEl.textContent = "Sin archivo adjunto (JPG, PNG, WEBP o PDF, max. 5 MB)";
+        clearBtn.style.display = "none";
+        previewEl.removeAttribute("src");
+        previewEl.style.display = "none";
+      };
+
+      fileInput.onchange = () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) {
+          clearBtn.click();
+          return;
+        }
+        const kb = Math.round(file.size / 1024);
+        metaEl.textContent = `${file.name} (${kb} KB)`;
+        clearBtn.style.display = "inline-block";
+
+        if (file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            previewEl.src = ev.target.result;
+            previewEl.style.display = "block";
+          };
+          reader.readAsDataURL(file);
+        } else {
+          previewEl.removeAttribute("src");
+          previewEl.style.display = "none";
+        }
+      };
+    }
+
     function updateTotalUI() {
       const total = computeDisplayTotal();
       document.getElementById("totalDisplay").textContent = formatBs(total);
@@ -555,18 +658,30 @@
       });
     }
 
-    async function init() {
-      catalog = FALLBACK_CATALOG.slice();
-      selectedGame = catalog[0].game;
-      selectedPackage = catalog[0];
+    function applyCatalogList(items) {
+      if (!Array.isArray(items) || items.length === 0) return;
+      const valid = items.filter((p) => p && p.game && p.name);
+      if (valid.length === 0) return;
+      catalog = valid;
+      if (!selectedGame || !catalog.some((p) => p.game === selectedGame)) {
+        selectedGame = catalog[0].game;
+      }
+      if (!selectedPackage || !catalog.some((p) => p.product_key === selectedPackage.product_key)) {
+        selectedPackage = catalog.find((p) => p.game === selectedGame) || catalog[0];
+      }
       renderTabs();
       renderPackages();
       updateTotalUI();
+    }
+
+    async function init() {
+      applyCatalogList(FALLBACK_CATALOG);
       bindCopyButtons();
+      bindReceiptUpload();
       updateWhatsAppLinks();
 
       try {
-        const pmRes = await fetch("/api/config/pago-movil");
+        const pmRes = await fetch("/api/config/pago-movil", { cache: "no-store" });
         if (pmRes.ok) {
           const pmData = await pmRes.json();
           if (pmData.pagoMovil) {
@@ -586,20 +701,11 @@
       } catch (_e) {}
 
       try {
-        const catRes = await fetch("/api/catalog");
+        const catRes = await fetch("/api/catalog", { cache: "no-store" });
         if (catRes.ok) {
           const catData = await catRes.json();
           if (Array.isArray(catData.products) && catData.products.length > 0) {
-            catalog = catData.products;
-            if (!selectedGame || !catalog.some((p) => p.game === selectedGame)) {
-              selectedGame = catalog[0].game;
-            }
-            if (!selectedPackage || !catalog.some((p) => p.product_key === selectedPackage.product_key)) {
-              selectedPackage = catalog.find((p) => p.game === selectedGame) || catalog[0];
-            }
-            renderTabs();
-            renderPackages();
-            updateTotalUI();
+            applyCatalogList(catData.products);
           }
         }
       } catch (_e) {}
@@ -629,19 +735,24 @@
       submitBtn.disabled = true;
 
       try {
-        const payload = {
-          productKey: selectedPackage.product_key,
-          playerId: document.getElementById("playerId").value.trim(),
-          zoneId: document.getElementById("zoneId").value.trim() || null,
-          paymentRef: document.getElementById("paymentRef").value.trim(),
-          reportedAmountBs: Number(document.getElementById("reportedAmountBs").value),
-          couponCode: document.getElementById("couponCode").value.trim() || null
-        };
+        const formData = new FormData();
+        formData.append("productKey", selectedPackage.product_key);
+        formData.append("playerId", document.getElementById("playerId").value.trim());
+        const zoneVal = document.getElementById("zoneId").value.trim();
+        if (zoneVal) formData.append("zoneId", zoneVal);
+        formData.append("paymentRef", document.getElementById("paymentRef").value.trim());
+        formData.append("reportedAmountBs", String(Number(document.getElementById("reportedAmountBs").value)));
+        const couponVal = document.getElementById("couponCode").value.trim();
+        if (couponVal) formData.append("couponCode", couponVal);
+
+        const fileInput = document.getElementById("receiptFile");
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+          formData.append("receiptFile", fileInput.files[0]);
+        }
 
         const res = await fetch("/api/orders", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: formData
         });
         const data = await res.json();
 
@@ -654,6 +765,7 @@
           statusBox.className = "status-box status-ok";
           statusBox.innerHTML = `Pedido <strong>${data.order.orderCode}</strong> registrado en revision.<br/>Paquete: ${data.order.packageName} — ID: ${data.order.playerId}`;
           document.getElementById("paymentRef").value = "";
+          document.getElementById("clearReceiptBtn").click();
         }
       } catch (_err) {
         statusBox.className = "status-box status-err";
@@ -663,7 +775,11 @@
       }
     });
 
-    init();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
   </script>
 </body>
 </html>

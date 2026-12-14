@@ -17,6 +17,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
     th, td { border-bottom: 1px solid rgba(196, 181, 253, 0.1); padding: 8px; text-align: left; }
     .warn { color: #f59e0b; font-weight: 700; }
+    a { color: #c084fc; }
   </style>
 </head>
 <body>
@@ -40,6 +41,7 @@
             <th>Juego / Paquete</th>
             <th>ID / Zone</th>
             <th>Ref</th>
+            <th>Comprobante</th>
             <th>Reportado</th>
             <th>Esperado</th>
             <th>Estado</th>
@@ -90,6 +92,7 @@
             <td>${o.game}<br/><small>${o.package_name}</small></td>
             <td>${o.player_id}${o.zone_id ? " (" + o.zone_id + ")" : ""}</td>
             <td>${o.payment_ref}</td>
+            <td>${o.receipt_url ? `<a href="${o.receipt_url}" target="_blank" rel="noopener noreferrer">Ver</a>` : "—"}</td>
             <td class="${o.amount_mismatch ? "warn" : ""}">${Number(o.reported_amount_bs).toFixed(2)}</td>
             <td>${Number(o.expected_amount_bs).toFixed(2)}</td>
             <td>${o.status}</td>
