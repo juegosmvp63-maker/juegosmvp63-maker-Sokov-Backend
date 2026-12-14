@@ -7,16 +7,37 @@ function generateIdempotencyKey(prefix = "sokov") {
 function verifyWebhookSignature(rawBody, timestamp, signature, secret) {
   if (!secret || !signature) return false;
   const payloadStr = Buffer.isBuffer(rawBody) ? rawBody.toString("utf8") : String(rawBody || "");
-  const signedPayload = timestamp ? `${timestamp}.${payloadStr}` : payloadStr;
-  const expected = crypto
-    .createHmac("sha256", secret)
-    .update(signedPayload)
-    .digest("hex");
+  const cleanSig = String(signature).trim().replace(/^sha256=/i, "");
+  const sigBuffer = Buffer.from(cleanSig, "utf8");
 
-  const sigBuffer = Buffer.from(String(signature).replace(/^sha256=/i, ""), "utf8");
-  const expBuffer = Buffer.from(expected, "utf8");
-  if (sigBuffer.length !== expBuffer.length) return false;
-  return crypto.timingSafeEqual(sigBuffer, expBuffer);
+  const candidates = [];
+  if (timestamp) {
+    candidates.push(`${timestamp}.${payloadStr}`);
+    candidates.push(`${timestamp}:${payloadStr}`);
+  }
+  candidates.push(payloadStr);
+
+  for (const candidate of candidates) {
+    const expectedHex = crypto
+      .createHmac("sha256", secret)
+      .update(candidate)
+      .digest("hex");
+    const expHexBuf = Buffer.from(expectedHex, "utf8");
+    if (sigBuffer.length === expHexBuf.length && crypto.timingSafeEqual(sigBuffer, expHexBuf)) {
+      return true;
+    }
+
+    const expectedBase64 = crypto
+      .createHmac("sha256", secret)
+      .update(candidate)
+      .digest("base64");
+    const expB64Buf = Buffer.from(expectedBase64, "utf8");
+    if (sigBuffer.length === expB64Buf.length && crypto.timingSafeEqual(sigBuffer, expB64Buf)) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 function normalizeCentralOneEvent(body = {}) {

@@ -15,10 +15,12 @@ const PORT = Number(process.env.PORT || 3000);
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_URL && process.env.DATABASE_URL.includes("render.com")
-    ? { rejectUnauthorized: false }
-    : false
+  ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false
 });
+
+function getWebhookSecret() {
+  return process.env.CO_WEBHOOK_SECRET || process.env.CENTRAL_ONE_WEBHOOK_SECRET || "";
+}
 
 // Descuento SOKOV77: resta 20 Bs. en backend sin mostrar aviso en el frontend
 const PROMO_CODES = {
@@ -169,9 +171,17 @@ async function ensureDefaultCatalog(client) {
 }
 
 app.post("/webhooks/central-one", express.raw({ type: "*/*" }), async (req, res) => {
-  const signature = req.header("X-CentralOne-Signature") || req.header("x-centralone-signature");
-  const timestamp = req.header("X-CentralOne-Timestamp") || req.header("x-centralone-timestamp");
-  const secret = process.env.CENTRAL_ONE_WEBHOOK_SECRET;
+  const signature =
+    req.header("X-CentralOne-Signature") ||
+    req.header("x-centralone-signature") ||
+    req.header("X-Signature") ||
+    req.header("x-signature");
+  const timestamp =
+    req.header("X-CentralOne-Timestamp") ||
+    req.header("x-centralone-timestamp") ||
+    req.header("X-Timestamp") ||
+    req.header("x-timestamp");
+  const secret = getWebhookSecret();
 
   if (secret && !verifyWebhookSignature(req.body, timestamp, signature, secret)) {
     return res.status(401).json({ ok: false, error: "invalid_signature" });
