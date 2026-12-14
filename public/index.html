@@ -185,6 +185,29 @@
     }
     .field { margin-bottom: 12px; }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+    .id-row { display: flex; gap: 8px; align-items: stretch; }
+    .id-row input { flex: 1; }
+    .verify-id-btn {
+      background: linear-gradient(135deg, #9333ea, #6366f1);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 0 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.12s;
+    }
+    .verify-id-btn:hover { filter: brightness(1.08); }
+    .verify-id-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .verify-result {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #34d399;
+      min-height: 16px;
+    }
+    .verify-result.err { color: #f87171; }
     input[type="text"], input[type="number"] {
       width: 100%;
       background: #0e0b1d;
@@ -332,7 +355,11 @@
         <form id="orderForm">
           <div class="field">
             <label for="playerId">ID de Jugador / UID</label>
-            <input id="playerId" name="playerId" type="text" required placeholder="Ej. 123456789" />
+            <div class="id-row">
+              <input id="playerId" name="playerId" type="text" required placeholder="Ej. 123456789" />
+              <button type="button" class="verify-id-btn" id="verifyIdBtn">Verificar ID</button>
+            </div>
+            <div class="verify-result" id="verifyIdResult" aria-live="polite"></div>
           </div>
           <div class="field" id="zoneField" style="display:none;">
             <label for="zoneId">Zone ID / Server ID</label>
@@ -565,6 +592,54 @@
       };
     }
 
+    function bindVerifyId() {
+      const btn = document.getElementById("verifyIdBtn");
+      const input = document.getElementById("playerId");
+      const resEl = document.getElementById("verifyIdResult");
+
+      input.addEventListener("input", () => {
+        resEl.textContent = "";
+        resEl.className = "verify-result";
+      });
+
+      btn.onclick = async () => {
+        const idVal = input.value.trim();
+        if (!idVal) {
+          resEl.className = "verify-result err";
+          resEl.textContent = "Escribe el ID de Jugador / UID primero.";
+          return;
+        }
+        btn.disabled = true;
+        resEl.className = "verify-result";
+        resEl.textContent = "Verificando ID...";
+        try {
+          const r = await fetch("/api/verify-player", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              game: selectedGame,
+              playerId: idVal,
+              zoneId: document.getElementById("zoneId").value.trim() || null,
+              productKey: selectedPackage ? selectedPackage.product_key : null
+            })
+          });
+          const data = await r.json();
+          if (!r.ok || !data.ok) {
+            resEl.className = "verify-result err";
+            resEl.textContent = data.message || "No se pudo verificar el ID.";
+          } else {
+            resEl.className = "verify-result";
+            resEl.textContent = `ID verificado: ${data.nickname}`;
+          }
+        } catch (_e) {
+          resEl.className = "verify-result err";
+          resEl.textContent = "Error al consultar verificacion de ID.";
+        } finally {
+          btn.disabled = false;
+        }
+      };
+    }
+
     function bindReceiptUpload() {
       const fileInput = document.getElementById("receiptFile");
       const uploadBtn = document.getElementById("uploadReceiptBtn");
@@ -677,6 +752,7 @@
     async function init() {
       applyCatalogList(FALLBACK_CATALOG);
       bindCopyButtons();
+      bindVerifyId();
       bindReceiptUpload();
       updateWhatsAppLinks();
 
