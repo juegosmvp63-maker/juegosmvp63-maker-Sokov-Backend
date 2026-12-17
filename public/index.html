@@ -1,4 +1,548 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recargas por ID</title>
+  <style>
+    :root {
+      --bg: #0b0f1d;
+      --card: #131a30;
+      --card-active: #1b2647;
+      --border: #26335c;
+      --text: #f4f6fb;
+      --muted: #9aa6c7;
+      --accent: #4f7cff;
+      --success: #22c55e;
+      --hot: #ff4d6d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 100px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+    h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    h2 { font-size: 1.05rem; margin: 20px 0 10px; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    /* Selector de juegos */
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .game-btn {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 12px;
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .game-btn.active {
+      background: var(--card-active);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .badge {
+      position: absolute; top: 8px; right: 8px;
+      font-size: 0.68rem; font-weight: 700; padding: 2px 6px;
+      border-radius: 999px; background: var(--hot); color: #fff;
+    }
+
+    /* Pestañas de categoría (Diamantes / Tarjetas / Oro / Pases) */
+    .tabs { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 16px; border-radius: 999px; cursor: pointer; font-weight: 600;
+      transition: 0.15s ease;
+    }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Paquetes */
+    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .item-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; cursor: pointer; transition: 0.15s ease;
+    }
+    .item-card.selected {
+      background: var(--card-active);
+      border-color: var(--success);
+      box-shadow: 0 0 0 1px var(--success);
+    }
+    .item-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; margin-bottom: 6px; }
+    .discount { color: #4ade80; font-weight: 700; }
+    .item-name { font-weight: 700; font-size: 0.98rem; margin-bottom: 6px; }
+    .old-price { text-decoration: line-through; color: var(--muted); font-size: 0.8rem; margin-right: 6px; }
+    .price { font-weight: 800; font-size: 1rem; color: #fff; }
+
+    /* Contenedores e inputs */
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 10px; }
+    .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    input {
+      flex: 1; min-width: 180px; background: #0d1324; border: 1px solid var(--border);
+      color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 0.95rem;
+    }
+    input:focus { outline: none; border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent); color: #fff; border: none; padding: 10px 16px;
+      border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .verified-box { margin-top: 8px; font-size: 0.88rem; color: #4ade80; }
+
+    /* Pestañas de método de pago */
+    .pay-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .pay-tab {
+      flex: 1; background: #0d1324; border: 1px solid var(--border);
+      color: var(--muted); padding: 10px 12px; border-radius: 10px;
+      font-weight: 700; cursor: pointer; transition: 0.15s ease;
+    }
+    .pay-tab.active {
+      background: var(--card-active); border-color: var(--accent); color: var(--text);
+    }
+    .pay-panel { display: none; }
+    .pay-panel.active { display: block; }
+
+    /* Bloque de datos copiables */
+    .pm-list { display: grid; gap: 8px; margin-top: 10px; }
+    .pm-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: #0d1324; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .pm-label { font-size: 0.78rem; color: var(--muted); }
+    .pm-value { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .copy-btn {
+      background: var(--card-active); border: 1px solid var(--accent); color: var(--text);
+      padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: 0.15s ease;
+    }
+    .copy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .copy-btn.copied { background: var(--success); border-color: var(--success); color: #06210f; }
+
+    /* Botón flotante de soporte */
+    .support-fab {
+      position: fixed; right: 16px; bottom: 86px; z-index: 30;
+      background: #16a34a; color: #fff; text-decoration: none;
+      padding: 10px 14px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Barra inferior fija */
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      background: rgba(15, 22, 43, 0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border); padding: 12px 16px;
+    }
+    .sticky-inner {
+      max-width: 720px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .checkout-btn {
+      background: var(--success); color: #06210f; border: none;
+      padding: 11px 18px; border-radius: 10px; font-weight: 800; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Recargas por ID</h1>
+    <p class="muted" id="gameSubtitle">Seleccione un juego para ver sus opciones</p>
+
+    <h2>1. Elija su juego</h2>
+    <div class="games-grid" id="gamesGrid"></div>
+
+    <h2>2. ID del jugador</h2>
+    <div class="box">
+      <div class="row">
+        <input type="text" id="playerIdInput" placeholder="Ej: 123456789" />
+        <button class="btn-primary" id="verifyIdBtn" type="button">Verificar ID</button>
+      </div>
+      <div class="verified-box" id="verifiedStatus"></div>
+    </div>
+
+    <h2 id="catalogTitle">3. Elija su recarga</h2>
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="items-grid" id="itemsGrid"></div>
+
+    <h2>4. Método de pago y reporte</h2>
+    <div class="box">
+      <div class="pay-tabs">
+        <button class="pay-tab active" type="button" data-pay-tab="pago-movil">Pago Móvil (Bs)</button>
+        <button class="pay-tab" type="button" data-pay-tab="binance">Binance Pay (USDT)</button>
+      </div>
+
+      <!-- Panel Pago Móvil -->
+      <div class="pay-panel active" id="panel-pago-movil">
+        <p class="muted">Realice el Pago Móvil con estos datos (puede copiar cada campo con un clic):</p>
+        <div class="pm-list">
+          <div class="pm-row">
+            <div>
+              <div class="pm-label">Banco</div>
+              <div class="pm-value" id="pmBank">0102 - Banco de Venezuela</div>
+            </div>
+            <button class="copy-btn" type="button" data-copy-value="0102">Copiar</button>
+          </div>
+
+          <div class="pm-row">
+            <div>
+              <div class="pm-label">Cédula</div>
+              <div class="pm-value" id="pmId">V-27796384</div>
+            </div>
+            <button class="copy-btn" type="button" data-copy-value="27796384">Copiar</button>
+          </div>
+
+          <div class="pm-row">
+            <div>
+              <div class="pm-label">Teléfono</div>
+              <div class="pm-value" id="pmPhone">04128043503</div>
+            </div>
+            <button class="copy-btn" type="button" data-copy-value="04128043503">Copiar</button>
+          </div>
+
+          <div class="pm-row">
+            <div>
+              <div class="pm-label">Monto exacto a pagar</div>
+              <div class="pm-value" id="pmAmount">Seleccione un paquete</div>
+            </div>
+            <button class="copy-btn" type="button" id="copyAmountBtn" disabled>Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Binance Pay -->
+      <div class="pay-panel" id="panel-binance">
+        <p class="muted">Envíe su pago por Binance Pay usando el usuario o ID:</p>
+        <div class="pm-list">
+          <div class="pm-row">
+            <div>
+              <div class="pm-label">Usuario</div>
+              <div class="pm-value" id="binanceUser">luis carrasquel 10</div>
+            </div>
+            <button class="copy-btn" type="button" data-copy-value="luis carrasquel 10">Copiar</button>
+          </div>
+
+          <div class="pm-row">
+            <div>
+              <div class="pm-label">Binance Pay ID</div>
+              <div class="pm-value" id="binanceId">1103263593</div>
+            </div>
+            <button class="copy-btn" type="button" data-copy-value="1103263593">Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 12px;">
+        <input type="text" id="refInput" placeholder="Número de referencia o ID de orden" />
+        <input type="tel" id="waInput" placeholder="Su WhatsApp (Ej: 0412-1234567)" />
+      </div>
+    </div>
+  </div>
+
+  <a class="support-fab" id="supportLink" href="https://wa.me/584128043503" target="_blank" rel="noopener">Soporte WhatsApp</a>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div>
+        <div class="muted" id="summaryLabel">Elija una recarga</div>
+        <div style="font-weight: 800;" id="summaryPrice">—</div>
+      </div>
+      <button class="checkout-btn" id="submitOrderBtn" type="button">Comprar ahora</button>
+    </div>
+  </div>
+
+  <script>
+    const STORE_DATA = {
+      currencySymbol: "Bs",
+      supportPhone: "584128043503",
+      games: [
+        {
+          id: "free-fire",
+          name: "Free Fire",
+          badge: "HOT",
+          subtitle: "Recargue diamantes o tarjetas con su ID",
+          placeholder: "Ej: 123456789",
+          categories: [
+            {
+              id: "diamantes",
+              label: "Diamantes",
+              items: [
+                { id: "ff-100", name: "100 +10 bono", tag: "HOT", discount: 3, oldPrice: 927, price: 897 },
+                { id: "ff-310", name: "310 +31 bono", tag: null, discount: 2, oldPrice: 2739, price: 2687 },
+                { id: "ff-520", name: "520 +52 bono", tag: null, discount: 3, oldPrice: 4627, price: 4507 },
+                { id: "ff-1060", name: "1.060 +106 bono", tag: "HOT", discount: 2, oldPrice: 8617, price: 8427 }
+              ]
+            },
+            {
+              id: "tarjetas",
+              label: "Tarjetas",
+              items: [
+                { id: "ff-sem", name: "Tarjeta Semanal", tag: "HOT", discount: 4, oldPrice: 2500, price: 2400 },
+                { id: "ff-men", name: "Tarjeta Mensual", tag: "MAX", discount: 5, oldPrice: 11500, price: 10925 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "blood-strike",
+          name: "Blood Strike",
+          badge: "Bonus",
+          subtitle: "Recargue oro o pases con su ID",
+          placeholder: "Ej: 987654321",
+          categories: [
+            {
+              id: "oro",
+              label: "Oro",
+              items: [
+                { id: "bs-100", name: "100 +10 Oro", tag: "HOT", discount: 3, oldPrice: 1100, price: 1067 },
+                { id: "bs-500", name: "500 +60 Oro", tag: "Bonus", discount: 4, oldPrice: 5200, price: 4992 }
+              ]
+            },
+            {
+              id: "pases",
+              label: "Pases",
+              items: [
+                { id: "bs-pass", name: "Pase de Batalla", tag: null, discount: 2, oldPrice: 3900, price: 3822 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "pubg-mobile",
+          name: "PUBG Mobile",
+          badge: null,
+          subtitle: "Recargue UC con su ID",
+          placeholder: "Ej: 5123456789",
+          categories: [
+            {
+              id: "uc",
+              label: "UC",
+              items: [
+                { id: "pubg-60", name: "60 UC", tag: null, discount: 2, oldPrice: 1250, price: 1225 },
+                { id: "pubg-300", name: "300 +25 UC", tag: "HOT", discount: 3, oldPrice: 5800, price: 5626 }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    let state = {
+      selectedGameId: STORE_DATA.games[0].id,
+      selectedCategoryId: STORE_DATA.games[0].categories[0].id,
+      selectedItem: null,
+      verifiedNickname: null,
+      selectedPayMethod: "pago-movil"
+    };
+
+    const formatBs = (amount) =>
+      `${STORE_DATA.currencySymbol} ${amount.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+    function getCurrentGame() {
+      return STORE_DATA.games.find((g) => g.id === state.selectedGameId);
+    }
+
+    function getCurrentCategory() {
+      const game = getCurrentGame();
+      return game.categories.find((c) => c.id === state.selectedCategoryId) || game.categories[0];
+    }
+
+    function renderGames() {
+      const grid = document.getElementById("gamesGrid");
+      grid.innerHTML = "";
+      STORE_DATA.games.forEach((game) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `game-btn ${game.id === state.selectedGameId ? "active" : ""}`;
+        btn.innerHTML = `
+          ${game.badge ? `<span class="badge">${game.badge}</span>` : ""}
+          <div style="font-weight:700;">${game.name}</div>
+          <div class="muted" style="font-size:0.78rem; margin-top:4px;">${game.categories.map(c => c.label).join(" · ")}</div>
+        `;
+        btn.onclick = () => {
+          state.selectedGameId = game.id;
+          state.selectedCategoryId = game.categories[0].id;
+          state.selectedItem = null;
+          state.verifiedNickname = null;
+          document.getElementById("verifiedStatus").textContent = "";
+          document.getElementById("playerIdInput").placeholder = game.placeholder;
+          renderAll();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderCategoriesAndItems() {
+      const game = getCurrentGame();
+      const activeCat = getCurrentCategory();
+      document.getElementById("gameSubtitle").textContent = game.subtitle;
+      document.getElementById("catalogTitle").textContent = `3. ${game.name} — Elija su recarga`;
+
+      const tabsEl = document.getElementById("categoryTabs");
+      tabsEl.innerHTML = "";
+      game.categories.forEach((cat) => {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = `tab-btn ${cat.id === activeCat.id ? "active" : ""}`;
+        tab.textContent = cat.label;
+        tab.onclick = () => {
+          state.selectedCategoryId = cat.id;
+          state.selectedItem = null;
+          renderCategoriesAndItems();
+          renderSummary();
+          updateSupportLink();
+        };
+        tabsEl.appendChild(tab);
+      });
+
+      const itemsEl = document.getElementById("itemsGrid");
+      itemsEl.innerHTML = "";
+      activeCat.items.forEach((item) => {
+        const isSelected = state.selectedItem && state.selectedItem.id === item.id;
+        const card = document.createElement("div");
+        card.className = `item-card ${isSelected ? "selected" : ""}`;
+        card.innerHTML = `
+          <div class="item-top">
+            <span class="discount">-${item.discount}%</span>
+            <span>${item.tag || ""}</span>
+          </div>
+          <div class="item-name">${item.name}</div>
+          <div>
+            <span class="old-price">${formatBs(item.oldPrice)}</span>
+            <span class="price">${formatBs(item.price)}</span>
+          </div>
+        `;
+        card.onclick = () => {
+          state.selectedItem = item;
+          renderCategoriesAndItems();
+          renderSummary();
+          updateSupportLink();
+        };
+        itemsEl.appendChild(card);
+      });
+    }
+
+    function renderSummary() {
+      const game = getCurrentGame();
+      const labelEl = document.getElementById("summaryLabel");
+      const priceEl = document.getElementById("summaryPrice");
+      const pmAmountEl = document.getElementById("pmAmount");
+      const copyAmountBtn = document.getElementById("copyAmountBtn");
+
+      if (!state.selectedItem) {
+        labelEl.textContent = `${game.name} · Elija una recarga`;
+        priceEl.textContent = "—";
+        pmAmountEl.textContent = "Seleccione un paquete";
+        copyAmountBtn.disabled = true;
+        return;
+      }
+
+      const formatted = formatBs(state.selectedItem.price);
+      labelEl.textContent = `${game.name} · ${state.selectedItem.name}`;
+      priceEl.textContent = formatted;
+      pmAmountEl.textContent = formatted;
+      copyAmountBtn.disabled = false;
+    }
+
+    function updateSupportLink() {
+      const game = getCurrentGame();
+      const playerId = document.getElementById("playerIdInput").value.trim() || "sin ID";
+      const itemText = state.selectedItem ? state.selectedItem.name : "consulta general";
+      const msg = encodeURIComponent(`Hola, necesito soporte en ${game.name} (${itemText}) - ID: ${playerId}`);
+      document.getElementById("supportLink").href = `https://wa.me/${STORE_DATA.supportPhone}?text=${msg}`;
+    }
+
+    // Pestañas de pago (Pago Móvil / Binance Pay)
+    document.querySelectorAll("[data-pay-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.selectedPayMethod = tab.getAttribute("data-pay-tab");
+        document.querySelectorAll("[data-pay-tab]").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".pay-panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(`panel-${state.selectedPayMethod}`).classList.add("active");
+      });
+    });
+
+    // Copiar al portapapeles con confirmación visual
+    async function copyText(text, button) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+      }
+      const original = button.textContent;
+      button.textContent = "¡Copiado!";
+      button.classList.add("copied");
+      setTimeout(() => {
+        button.textContent = original;
+        button.classList.remove("copied");
+      }, 1500);
+    }
+
+    document.querySelectorAll("[data-copy-value]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        copyText(btn.getAttribute("data-copy-value"), btn);
+      });
+    });
+
+    document.getElementById("copyAmountBtn").addEventListener("click", (e) => {
+      if (!state.selectedItem) return;
+      const rawAmount = state.selectedItem.price.toFixed(2).replace(".", ",");
+      copyText(rawAmount, e.currentTarget);
+    });
+
+    // Verificación de ID (simulada para frontend; aquí conectas tu endpoint)
+    document.getElementById("verifyIdBtn").onclick = () => {
+      const playerId = document.getElementById("playerIdInput").value.trim();
+      const statusEl = document.getElementById("verifiedStatus");
+      if (!playerId) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Ingrese un ID válido antes de verificar.";
+        return;
+      }
+      state.verifiedNickname = `Jugador_${playerId.slice(-4)}`;
+      statusEl.style.color = "#4ade80";
+      statusEl.textContent = `ID verificado: ${state.verifiedNickname} (${playerId})`;
+      updateSupportLink();
+    };
+
+    // Envío de orden
+    document.getElementById("submitOrderBtn").onclick = () => {
+      const game = getCurrentGame();
+      const playerId = document.getElementById("playerIdInput").value.trim();
+      const ref = document.getElementById("refInput").value.trim();
+      const methodLabel = state.selectedPayMethod === "binance" ? "Binance Pay (USDT)" : "Pago Móvil (Bs)";
+
+      if (!playerId) return alert("Primero ingrese su ID de jugador.");
+      if (!state.selectedItem) return alert("Seleccione un paquete o tarjeta.");
+      if (!ref) return alert("Ingrese el número de referencia o ID de orden.");
+
+      alert(
+        `Orden lista para procesar:\n` +
+        `Juego: ${game.name}\n` +
+        `ID: ${playerId}\n` +
+        `Paquete: ${state.selectedItem.name}\n` +
+        `Total: ${formatBs(state.selectedItem.price)}\n` +
+        `Método: ${methodLabel}\n` +
+        `Ref: ${ref}`
+      );
+    };
+
+    function renderAll() {
+      renderGames();
+      renderCategoriesAndItems();
+      renderSummary();
+      updateSupportLink();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
