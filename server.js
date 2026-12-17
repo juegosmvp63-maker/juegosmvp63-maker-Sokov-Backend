@@ -4,978 +4,17 @@ const multer = require("multer");
 const crypto = require("crypto");
 
 const app = express();
-const PORT = process.env.PORT || 3000;// --- BLOOD STRIKE (BC y Pases) ---
-  {
-    id: "bs-105-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "105 BC",
-    salePriceVes: 880,
-    salePriceUsd: 0.88,
-    catalogItemId: "REEMPLAZAR_UUID_BS_105",
-    hidden: false
-  },const allowedPacks = [
-  // --- BLOOD STRIKE (BC y Pases) ---
-  {
-    id: "bs-105-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "105 BC",
-    salePriceVes: 880,
-    salePriceUsd: 0.88,
-    catalogItemId: "REEMPLAZAR_UUID_BS_105",
-    hidden: false
-  },
-  {
-    id: "bs-320-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "320 BC",
-    salePriceVes: 2640,
-    salePriceUsd: 2.64,
-    catalogItemId: "REEMPLAZAR_UUID_BS_320",
-    hidden: false
-  },
-  {
-    id: "bs-540-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "540 BC",
-    salePriceVes: 4400,
-    salePriceUsd: 4.40,
-    catalogItemId: "REEMPLAZAR_UUID_BS_540",
-    hidden: false
-  },
-  {
-    id: "bs-645-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "645 BC",
-    salePriceVes: 5315,
-    salePriceUsd: 5.32,
-    catalogItemId: "REEMPLAZAR_UUID_BS_645",
-    hidden: false
-  },
-  {
-    id: "bs-860-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "860 BC",
-    salePriceVes: 7090,
-    salePriceUsd: 7.09,
-    catalogItemId: "REEMPLAZAR_UUID_BS_860",
-    hidden: false
-  },
-  {
-    id: "bs-1100-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "1.100 BC",
-    salePriceVes: 8800,
-    salePriceUsd: 8.80,
-    catalogItemId: "REEMPLAZAR_UUID_BS_1100",
-    hidden: false
-  },
-  {
-    id: "bs-1310-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "1.310 BC",
-    salePriceVes: 10655,
-    salePriceUsd: 10.66,
-    catalogItemId: "REEMPLAZAR_UUID_BS_1310",
-    hidden: false
-  },
-  {
-    id: "bs-1640-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "1.640 BC",
-    salePriceVes: 13315,
-    salePriceUsd: 13.32,
-    catalogItemId: "REEMPLAZAR_UUID_BS_1640",
-    hidden: false
-  },
-  {
-    id: "bs-2260-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "2.260 BC",
-    salePriceVes: 17590,
-    salePriceUsd: 17.59,
-    catalogItemId: "REEMPLAZAR_UUID_BS_2260",
-    hidden: false
-  },
-  {
-    id: "bs-2800-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "2.800 BC",
-    salePriceVes: 22195,
-    salePriceUsd: 22.20,
-    catalogItemId: "REEMPLAZAR_UUID_BS_2800",
-    hidden: false
-  },
-  {
-    id: "bs-3360-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "3.360 BC",
-    salePriceVes: 26650,
-    salePriceUsd: 26.65,
-    catalogItemId: "REEMPLAZAR_UUID_BS_3360",
-    hidden: false
-  },
-  {
-    id: "bs-5800-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "5.800 BC",
-    salePriceVes: 43970,
-    salePriceUsd: 43.97,
-    catalogItemId: "REEMPLAZAR_UUID_BS_5800",
-    hidden: false
-  },
-  {
-    id: "bs-9160-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "9.160 BC",
-    salePriceVes: 71065,
-    salePriceUsd: 71.07,
-    catalogItemId: "REEMPLAZAR_UUID_BS_9160",
-    hidden: false
-  },
-  {
-    id: "bs-10260-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "10.260 BC",
-    salePriceVes: 79945,
-    salePriceUsd: 79.95,
-    catalogItemId: "REEMPLAZAR_UUID_BS_10260",
-    hidden: false
-  },
-  {
-    id: "bs-17400-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "17.400 BC",
-    salePriceVes: 133240,
-    salePriceUsd: 133.24,
-    catalogItemId: "REEMPLAZAR_UUID_BS_17400",
-    hidden: false
-  },
-  {
-    id: "bs-23200-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "23.200 BC",
-    salePriceVes: 177655,
-    salePriceUsd: 177.66,
-    catalogItemId: "REEMPLAZAR_UUID_BS_23200",
-    hidden: false
-  },
-  {
-    id: "bs-29000-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "29.000 BC",
-    salePriceVes: 222070,
-    salePriceUsd: 222.07,
-    catalogItemId: "REEMPLAZAR_UUID_BS_29000",
-    hidden: false
-  },
-  {
-    id: "bs-58000-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "58.000 BC",
-    salePriceVes: 444140,
-    salePriceUsd: 444.14,
-    catalogItemId: "REEMPLAZAR_UUID_BS_58000",
-    hidden: false
-  },
-  {
-    id: "bs-lucky-bag-week",
-    game: "Blood Strike",
-    category: "Pases",
-    label: "Lucky Bag Week",
-    salePriceVes: 955,
-    salePriceUsd: 0.96,
-    catalogItemId: "REEMPLAZAR_UUID_BS_LUCKY_BAG",
-    hidden: false
-  },
-  {
-    id: "bs-season-pass",
-    game: "Blood Strike",
-    category: "Pases",
-    label: "Season Pass",
-    salePriceVes: 1040,
-    salePriceUsd: 1.04,
-    catalogItemId: "REEMPLAZAR_UUID_BS_SEASON_PASS",
-    hidden: false
-  },
-  {
-    id: "bs-level-up-pass",
-    game: "Blood Strike",
-    category: "Pases",
-    label: "Level Up Pass",
-    salePriceVes: 1940,
-    salePriceUsd: 1.94,
-    catalogItemId: "REEMPLAZAR_UUID_BS_LEVEL_UP",
-    hidden: false
-  },
-  {
-    id: "bs-strike-pass-elite",
-    game: "Blood Strike",
-    category: "Pases",
-    label: "Strike Pass Elite",
-    salePriceVes: 3765,
-    salePriceUsd: 3.77,
-    catalogItemId: "REEMPLAZAR_UUID_BS_ELITE",
-    hidden: false
-  },
-  {
-    id: "bs-strike-pass-premium",
-    game: "Blood Strike",
-    category: "Pases",
-    label: "Strike Pass Premium",
-    salePriceVes: 8610,
-    salePriceUsd: 8.61,
-    catalogItemId: "REEMPLAZAR_UUID_BS_PREMIUM",
-    hidden: false
-  },
-
-  // --- ARENA BREAKOUT GLOBAL (Bonos y Pases) ---
-  {
-    id: "ab-66-bonds",
-    game: "Arena Breakout",
-    category: "Bonos",
-    label: "66 Bonds",
-    salePriceUsd: 0.95,
-    salePriceVes: 1060,
-    catalogItemId: "REEMPLAZAR_UUID_AB_66",
-    hidden: false
-  },
-  {
-    id: "ab-335-bonds",
-    game: "Arena Breakout",
-    category: "Bonos",
-    label: "335 Bonds",
-    salePriceUsd: 4.65,
-    salePriceVes: 5000,
-    catalogItemId: "REEMPLAZAR_UUID_AB_335",
-    hidden: false
-  },
-  {
-    id: "ab-675-bonds",
-    game: "Arena Breakout",
-    category: "Bonos",
-    label: "675 Bonds",
-    salePriceUsd: 9.15,
-    salePriceVes: 10000,
-    catalogItemId: "REEMPLAZAR_UUID_AB_675",
-    hidden: false
-  },
-  {
-    id: "ab-monthly-advanced",
-    game: "Arena Breakout",
-    category: "Pases",
-    label: "Monthly Advanced",
-    salePriceUsd: 1.05,
-    salePriceVes: 1170,
-    catalogItemId: "REEMPLAZAR_UUID_AB_MONTHLY_ADV",
-    hidden: false
-  },
-  {
-    id: "ab-monthly-premium",
-    game: "Arena Breakout",
-    category: "Pases",
-    label: "Monthly Premium",
-    salePriceUsd: 4.10,
-    salePriceVes: 4270,
-    catalogItemId: "REEMPLAZAR_UUID_AB_MONTHLY_PREM",
-    hidden: false
-  },
-
-  // --- HONOR OF KINGS GLOBAL (Tokens y Tarjetas) ---
-  {
-    id: "hok-16-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "16 Tokens",
-    salePriceUsd: 0.22,
-    salePriceVes: 245,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_16",
-    hidden: false
-  },
-  {
-    id: "hok-80-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "80 Tokens",
-    salePriceUsd: 1.02,
-    salePriceVes: 1140,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_80",
-    hidden: false
-  },
-  {
-    id: "hok-240-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "240 Tokens",
-    salePriceUsd: 3.00,
-    salePriceVes: 3150,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_240",
-    hidden: false
-  },
-  {
-    id: "hok-400-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "400 Tokens",
-    salePriceUsd: 4.95,
-    salePriceVes: 5300,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_400",
-    hidden: false
-  },
-  {
-    id: "hok-560-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "560 Tokens",
-    salePriceUsd: 6.90,
-    salePriceVes: 7325,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_560",
-    hidden: false
-  },
-  {
-    id: "hok-830-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "830 Tokens",
-    salePriceUsd: 9.75,
-    salePriceVes: 10170,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_830",
-    hidden: false
-  },
-  {
-    id: "hok-weekly-card",
-    game: "Honor of Kings",
-    category: "Tarjetas",
-    label: "Weekly Card",
-    salePriceUsd: 1.12,
-    salePriceVes: 1250,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_WEEKLY",
-    hidden: false
-  },
-  {
-    id: "hok-weekly-card-plus",
-    game: "Honor of Kings",
-    category: "Tarjetas",
-    label: "Weekly Card Plus",
-    salePriceUsd: 3.30,
-    salePriceVes: 3400,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_WEEKLY_PLUS",
-    hidden: false
-  },
-
-  // --- MOBILE LEGENDS GLOBAL (Diamantes y Pases) ---
-  {
-    id: "mlbb-86-diamantes",
-    game: "Mobile Legends",
-    category: "Diamantes",
-    label: "86 Diamantes",
-    salePriceUsd: 1.50,
-    salePriceVes: 1675,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_86",
-    hidden: false
-  },
-  {
-    id: "mlbb-172-diamantes",
-    game: "Mobile Legends",
-    category: "Diamantes",
-    label: "172 Diamantes",
-    salePriceUsd: 2.95,
-    salePriceVes: 3190,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_172",
-    hidden: false
-  },
-  {
-    id: "mlbb-257-diamantes",
-    game: "Mobile Legends",
-    category: "Diamantes",
-    label: "257 Diamantes",
-    salePriceUsd: 4.10,
-    salePriceVes: 4270,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_257",
-    hidden: false
-  },
-  {
-    id: "mlbb-343-diamantes",
-    game: "Mobile Legends",
-    category: "Diamantes",
-    label: "343 Diamantes",
-    salePriceUsd: 5.45,
-    salePriceVes: 6075,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_343",
-    hidden: false
-  },
-  {
-    id: "mlbb-514-diamantes",
-    game: "Mobile Legends",
-    category: "Diamantes",
-    label: "514 Diamantes",
-    salePriceUsd: 8.10,
-    salePriceVes: 9020,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_514",
-    hidden: false
-  },
-  {
-    id: "mlbb-elite-semanal",
-    game: "Mobile Legends",
-    category: "Pases",
-    label: "Paquete Élite Semanal",
-    salePriceUsd: 0.95,
-    salePriceVes: 1060,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_ELITE_SEM",
-    hidden: false
-  },
-  {
-    id: "mlbb-pase-semanal",
-    game: "Mobile Legends",
-    category: "Pases",
-    label: "Pase Semanal",
-    salePriceUsd: 1.80,
-    salePriceVes: 2010,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_PASE_SEM",
-    hidden: false
-  },
-  {
-    id: "mlbb-elite-mensual",
-    game: "Mobile Legends",
-    category: "Pases",
-    label: "Paquete Élite Mensual",
-    salePriceUsd: 4.50,
-    salePriceVes: 4080,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_ELITE_MEN",
-    hidden: false
-  },
-  {
-    id: "mlbb-twilight-pass",
-    game: "Mobile Legends",
-    category: "Pases",
-    label: "Twilight Pass",
-    salePriceUsd: 9.15,
-    salePriceVes: 10100,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_TWILIGHT",
-    hidden: false
-  }
-];
-  {
-    id: "bs-320-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "320 BC",
-    salePriceVes: 2640,
-    salePriceUsd: 2.64,
-    catalogItemId: "REEMPLAZAR_UUID_BS_320",
-    hidden: false
-  },
-  {
-    id: "bs-540-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "540 BC",
-    salePriceVes: 4400,
-    salePriceUsd: 4.40,
-    catalogItemId: "REEMPLAZAR_UUID_BS_540",
-    hidden: false
-  },
-  {
-    id: "bs-645-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "645 BC",
-    salePriceVes: 5315,
-    salePriceUsd: 5.32,
-    catalogItemId: "REEMPLAZAR_UUID_BS_645",
-    hidden: false
-  },
-  {
-    id: "bs-860-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "860 BC",
-    salePriceVes: 7090,
-    salePriceUsd: 7.09,
-    catalogItemId: "REEMPLAZAR_UUID_BS_860",
-    hidden: false
-  },
-  {
-    id: "bs-1100-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "1.100 BC",
-    salePriceVes: 8800,
-    salePriceUsd: 8.80,
-    catalogItemId: "REEMPLAZAR_UUID_BS_1100",
-    hidden: false
-  },
-  {
-    id: "bs-1310-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "1.310 BC",
-    salePriceVes: 10655,
-    salePriceUsd: 10.66,
-    catalogItemId: "REEMPLAZAR_UUID_BS_1310",
-    hidden: false
-  },
-  {
-    id: "bs-1640-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "1.640 BC",
-    salePriceVes: 13315,
-    salePriceUsd: 13.32,
-    catalogItemId: "REEMPLAZAR_UUID_BS_1640",
-    hidden: false
-  },
-  {
-    id: "bs-2260-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "2.260 BC",
-    salePriceVes: 17590,
-    salePriceUsd: 17.59,
-    catalogItemId: "REEMPLAZAR_UUID_BS_2260",
-    hidden: false
-  },
-  {
-    id: "bs-2800-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "2.800 BC",
-    salePriceVes: 22195,
-    salePriceUsd: 22.20,
-    catalogItemId: "REEMPLAZAR_UUID_BS_2800",
-    hidden: false
-  },
-  {
-    id: "bs-3360-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "3.360 BC",
-    salePriceVes: 26650,
-    salePriceUsd: 26.65,
-    catalogItemId: "REEMPLAZAR_UUID_BS_3360",
-    hidden: false
-  },
-  {
-    id: "bs-5800-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "5.800 BC",
-    salePriceVes: 43970,
-    salePriceUsd: 43.97,
-    catalogItemId: "REEMPLAZAR_UUID_BS_5800",
-    hidden: false
-  },
-  {
-    id: "bs-9160-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "9.160 BC",
-    salePriceVes: 71065,
-    salePriceUsd: 71.07,
-    catalogItemId: "REEMPLAZAR_UUID_BS_9160",
-    hidden: false
-  },
-  {
-    id: "bs-10260-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "10.260 BC",
-    salePriceVes: 79945,
-    salePriceUsd: 79.95,
-    catalogItemId: "REEMPLAZAR_UUID_BS_10260",
-    hidden: false
-  },
-  {
-    id: "bs-17400-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "17.400 BC",
-    salePriceVes: 133240,
-    salePriceUsd: 133.24,
-    catalogItemId: "REEMPLAZAR_UUID_BS_17400",
-    hidden: false
-  },
-  {
-    id: "bs-23200-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "23.200 BC",
-    salePriceVes: 177655,
-    salePriceUsd: 177.66,
-    catalogItemId: "REEMPLAZAR_UUID_BS_23200",
-    hidden: false
-  },
-  {
-    id: "bs-29000-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "29.000 BC",
-    salePriceVes: 222070,
-    salePriceUsd: 222.07,
-    catalogItemId: "REEMPLAZAR_UUID_BS_29000",
-    hidden: false
-  },
-  {
-    id: "bs-58000-bc",
-    game: "Blood Strike",
-    category: "BC",
-    label: "58.000 BC",
-    salePriceVes: 444140,
-    salePriceUsd: 444.14,
-    catalogItemId: "REEMPLAZAR_UUID_BS_58000",
-    hidden: false
-  },
-  {
-    id: "bs-lucky-bag-week",
-    game: "Blood Strike",
-    category: "Pases",
-    label: "Lucky Bag Week",
-    salePriceVes: 955,
-    salePriceUsd: 0.96,
-    catalogItemId: "REEMPLAZAR_UUID_BS_LUCKY_BAG",
-    hidden: false
-  },
-  {
-    id: "bs-season-pass",
-    game: "Blood Strike",
-    category: "Pases",
-    label: "Season Pass",
-    salePriceVes: 1040,
-    salePriceUsd: 1.04,
-    catalogItemId: "REEMPLAZAR_UUID_BS_SEASON_PASS",
-    hidden: false
-  },
-  {
-    id: "bs-level-up-pass",
-    game: "Blood Strike",
-    category: "Pases",
-    label: "Level Up Pass",
-    salePriceVes: 1940,
-    salePriceUsd: 1.94,
-    catalogItemId: "REEMPLAZAR_UUID_BS_LEVEL_UP",
-    hidden: false
-  },
-  {
-    id: "bs-strike-pass-elite",
-    game: "Blood Strike",
-    category: "Pases",
-    label: "Strike Pass Elite",
-    salePriceVes: 3765,
-    salePriceUsd: 3.77,
-    catalogItemId: "REEMPLAZAR_UUID_BS_ELITE",
-    hidden: false
-  },
-  {
-    id: "bs-strike-pass-premium",
-    game: "Blood Strike",
-    category: "Pases",
-    label: "Strike Pass Premium",
-    salePriceVes: 8610,
-    salePriceUsd: 8.61,
-    catalogItemId: "REEMPLAZAR_UUID_BS_PREMIUM",
-    hidden: false
-  },
-
-  // --- ARENA BREAKOUT GLOBAL (Bonos y Pases) ---
-  {
-    id: "ab-66-bonds",
-    game: "Arena Breakout",
-    category: "Bonos",
-    label: "66 Bonds",
-    salePriceUsd: 0.95,
-    salePriceVes: 1060,
-    catalogItemId: "REEMPLAZAR_UUID_AB_66",
-    hidden: false
-  },
-  {
-    id: "ab-335-bonds",
-    game: "Arena Breakout",
-    category: "Bonos",
-    label: "335 Bonds",
-    salePriceUsd: 4.65,
-    salePriceVes: 5000,
-    catalogItemId: "REEMPLAZAR_UUID_AB_335",
-    hidden: false
-  },
-  {
-    id: "ab-675-bonds",
-    game: "Arena Breakout",
-    category: "Bonos",
-    label: "675 Bonds",
-    salePriceUsd: 9.15,
-    salePriceVes: 10000,
-    catalogItemId: "REEMPLAZAR_UUID_AB_675",
-    hidden: false
-  },
-  {
-    id: "ab-monthly-advanced",
-    game: "Arena Breakout",
-    category: "Pases",
-    label: "Monthly Advanced",
-    salePriceUsd: 1.05,
-    salePriceVes: 1170,
-    catalogItemId: "REEMPLAZAR_UUID_AB_MONTHLY_ADV",
-    hidden: false
-  },
-  {
-    id: "ab-monthly-premium",
-    game: "Arena Breakout",
-    category: "Pases",
-    label: "Monthly Premium",
-    salePriceUsd: 4.10,
-    salePriceVes: 4270,
-    catalogItemId: "REEMPLAZAR_UUID_AB_MONTHLY_PREM",
-    hidden: false
-  },
-
-  // --- HONOR OF KINGS GLOBAL (Tokens y Tarjetas) ---
-  {
-    id: "hok-16-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "16 Tokens",
-    salePriceUsd: 0.22,
-    salePriceVes: 245,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_16",
-    hidden: false
-  },
-  {
-    id: "hok-80-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "80 Tokens",
-    salePriceUsd: 1.02,
-    salePriceVes: 1140,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_80",
-    hidden: false
-  },
-  {
-    id: "hok-240-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "240 Tokens",
-    salePriceUsd: 3.00,
-    salePriceVes: 3150,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_240",
-    hidden: false
-  },
-  {
-    id: "hok-400-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "400 Tokens",
-    salePriceUsd: 4.95,
-    salePriceVes: 5300,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_400",
-    hidden: false
-  },
-  {
-    id: "hok-560-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "560 Tokens",
-    salePriceUsd: 6.90,
-    salePriceVes: 7325,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_560",
-    hidden: false
-  },
-  {
-    id: "hok-830-tokens",
-    game: "Honor of Kings",
-    category: "Tokens",
-    label: "830 Tokens",
-    salePriceUsd: 9.75,
-    salePriceVes: 10170,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_830",
-    hidden: false
-  },
-  {
-    id: "hok-weekly-card",
-    game: "Honor of Kings",
-    category: "Tarjetas",
-    label: "Weekly Card",
-    salePriceUsd: 1.12,
-    salePriceVes: 1250,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_WEEKLY",
-    hidden: false
-  },
-  {
-    id: "hok-weekly-card-plus",
-    game: "Honor of Kings",
-    category: "Tarjetas",
-    label: "Weekly Card Plus",
-    salePriceUsd: 3.30,
-    salePriceVes: 3400,
-    catalogItemId: "REEMPLAZAR_UUID_HOK_WEEKLY_PLUS",
-    hidden: false
-  },
-
-  // --- MOBILE LEGENDS GLOBAL (Diamantes y Pases) ---
-  {
-    id: "mlbb-86-diamantes",
-    game: "Mobile Legends",
-    category: "Diamantes",
-    label: "86 Diamantes",
-    salePriceUsd: 1.50,
-    salePriceVes: 1675,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_86",
-    hidden: false
-  },
-  {
-    id: "mlbb-172-diamantes",
-    game: "Mobile Legends",
-    category: "Diamantes",
-    label: "172 Diamantes",
-    salePriceUsd: 2.95,
-    salePriceVes: 3190,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_172",
-    hidden: false
-  },
-  {
-    id: "mlbb-257-diamantes",
-    game: "Mobile Legends",
-    category: "Diamantes",
-    label: "257 Diamantes",
-    salePriceUsd: 4.10,
-    salePriceVes: 4270,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_257",
-    hidden: false
-  },
-  {
-    id: "mlbb-343-diamantes",
-    game: "Mobile Legends",
-    category: "Diamantes",
-    label: "343 Diamantes",
-    salePriceUsd: 5.45,
-    salePriceVes: 6075,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_343",
-    hidden: false
-  },
-  {
-    id: "mlbb-514-diamantes",
-    game: "Mobile Legends",
-    category: "Diamantes",
-    label: "514 Diamantes",
-    salePriceUsd: 8.10,
-    salePriceVes: 9020,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_514",
-    hidden: false
-  },
-  {
-    id: "mlbb-elite-semanal",
-    game: "Mobile Legends",
-    category: "Pases",
-    label: "Paquete Élite Semanal",
-    salePriceUsd: 0.95,
-    salePriceVes: 1060,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_ELITE_SEM",
-    hidden: false
-  },
-  {
-    id: "mlbb-pase-semanal",
-    game: "Mobile Legends",
-    category: "Pases",
-    label: "Pase Semanal",
-    salePriceUsd: 1.80,
-    salePriceVes: 2010,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_PASE_SEM",
-    hidden: false
-  },
-  {
-    id: "mlbb-elite-mensual",
-    game: "Mobile Legends",
-    category: "Pases",
-    label: "Paquete Élite Mensual",
-    salePriceUsd: 4.50,
-    salePriceVes: 4080,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_ELITE_MEN",
-    hidden: false
-  },
-  {
-    id: "mlbb-twilight-pass",
-    game: "Mobile Legends",
-    category: "Pases",
-    label: "Twilight Pass",
-    salePriceUsd: 9.15,
-    salePriceVes: 10100,
-    catalogItemId: "REEMPLAZAR_UUID_MLBB_TWILIGHT",
-    hidden: false
-  }
+const PORT = process.env.PORT || 3000;
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 }document.getElementById("verifyIdBtn").addEventListener("click", async () => {
-  const playerId = document.getElementById("playerIdInput").value.trim();
-  const serverId = document.getElementById("serverIdInput").value.trim();
-  const statusEl = document.getElementById("verifiedStatus");
-  const btn = document.getElementById("verifyIdBtn");
-
-  statusEl.className = "status-msg";
-  if (!playerId || playerId.length < 3) {
-    statusEl.classList.add("status-err");
-    statusEl.textContent = "Ingresa un ID válido antes de verificar.";
-    return;
-  }
-
-  const samplePack = state.selectedItem || getGameItems(state.selectedGame)[0];
-  if (!samplePack || !samplePack.catalogItemId) {
-    statusEl.classList.add("status-err");
-    statusEl.textContent = "Selecciona primero un paquete del juego para validar el ID.";
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = "Verificando...";
-  try {
-    const res = await fetch("/api/verify-id", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        product_id: samplePack.catalogItemId,
-        playerId,
-        serverId
-      })
-    });
-    const data = await res.json();
-    if (data.ok) {
-      statusEl.classList.add("status-ok");
-      statusEl.textContent = data.nickname
-        ? `ID verificado: ${data.nickname} (${playerId})`
-        : `ID verificado correctamente (${playerId}).`;
-    } else {
-      statusEl.classList.add("status-err");
-      statusEl.textContent = data.error || "No se pudo verificar el nombre. Revisa tu ID.";
-    }
-  } catch {
-    statusEl.classList.add("status-err");
-    statusEl.textContent = "Error al conectar con el verificador.";
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Verificar ID";
-  }
-});
+  limits: { fileSize: 5 * 1024 * 1024 }
 });
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));app.post("/api/verify-id", async (req, res) => {
+app.use(express.static(path.join(__dirname, "public")));
+
+app.post("/api/verify-id", async (req, res) => {
   try {
     const { product_id, playerId, serverId } = req.body;
     if (!product_id || !playerId) {
@@ -1018,6 +57,7 @@ const VES_RATE = Number(process.env.VES_RATE || 1000);
 // Configura tus paquetes y catalogItemId reales.
 // hidden: true oculta el paquete de la pagina web y bloquea pedidos para ese item.
 const allowedPacks = [
+  // --- FREE FIRE ---
   {
     id: "ff-110-diamantes",
     game: "Free Fire",
@@ -1063,61 +103,562 @@ const allowedPacks = [
     catalogItemId: "REEMPLAZAR_UUID_FF_NIVEL",
     targetFieldKey: "player_id"
   },
+
+  // --- BLOOD STRIKE (BC y Pases) ---
   {
-    id: "bs-50-oro",
+    id: "bs-105-bc",
     game: "Blood Strike",
-    category: "Oro",
-    label: "50 de oro",
-    costUsd: 0.3971,
-    margin: 0.25,
-    hidden: true,
-    catalogItemId: "REEMPLAZAR_UUID_BS_50_ORO",
-    targetFieldKey: "player_id"
-  },
-  {
-    id: "bs-pack-2",
-    game: "Blood Strike",
-    category: "Oro",
-    label: "Paquete Blood Strike 2",
-    costUsd: 0.8,
-    margin: 0.25,
+    category: "BC",
+    label: "105 BC",
+    costUsd: 0.70,
+    fixedSaleUsd: 0.88,
+    fixedSaleVes: 880,
     hidden: false,
-    catalogItemId: "REEMPLAZAR_UUID_BS_2",
+    catalogItemId: "REEMPLAZAR_UUID_BS_105",
     targetFieldKey: "player_id"
   },
   {
-    id: "ml-pack-1",
+    id: "bs-320-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "320 BC",
+    costUsd: 2.11,
+    fixedSaleUsd: 2.64,
+    fixedSaleVes: 2640,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_320",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-540-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "540 BC",
+    costUsd: 3.52,
+    fixedSaleUsd: 4.40,
+    fixedSaleVes: 4400,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_540",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-645-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "645 BC",
+    costUsd: 4.26,
+    fixedSaleUsd: 5.32,
+    fixedSaleVes: 5315,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_645",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-860-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "860 BC",
+    costUsd: 5.67,
+    fixedSaleUsd: 7.09,
+    fixedSaleVes: 7090,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_860",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-1100-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "1.100 BC",
+    costUsd: 7.04,
+    fixedSaleUsd: 8.80,
+    fixedSaleVes: 8800,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_1100",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-1310-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "1.310 BC",
+    costUsd: 8.53,
+    fixedSaleUsd: 10.66,
+    fixedSaleVes: 10655,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_1310",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-1640-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "1.640 BC",
+    costUsd: 10.66,
+    fixedSaleUsd: 13.32,
+    fixedSaleVes: 13315,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_1640",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-2260-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "2.260 BC",
+    costUsd: 14.07,
+    fixedSaleUsd: 17.59,
+    fixedSaleVes: 17590,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_2260",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-2800-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "2.800 BC",
+    costUsd: 17.76,
+    fixedSaleUsd: 22.20,
+    fixedSaleVes: 22195,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_2800",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-3360-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "3.360 BC",
+    costUsd: 21.32,
+    fixedSaleUsd: 26.65,
+    fixedSaleVes: 26650,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_3360",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-5800-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "5.800 BC",
+    costUsd: 35.18,
+    fixedSaleUsd: 43.97,
+    fixedSaleVes: 43970,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_5800",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-9160-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "9.160 BC",
+    costUsd: 56.86,
+    fixedSaleUsd: 71.07,
+    fixedSaleVes: 71065,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_9160",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-10260-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "10.260 BC",
+    costUsd: 63.96,
+    fixedSaleUsd: 79.95,
+    fixedSaleVes: 79945,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_10260",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-17400-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "17.400 BC",
+    costUsd: 106.59,
+    fixedSaleUsd: 133.24,
+    fixedSaleVes: 133240,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_17400",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-23200-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "23.200 BC",
+    costUsd: 142.13,
+    fixedSaleUsd: 177.66,
+    fixedSaleVes: 177655,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_23200",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-29000-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "29.000 BC",
+    costUsd: 177.66,
+    fixedSaleUsd: 222.07,
+    fixedSaleVes: 222070,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_29000",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-58000-bc",
+    game: "Blood Strike",
+    category: "BC",
+    label: "58.000 BC",
+    costUsd: 355.31,
+    fixedSaleUsd: 444.14,
+    fixedSaleVes: 444140,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_58000",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-lucky-bag-week",
+    game: "Blood Strike",
+    category: "Pases",
+    label: "Lucky Bag Week",
+    costUsd: 0.77,
+    fixedSaleUsd: 0.96,
+    fixedSaleVes: 955,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_LUCKY_BAG",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-season-pass",
+    game: "Blood Strike",
+    category: "Pases",
+    label: "Season Pass",
+    costUsd: 0.83,
+    fixedSaleUsd: 1.04,
+    fixedSaleVes: 1040,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_SEASON_PASS",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-level-up-pass",
+    game: "Blood Strike",
+    category: "Pases",
+    label: "Level Up Pass",
+    costUsd: 1.55,
+    fixedSaleUsd: 1.94,
+    fixedSaleVes: 1940,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_LEVEL_UP",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-strike-pass-elite",
+    game: "Blood Strike",
+    category: "Pases",
+    label: "Strike Pass Elite",
+    costUsd: 3.02,
+    fixedSaleUsd: 3.77,
+    fixedSaleVes: 3765,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_ELITE",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "bs-strike-pass-premium",
+    game: "Blood Strike",
+    category: "Pases",
+    label: "Strike Pass Premium",
+    costUsd: 6.89,
+    fixedSaleUsd: 8.61,
+    fixedSaleVes: 8610,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_BS_PREMIUM",
+    targetFieldKey: "player_id"
+  },
+
+  // --- ARENA BREAKOUT GLOBAL (Bonos y Pases) ---
+  {
+    id: "ab-66-bonds",
+    game: "Arena Breakout",
+    category: "Bonos",
+    label: "66 Bonds",
+    costUsd: 0.7237,
+    fixedSaleUsd: 0.95,
+    fixedSaleVes: 1060,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_AB_66",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "ab-335-bonds",
+    game: "Arena Breakout",
+    category: "Bonos",
+    label: "335 Bonds",
+    costUsd: 3.72,
+    fixedSaleUsd: 4.65,
+    fixedSaleVes: 5000,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_AB_335",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "ab-675-bonds",
+    game: "Arena Breakout",
+    category: "Bonos",
+    label: "675 Bonds",
+    costUsd: 7.32,
+    fixedSaleUsd: 9.15,
+    fixedSaleVes: 10000,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_AB_675",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "ab-monthly-advanced",
+    game: "Arena Breakout",
+    category: "Pases",
+    label: "Monthly Advanced",
+    costUsd: 0.84,
+    fixedSaleUsd: 1.05,
+    fixedSaleVes: 1170,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_AB_MONTHLY_ADV",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "ab-monthly-premium",
+    game: "Arena Breakout",
+    category: "Pases",
+    label: "Monthly Premium",
+    costUsd: 3.28,
+    fixedSaleUsd: 4.10,
+    fixedSaleVes: 4270,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_AB_MONTHLY_PREM",
+    targetFieldKey: "player_id"
+  },
+
+  // --- HONOR OF KINGS GLOBAL (Tokens y Tarjetas) ---
+  {
+    id: "hok-16-tokens",
+    game: "Honor of Kings",
+    category: "Tokens",
+    label: "16 Tokens",
+    costUsd: 0.18,
+    fixedSaleUsd: 0.22,
+    fixedSaleVes: 245,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_HOK_16",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "hok-80-tokens",
+    game: "Honor of Kings",
+    category: "Tokens",
+    label: "80 Tokens",
+    costUsd: 0.82,
+    fixedSaleUsd: 1.02,
+    fixedSaleVes: 1140,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_HOK_80",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "hok-240-tokens",
+    game: "Honor of Kings",
+    category: "Tokens",
+    label: "240 Tokens",
+    costUsd: 2.40,
+    fixedSaleUsd: 3.00,
+    fixedSaleVes: 3150,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_HOK_240",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "hok-400-tokens",
+    game: "Honor of Kings",
+    category: "Tokens",
+    label: "400 Tokens",
+    costUsd: 3.96,
+    fixedSaleUsd: 4.95,
+    fixedSaleVes: 5300,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_HOK_400",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "hok-560-tokens",
+    game: "Honor of Kings",
+    category: "Tokens",
+    label: "560 Tokens",
+    costUsd: 5.52,
+    fixedSaleUsd: 6.90,
+    fixedSaleVes: 7325,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_HOK_560",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "hok-830-tokens",
+    game: "Honor of Kings",
+    category: "Tokens",
+    label: "830 Tokens",
+    costUsd: 7.80,
+    fixedSaleUsd: 9.75,
+    fixedSaleVes: 10170,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_HOK_830",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "hok-weekly-card",
+    game: "Honor of Kings",
+    category: "Tarjetas",
+    label: "Weekly Card",
+    costUsd: 0.90,
+    fixedSaleUsd: 1.12,
+    fixedSaleVes: 1250,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_HOK_WEEKLY",
+    targetFieldKey: "player_id"
+  },
+  {
+    id: "hok-weekly-card-plus",
+    game: "Honor of Kings",
+    category: "Tarjetas",
+    label: "Weekly Card Plus",
+    costUsd: 2.64,
+    fixedSaleUsd: 3.30,
+    fixedSaleVes: 3400,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_HOK_WEEKLY_PLUS",
+    targetFieldKey: "player_id"
+  },
+
+  // --- MOBILE LEGENDS GLOBAL (Diamantes y Pases) ---
+  {
+    id: "mlbb-86-diamantes",
     game: "Mobile Legends",
     category: "Diamantes",
-    label: "Paquete Mobile Legends 1",
-    costUsd: 0.0819,
-    margin: 0.25,
+    label: "86 Diamantes",
+    costUsd: 1.20,
+    fixedSaleUsd: 1.50,
+    fixedSaleVes: 1675,
     hidden: false,
-    catalogItemId: "REEMPLAZAR_UUID_ML_1",
+    catalogItemId: "REEMPLAZAR_UUID_MLBB_86",
     targetFieldKey: "user_id",
     serverFieldKey: "server_id"
   },
   {
-    id: "ab-pack-1",
-    game: "Arena Breakout",
-    category: "Bonos",
-    label: "Paquete Arena Breakout 1",
-    costUsd: 0.7237,
-    margin: 0.25,
+    id: "mlbb-172-diamantes",
+    game: "Mobile Legends",
+    category: "Diamantes",
+    label: "172 Diamantes",
+    costUsd: 2.36,
+    fixedSaleUsd: 2.95,
+    fixedSaleVes: 3190,
     hidden: false,
-    catalogItemId: "REEMPLAZAR_UUID_AB_1",
-    targetFieldKey: "player_id"
+    catalogItemId: "REEMPLAZAR_UUID_MLBB_172",
+    targetFieldKey: "user_id",
+    serverFieldKey: "server_id"
   },
   {
-    id: "pubg-pack-1",
-    game: "PUBG Mobile",
-    category: "UC",
-    label: "Paquete PUBG Mobile 1",
-    costUsd: 0.3333,
-    margin: 0.25,
+    id: "mlbb-257-diamantes",
+    game: "Mobile Legends",
+    category: "Diamantes",
+    label: "257 Diamantes",
+    costUsd: 3.28,
+    fixedSaleUsd: 4.10,
+    fixedSaleVes: 4270,
     hidden: false,
-    catalogItemId: "REEMPLAZAR_UUID_PUBG_1",
-    targetFieldKey: "player_id"
+    catalogItemId: "REEMPLAZAR_UUID_MLBB_257",
+    targetFieldKey: "user_id",
+    serverFieldKey: "server_id"
+  },
+  {
+    id: "mlbb-343-diamantes",
+    game: "Mobile Legends",
+    category: "Diamantes",
+    label: "343 Diamantes",
+    costUsd: 4.36,
+    fixedSaleUsd: 5.45,
+    fixedSaleVes: 6075,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_MLBB_343",
+    targetFieldKey: "user_id",
+    serverFieldKey: "server_id"
+  },
+  {
+    id: "mlbb-514-diamantes",
+    game: "Mobile Legends",
+    category: "Diamantes",
+    label: "514 Diamantes",
+    costUsd: 6.48,
+    fixedSaleUsd: 8.10,
+    fixedSaleVes: 9020,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_MLBB_514",
+    targetFieldKey: "user_id",
+    serverFieldKey: "server_id"
+  },
+  {
+    id: "mlbb-elite-semanal",
+    game: "Mobile Legends",
+    category: "Pases",
+    label: "Paquete Élite Semanal",
+    costUsd: 0.76,
+    fixedSaleUsd: 0.95,
+    fixedSaleVes: 1060,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_MLBB_ELITE_SEM",
+    targetFieldKey: "user_id",
+    serverFieldKey: "server_id"
+  },
+  {
+    id: "mlbb-pase-semanal",
+    game: "Mobile Legends",
+    category: "Pases",
+    label: "Pase Semanal",
+    costUsd: 1.44,
+    fixedSaleUsd: 1.80,
+    fixedSaleVes: 2010,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_MLBB_PASE_SEM",
+    targetFieldKey: "user_id",
+    serverFieldKey: "server_id"
+  },
+  {
+    id: "mlbb-elite-mensual",
+    game: "Mobile Legends",
+    category: "Pases",
+    label: "Paquete Élite Mensual",
+    costUsd: 3.60,
+    fixedSaleUsd: 4.50,
+    fixedSaleVes: 4080,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_MLBB_ELITE_MEN",
+    targetFieldKey: "user_id",
+    serverFieldKey: "server_id"
+  },
+  {
+    id: "mlbb-twilight-pass",
+    game: "Mobile Legends",
+    category: "Pases",
+    label: "Twilight Pass",
+    costUsd: 7.32,
+    fixedSaleUsd: 9.15,
+    fixedSaleVes: 10100,
+    hidden: false,
+    catalogItemId: "REEMPLAZAR_UUID_MLBB_TWILIGHT",
+    targetFieldKey: "user_id",
+    serverFieldKey: "server_id"
   }
 ];
 
@@ -1152,7 +693,7 @@ function buildPublicCatalog() {
     "Blood Strike",
     "Mobile Legends",
     "Arena Breakout",
-    "PUBG Mobile"
+    "Honor of Kings"
   ];
 
   const items = allowedPacks
@@ -1165,7 +706,8 @@ function buildPublicCatalog() {
         category: full.category,
         label: full.label,
         salePriceUsd: full.salePriceUsd,
-        salePriceVes: full.salePriceVes
+        salePriceVes: full.salePriceVes,
+        catalogItemId: full.catalogItemId
       };
     });
 
@@ -1247,7 +789,7 @@ app.post("/api/orders", upload.single("receipt"), async (req, res) => {
     if (!pack || pack.game !== game || !playerId || String(playerId).trim().length < 3) {
       return res.status(400).json({
         ok: false,
-        error: "Selecciona uno de los 5 juegos, un paquete valido y el ID del jugador."
+        error: "Selecciona uno de los juegos, un paquete valido y el ID del jugador."
       });
     }
 
