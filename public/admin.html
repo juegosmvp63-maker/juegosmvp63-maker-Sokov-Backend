@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — SokovMC Digital</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 20px; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 18px; margin-top: 16px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #374151; font-size: 14px; }
+    input { background: #0b1120; color: #fff; flex: 1; min-width: 220px; }
+    button { cursor: pointer; font-weight: bold; border: none; }
+    .btn-load { background: #2563eb; color: #fff; }
+    .btn-approve { background: #16a34a; color: #fff; margin-top: 10px; }
+    .order-item { border-top: 1px solid #1f2937; padding-top: 14px; margin-top: 14px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; background: #1e293b; color: #93c5fd; }
+    .meta { font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-top: 6px; }
+    .msg { margin-top: 10px; font-size: 13px; color: #86efac; }
+    a { color: #60a5fa; text-decoration: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Panel Admin — SokovMC Digital</h1>
+        <p style="color:#94a3b8; margin:4px 0 0;">Verifica pagos por Pago Móvil o Binance y envía la recarga.</p>
+      </div>
+      <a href="/">← Ver tienda (index.html)</a>
+    </div>
+
+    <div class="card">
+      <label for="adminToken">Token de administrador (<code>ADMIN_TOKEN</code>)</label>
+      <div class="row" style="margin-top:8px;">
+        <input id="adminToken" type="password" placeholder="Pega aquí tu ADMIN_TOKEN" />
+        <button id="loadBtn" class="btn-load" type="button">Cargar pedidos</button>
+      </div>
+      <div id="adminMsg" class="msg"></div>
+    </div>
+
+    <div id="ordersList" class="card">
+      <p style="color:#94a3b8; margin:0;">Ingresa tu token y haz clic en <strong>Cargar pedidos</strong>.</p>
+    </div>
+  </div>
+
+  <script>
+    const adminTokenInput = document.getElementById("adminToken");
+    const loadBtn = document.getElementById("loadBtn");
+    const ordersList = document.getElementById("ordersList");
+    const adminMsg = document.getElementById("adminMsg");
+
+    adminTokenInput.value = sessionStorage.getItem("skv_admin_token") || "";
+
+    function getToken() {
+      const val = adminTokenInput.value.trim();
+      if (val) sessionStorage.setItem("skv_admin_token", val);
+      return val;
+    }
+
+    async function fetchOrders() {
+      const token = getToken();
+      if (!token) {
+        adminMsg.style.color = "#fca5a5";
+        adminMsg.textContent = "Escribe tu ADMIN_TOKEN primero.";
+        return;
+      }
+
+      adminMsg.style.color = "#93c5fd";
+      adminMsg.textContent = "Cargando pedidos...";
+
+      const res = await fetch("/api/admin/orders", {
+        headers: { "x-admin-token": token }
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        adminMsg.style.color = "#fca5a5";
+        adminMsg.textContent = data.error || "No se pudieron cargar los pedidos.";
+        return;
+      }
+
+      adminMsg.style.color = "#86efac";
+      adminMsg.textContent = `Pedidos cargados: ${data.orders.length}`;
+      renderOrders(data.orders);
+    }
+
+    async function approveOrder(orderId) {
+      const token = getToken();
+      const res = await fetch(`/api/admin/orders/${encodeURIComponent(orderId)}/approve`, {
+        method: "POST",
+        headers: { "x-admin-token": token }
+      });
+      const data = await res.json();
+
+      adminMsg.style.color = data.ok ? "#86efac" : "#fca5a5";
+      adminMsg.textContent = data.message || data.error || "Acción completada.";
+      await fetchOrders();
+    }
+
+    function renderOrders(items) {
+      if (!items.length) {
+        ordersList.innerHTML = "<p style='color:#94a3b8; margin:0;'>No hay pedidos registrados todavía.</p>";
+        return;
+      }
+
+      ordersList.innerHTML = items.map((o) => `
+        <div class="order-item">
+          <div class="row" style="justify-content:space-between;">
+            <strong>${o.orderId} — ${o.game} (${o.pack})</strong>
+            <span class="badge">${o.status}</span>
+          </div>
+          <div class="meta">
+            <strong>Jugador:</strong> ${o.playerId}${o.serverId ? ` | <strong>Servidor:</strong> ${o.serverId}` : ""}<br/>
+            <strong>Pago:</strong> ${o.paymentMethod === "binance" ? "Binance" : "Pago Móvil"} | <strong>Ref:</strong> ${o.paymentReference} | <strong>Comprobante:</strong> ${o.hasReceipt ? "Sí" : "No"}<br/>
+            <strong>Precio venta:</strong> $${Number(o.salePriceUsd).toFixed(2)} USD (Bs. ${Number(o.salePriceVes).toFixed(2)}) | <strong>Costo base:</strong> $${Number(o.costUsd).toFixed(4)} | <strong>Ganancia est.:</strong> $${Number(o.profitUsd).toFixed(4)}
+            ${o.lastError ? `<br/><span style="color:#fca5a5;"><strong>Error:</strong> ${o.lastError.message}</span>` : ""}
+          </div>
+          ${!o.providerOrder?.id ? `<button class="btn-approve" type="button" onclick="approveOrder('${o.orderId}')">Aprobar y enviar recarga</button>` : `<div class="meta" style="color:#86efac;">Enviada a proveedor (ID: ${o.providerOrder.id})</div>`}
+        </div>
+      `).join("");
+    }
+
+    loadBtn.addEventListener("click", fetchOrders);
+    if (adminTokenInput.value) fetchOrders();
+  </script>
+</body>
+</html>
