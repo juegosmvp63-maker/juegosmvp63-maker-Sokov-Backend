@@ -53,7 +53,8 @@ app.post("/api/verify-id", async (req, res) => {
     return res.json({
       ok: false,
       status: "unverified",
-      error: "No se pudo verificar el nombre automáticamente. Revisa bien tu ID."
+      error: data?.message || data?.error?.message || "No se pudo verificar el nombre automáticamente. Revisa bien tu ID.",
+      rawStatus: data?.status || null
     });
   } catch (err) {
     return res.status(500).json({ ok: false, error: "Error conectando con el verificador." });
@@ -76,7 +77,7 @@ const allowedPacks = [
     fixedSaleUsd: 0.86,
     fixedSaleVes: 860,
     hidden: false,
-    catalogItemId: "TU-UUID-REAL-AQUI", // <-- Pon aquí el UUID real
+    catalogItemId: "REEMPLAZAR_UUID_FF_110",
     targetFieldKey: "player_id"
   },
   {
@@ -991,58 +992,4 @@ app.post("/api/admin/orders/:orderId/approve", async (req, res) => {
 
   const order = orders.get(req.params.orderId);
   if (!order) {
-    return res.status(404).json({ ok: false, error: "Pedido no encontrado." });
-  }
-
-  if (order.providerOrder?.id) {
-    return res.json({
-      ok: true,
-      message: "La orden ya fue enviada a Central One anteriormente.",
-      order
-    });
-  }
-
-  const pack = getPackWithPrices(order.packId);
-  if (!pack) {
-    return res.status(400).json({ ok: false, error: "Paquete no encontrado en configuracion." });
-  }
-
-  try {
-    order.status = "SENDING_TO_PROVIDER";
-    orders.set(order.orderId, order);
-
-    const providerResponse = await createCentralOneOrder(order, pack);
-    const createdOrder = providerResponse.order || providerResponse;
-
-    order.status = createdOrder.status || "PROCESSING";
-    order.providerOrder = createdOrder;
-    order.priceChanges = providerResponse.price_changes || null;
-    order.approvedAt = new Date().toISOString();
-    delete order.lastError;
-    orders.set(order.orderId, order);
-
-    return res.json({
-      ok: true,
-      message: "Pago aprobado y pedido enviado a Central One.",
-      order
-    });
-  } catch (err) {
-    order.status = "PROVIDER_ERROR";
-    order.lastError = {
-      code: err.code || "UNKNOWN",
-      message: err.message,
-      details: err.details || null
-    };
-    orders.set(order.orderId, order);
-
-    return res.status(502).json({
-      ok: false,
-      error: `Error al enviar a Central One: ${err.message}`,
-      order
-    });
-  }
-});
-
-app.listen(PORT, () => {
-  console.log(`SokovMC Digital corriendo en puerto ${PORT}`);
-});
+    return res.status(404).json({ ok:
