@@ -76,7 +76,7 @@ const allowedPacks = [
     fixedSaleUsd: 0.86,
     fixedSaleVes: 860,
     hidden: false,
-    catalogItemId: "REEMPLAZAR_UUID_FF_110",
+    catalogItemId: "TU-UUID-REAL-AQUI", // <-- Pon aquí el UUID real
     targetFieldKey: "player_id"
   },
   {
