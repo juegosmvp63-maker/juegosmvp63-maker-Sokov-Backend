@@ -6,450 +6,430 @@
   <title>SokovMC Digital — Recargas por ID</title>
   <style>
     :root {
-      --bg: #0b0f1d;
-      --card: #131a30;
-      --card-active: #1b2647;
-      --border: #26335c;
-      --text: #f4f6fb;<h2>2. Datos de su cuenta</h2>
-<div class="box">
-  <div class="row">
-    <input type="text" id="playerIdInput" placeholder="ID del jugador" />
-    <input type="text" id="serverIdInput" placeholder="Server ID (solo Mobile Legends)" style="display: none;" />
-    <button class="btn-primary" id="verifyIdBtn" type="button">Verificar ID</button>
-  </div>
-  <div class="status-msg" id="verifiedStatus"></div>
-</div>
-      --muted: #9aa6c7;
-      --accent: #4f7cff;
-      --success: #22c55e;
-      --hot: #ff4d6d;
+      --bg: #0b1020;
+      --card: #131b31;
+      --card-2: #192440;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: #253358;
+      --err: #f87171;
+      --ok: #4ade80;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 100px; }
-    .container { max-width: 720px; margin: 0 auto; padding: 16px; }
-
-    h1 { font-size: 1.4rem; margin-bottom: 4px; }
-    h2 { font-size: 1.05rem; margin: 20px 0 10px; }
-    .muted { color: var(--muted); font-size: 0.88rem; }
-
-    .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
-    .game-btn {
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      padding: 14px 12px; border-radius: 12px; text-align: left; cursor: pointer; transition: 0.15s ease;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
     }
-    .game-btn.active { background: var(--card-active); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-
-    .tabs { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
-    .tab-btn {
-      background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      padding: 8px 16px; border-radius: 999px; cursor: pointer; font-weight: 600;
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
     }
-    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-    .item-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; cursor: pointer; transition: 0.15s ease;
+    h1 { margin: 0 0 4px; font-size: 1.6rem; }
+    .subtitle { color: var(--muted); margin: 0 0 20px; }
+    h2 { font-size: 1.1rem; margin: 20px 0 10px; }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
     }
-    .item-card.selected { background: var(--card-active); border-color: var(--success); box-shadow: 0 0 0 1px var(--success); }
-    .item-name { font-weight: 700; font-size: 0.96rem; margin-bottom: 6px; }
-    .price-bs { font-weight: 800; font-size: 1rem; color: #fff; }
-    .price-usd { color: #4ade80; font-size: 0.85rem; font-weight: 700; margin-top: 2px; }
-
-    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 10px; }
-    .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    input {
-      flex: 1; min-width: 180px; background: #0d1324; border: 1px solid var(--border);
-      color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 0.95rem;
+    .games-grid, .categories-row, .packs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    input:focus { outline: none; border-color: var(--accent); }
-    input[type="file"] { font-size: 0.85rem; }
-
-    .pay-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-    .pay-tab {
-      flex: 1; background: #0d1324; border: 1px solid var(--border);
-      color: var(--muted); padding: 10px 12px; border-radius: 10px; font-weight: 700; cursor: pointer;
+    button {
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 9px 13px;
+      font-size: 0.92rem;
     }
-    .pay-tab.active { background: var(--card-active); border-color: var(--accent); color: var(--text); }
-    .pay-panel { display: none; }
-    .pay-panel.active { display: block; }
-
-    .pm-list { display: grid; gap: 8px; margin-top: 10px; }
-    .pm-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: #0d1324; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    button.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      font-weight: 600;
     }
-    .pm-label { font-size: 0.78rem; color: var(--muted); }
-    .pm-value { font-size: 0.95rem; font-weight: 700; color: var(--text); }
-    .copy-btn {
-      background: var(--card-active); border: 1px solid var(--accent); color: var(--text);
-      padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    .pack-card {
+      flex: 1 1 210px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .copy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .copy-btn.copied { background: var(--success); border-color: var(--success); color: #06210f; }
-
-    .status-msg { margin-top: 12px; font-size: 0.9rem; font-weight: 600; }
-    .status-ok { color: #4ade80; }
-    .status-err { color: #f87171; }
-
-    .support-fab {
-      position: fixed; right: 16px; bottom: 86px; z-index: 30;
-      background: #16a34a; color: #fff; text-decoration: none;
-      padding: 10px 14px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    .pack-price { color: var(--accent); font-weight: 600; font-size: 0.88rem; }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
     }
-
-    .sticky-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-      background: rgba(15, 22, 43, 0.96); backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border); padding: 12px 16px;
+    input[type="text"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.95rem;
     }
-    .sticky-inner {
-      max-width: 720px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    .btn-primary {
+      background: var(--accent-2);
+      color: #062112;
+      border: none;
+      font-weight: 700;
     }
-    .checkout-btn {
-      background: var(--success); color: #06210f; border: none;
-      padding: 11px 18px; border-radius: 10px; font-weight: 800; cursor: pointer;
+    .btn-verify {
+      background: var(--accent);
+      color: #041826;
+      border: none;
+      font-weight: 700;
     }
-    .checkout-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .pay-info {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .footer-bar {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    a.wa-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>SokovMC Digital</h1>
-    <p class="muted">Recargas directas por ID de jugador</p>
+    <p class="subtitle">Recargas directas por ID de jugador</p>
 
     <h2>1. Elija su juego</h2>
-    <div class="games-grid" id="gamesGrid">
-      <p class="muted">Cargando juegos...</p>
+    <div class="box">
+      <div class="games-grid" id="gamesList"></div>
     </div>
 
     <h2>2. Datos de su cuenta</h2>
     <div class="box">
       <div class="row">
-        <input type="text" id="playerIdInput" placeholder="ID del jugador" />
-        <input type="text" id="serverIdInput" placeholder="Server ID (solo Mobile Legends)" style="display: none;" />
+        <input
+          type="text"
+          id="playerIdInput"
+          placeholder="ID o UID del jugador"
+          style="flex: 1; min-width: 180px;"
+        />
+        <input
+          type="text"
+          id="serverIdInput"
+          placeholder="Zone / Server ID (Mobile Legends)"
+          style="display: none; width: 195px;"
+        />
+        <button type="button" class="btn-verify" id="verifyIdBtn">Verificar ID</button>
       </div>
+      <div id="verifiedStatus" style="margin-top: 8px; font-size: 0.9rem;"></div>
     </div>
 
-    <h2 id="catalogTitle">3. Elija su recarga</h2>
-    <div class="tabs" id="categoryTabs"></div>
-    <div class="items-grid" id="itemsGrid"></div>
+    <h2 id="packSectionTitle">3. Elija su recarga</h2>
+    <div class="box">
+      <div class="categories-row" id="categoriesList" style="margin-bottom: 12px;"></div>
+      <div class="packs-grid" id="packsList"></div>
+    </div>
 
     <h2>4. Método de pago y reporte</h2>
     <div class="box">
-      <div class="pay-tabs">
-        <button class="pay-tab active" type="button" data-pay-tab="pago_movil">Pago Móvil (Bs)</button>
-        <button class="pay-tab" type="button" data-pay-tab="binance">Binance Pay (USDT)</button>
+      <div class="row">
+        <button type="button" id="payPmBtn" class="active">Pago Móvil (Bs)</button>
+        <button type="button" id="payBinanceBtn">Binance Pay (USDT)</button>
       </div>
 
-      <div class="pay-panel active" id="panel-pago_movil">
-        <p class="muted">Copie cada dato con un clic para realizar su Pago Móvil:</p>
-        <div class="pm-list">
-          <div class="pm-row">
-            <div><div class="pm-label">Banco</div><div class="pm-value">0102 - Banco de Venezuela</div></div>
-            <button class="copy-btn" type="button" data-copy-value="0102">Copiar</button>
-          </div>
-          <div class="pm-row">
-            <div><div class="pm-label">Cédula</div><div class="pm-value">V-27796384</div></div>
-            <button class="copy-btn" type="button" data-copy-value="27796384">Copiar</button>
-          </div>
-          <div class="pm-row">
-            <div><div class="pm-label">Teléfono</div><div class="pm-value">04128043503</div></div>
-            <button class="copy-btn" type="button" data-copy-value="04128043503">Copiar</button>
-          </div>
-          <div class="pm-row">
-            <div><div class="pm-label">Monto exacto (Bs)</div><div class="pm-value" id="pmAmount">Seleccione un paquete</div></div>
-            <button class="copy-btn" type="button" id="copyAmountBtn" disabled>Copiar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="pay-panel" id="panel-binance">
-        <p class="muted">Envíe el monto exacto en USDT por Binance Pay:</p>
-        <div class="pm-list">
-          <div class="pm-row">
-            <div><div class="pm-label">Usuario</div><div class="pm-value">luis carrasquel 10</div></div>
-            <button class="copy-btn" type="button" data-copy-value="luis carrasquel 10">Copiar</button>
-          </div>
-          <div class="pm-row">
-            <div><div class="pm-label">Binance Pay ID</div><div class="pm-value">1103263593</div></div>
-            <button class="copy-btn" type="button" data-copy-value="1103263593">Copiar</button>
-          </div>
-          <div class="pm-row">
-            <div><div class="pm-label">Monto exacto (USDT)</div><div class="pm-value" id="usdAmount">Seleccione un paquete</div></div>
-            <button class="copy-btn" type="button" id="copyUsdBtn" disabled>Copiar</button>
-          </div>
-        </div>
+      <div class="pay-info" id="paymentDetailsBox">
+        <div><strong>Banco:</strong> 0102 - Banco de Venezuela</div>
+        <div><strong>Cédula:</strong> V-27796384</div>
+        <div><strong>Teléfono:</strong> 04128043503</div>
+        <div><strong>Monto exacto:</strong> <span id="exactAmountText">Seleccione un paquete</span></div>
       </div>
 
       <div class="row" style="margin-top: 12px;">
-        <input type="text" id="refInput" placeholder="Número de referencia o ID de orden" />
-      </div>
-      <div class="row">
+        <input
+          type="text"
+          id="paymentRefInput"
+          placeholder="Número de referencia o ID de transacción"
+          style="flex: 1; min-width: 220px;"
+        />
         <input type="file" id="receiptInput" accept="image/*" />
       </div>
-      <div class="status-msg" id="orderStatus"></div>
-    </div>
-  </div>
 
-  <a class="support-fab" id="supportLink" href="https://wa.me/584128043503" target="_blank" rel="noopener">Soporte WhatsApp</a>
-
-  <div class="sticky-bar">
-    <div class="sticky-inner">
-      <div>
-        <div class="muted" id="summaryLabel">Elija una recarga</div>
-        <div style="font-weight: 800;" id="summaryPrice">—</div>
+      <div class="footer-bar">
+        <div>
+          <a class="wa-link" href="https://wa.me/584128043503" target="_blank" rel="noopener">Soporte WhatsApp</a>
+          <span id="summaryBar" style="margin-left: 8px; color: var(--muted);">Seleccione un paquete</span>
+        </div>
+        <button type="button" class="btn-primary" id="submitOrderBtn">Enviar pedido</button>
       </div>
-      <button class="checkout-btn" id="submitOrderBtn" type="button">Enviar pedido</button>
+      <div id="orderStatusMsg" style="margin-top: 10px; font-size: 0.92rem;"></div>
     </div>
   </div>
 
   <script>
-    const SUPPORT_PHONE = "584128043503";
-
-    let catalog = { games: [], items: [] };
-    let state = {
-      selectedGame: null,
-      selectedCategory: null,
-      selectedItem: null,
-      selectedPayMethod: "pago_movil"
+    const state = {
+      games: [],
+      items: [],
+      selectedGame: "",
+      selectedCategory: "",
+      selectedPack: null,
+      paymentMethod: "pago_movil"
     };
 
-    const formatBs = (n) =>
-      `Bs ${Number(n).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    const formatUsd = (n) => `$${Number(n).toFixed(2)} USDT`;
+    function toggleServerInput(gameName) {
+      const serverInput = document.getElementById("serverIdInput");
+      if (!serverInput) return;
+      const isMlbb = String(gameName || "").toLowerCase() === "mobile legends";
+      serverInput.style.display = isMlbb ? "inline-block" : "none";
+      if (!isMlbb) serverInput.value = "";
+    }
 
-    async function loadCatalog() {
-      try {
-        const res = await fetch("/api/catalog");
-        const data = await res.json();
-        if (!data.ok) throw new Error("No se pudo cargar el catálogo.");
-        catalog.games = data.games || [];
-        catalog.items = data.items || [];
-        state.selectedGame = catalog.games[0] || null;
-        renderAll();
-      } catch (err) {
-        document.getElementById("gamesGrid").innerHTML = `<p class="status-err">${err.message}</p>`;
+    function updatePaymentSummary() {
+      const amountEl = document.getElementById("exactAmountText");
+      const barEl = document.getElementById("summaryBar");
+      if (!state.selectedPack) {
+        if (amountEl) amountEl.textContent = "Seleccione un paquete";
+        if (barEl) barEl.textContent = "Seleccione un paquete";
+        return;
       }
-    }
+      const priceStr =
+        state.paymentMethod === "binance"
+          ? `$${Number(state.selectedPack.salePriceUsd).toFixed(2)} USDT`
+          : `Bs ${Number(state.selectedPack.salePriceVes).toLocaleString("es-VE")}`;
 
-    function getGameItems(game) {
-      return catalog.items.filter((i) => i.game === game);
-    }
-
-    function getGameCategories(game) {
-      return [...new Set(getGameItems(game).map((i) => i.category))];
+      if (amountEl) amountEl.textContent = priceStr;
+      if (barEl) {
+        barEl.textContent = `${state.selectedPack.game} · ${state.selectedPack.label} — ${priceStr}`;
+      }
     }
 
     function renderGames() {
-      const grid = document.getElementById("gamesGrid");
-      grid.innerHTML = "";
-      catalog.games.forEach((game) => {
-        const cats = getGameCategories(game);
+      const container = document.getElementById("gamesList");
+      container.innerHTML = "";
+      state.games.forEach((game) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `game-btn ${game === state.selectedGame ? "active" : ""}`;
-        btn.innerHTML = `
-          <div style="font-weight:700;">${game}</div>
-          <div class="muted" style="font-size:0.76rem; margin-top:4px;">${cats.join(" · ")}</div>
-        `;
-        btn.onclick = () => {
+        btn.textContent = game;
+        if (game === state.selectedGame) btn.classList.add("active");
+        btn.addEventListener("click", () => {
           state.selectedGame = game;
-          state.selectedCategory = cats[0] || null;
-          state.selectedItem = null;
-          document.getElementById("serverIdInput").style.display = game === "Mobile Legends" ? "block" : "none";
-          renderAll();
-        };
-        grid.appendChild(btn);
+          toggleServerInput(game);
+          renderGames();
+          renderCategories();
+        });
+        container.appendChild(btn);
       });
     }
 
-    function renderCategoriesAndItems() {
-      if (!state.selectedGame) return;
-      const cats = getGameCategories(state.selectedGame);
-      if (!cats.includes(state.selectedCategory)) state.selectedCategory = cats[0] || null;
+    function renderCategories() {
+      const titleEl = document.getElementById("packSectionTitle");
+      if (titleEl) titleEl.textContent = `3. ${state.selectedGame} — Elija su recarga`;
 
-      document.getElementById("catalogTitle").textContent = `3. ${state.selectedGame} — Elija su recarga`;
+      const gameItems = state.items.filter((i) => i.game === state.selectedGame);
+      const categories = [...new Set(gameItems.map((i) => i.category))];
+      if (!categories.includes(state.selectedCategory)) {
+        state.selectedCategory = categories[0] || "";
+      }
 
-      const tabsEl = document.getElementById("categoryTabs");
-      tabsEl.innerHTML = "";
-      cats.forEach((cat) => {
-        const tab = document.createElement("button");
-        tab.type = "button";
-        tab.className = `tab-btn ${cat === state.selectedCategory ? "active" : ""}`;
-        tab.textContent = cat;
-        tab.onclick = () => {
+      const catContainer = document.getElementById("categoriesList");
+      catContainer.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = cat;
+        if (cat === state.selectedCategory) btn.classList.add("active");
+        btn.addEventListener("click", () => {
           state.selectedCategory = cat;
-          state.selectedItem = null;
-          renderCategoriesAndItems();
-          renderSummary();
-          updateSupportLink();
-        };
-        tabsEl.appendChild(tab);
+          renderCategories();
+          renderPacks();
+        });
+        catContainer.appendChild(btn);
       });
 
-      const itemsEl = document.getElementById("itemsGrid");
-      itemsEl.innerHTML = "";
-      const filtered = getGameItems(state.selectedGame).filter((i) => i.category === state.selectedCategory);
-      filtered.forEach((item) => {
-        const isSelected = state.selectedItem && state.selectedItem.id === item.id;
-        const card = document.createElement("div");
-        card.className = `item-card ${isSelected ? "selected" : ""}`;
-        card.innerHTML = `
-          <div class="item-name">${item.label}</div>
-          <div class="price-bs">${formatBs(item.salePriceVes)}</div>
-          <div class="price-usd">${formatUsd(item.salePriceUsd)}</div>
+      renderPacks();
+    }
+
+    function renderPacks() {
+      const packsContainer = document.getElementById("packsList");
+      packsContainer.innerHTML = "";
+      const filtered = state.items.filter(
+        (i) => i.game === state.selectedGame && i.category === state.selectedCategory
+      );
+
+      filtered.forEach((pack) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pack-card";
+        if (state.selectedPack?.id === pack.id) btn.classList.add("active");
+        btn.innerHTML = `
+          <span>${pack.label}</span>
+          <span class="pack-price">Bs ${Number(pack.salePriceVes).toLocaleString("es-VE")} · $${Number(pack.salePriceUsd).toFixed(2)} USDT</span>
         `;
-        card.onclick = () => {
-          state.selectedItem = item;
-          renderCategoriesAndItems();
-          renderSummary();
-          updateSupportLink();
-        };
-        itemsEl.appendChild(card);
+        btn.addEventListener("click", () => {
+          state.selectedPack = pack;
+          window.selectedPack = pack;
+          updatePaymentSummary();
+          renderPacks();
+        });
+        packsContainer.appendChild(btn);
       });
     }
 
-    function renderSummary() {
-      const labelEl = document.getElementById("summaryLabel");
-      const priceEl = document.getElementById("summaryPrice");
-      const pmAmountEl = document.getElementById("pmAmount");
-      const usdAmountEl = document.getElementById("usdAmount");
-      const copyAmountBtn = document.getElementById("copyAmountBtn");
-      const copyUsdBtn = document.getElementById("copyUsdBtn");
-
-      if (!state.selectedItem) {
-        labelEl.textContent = `${state.selectedGame || ""} · Elija una recarga`;
-        priceEl.textContent = "—";
-        pmAmountEl.textContent = "Seleccione un paquete";
-        usdAmountEl.textContent = "Seleccione un paquete";
-        copyAmountBtn.disabled = true;
-        copyUsdBtn.disabled = true;
-        return;
+    async function loadCatalog() {
+      const res = await fetch("/api/catalog");
+      const data = await res.json();
+      if (!data.ok) return;
+      state.games = data.games || [];
+      state.items = data.items || [];
+      window.catalogItems = state.items;
+      if (state.games.length > 0) {
+        state.selectedGame = state.games[0];
+        toggleServerInput(state.selectedGame);
       }
-
-      const bsText = formatBs(state.selectedItem.salePriceVes);
-      const usdText = formatUsd(state.selectedItem.salePriceUsd);
-      labelEl.textContent = `${state.selectedGame} · ${state.selectedItem.label}`;
-      priceEl.textContent = state.selectedPayMethod === "binance" ? usdText : bsText;
-      pmAmountEl.textContent = bsText;
-      usdAmountEl.textContent = usdText;
-      copyAmountBtn.disabled = false;
-      copyUsdBtn.disabled = false;
+      renderGames();
+      renderCategories();
     }
 
-    function updateSupportLink() {
-      const pid = document.getElementById("playerIdInput").value.trim() || "sin ID";
-      const itemText = state.selectedItem ? state.selectedItem.label : "consulta general";
-      const msg = encodeURIComponent(`Hola, necesito soporte en ${state.selectedGame || ""} (${itemText}) - ID: ${pid}`);
-      document.getElementById("supportLink").href = `https://wa.me/${SUPPORT_PHONE}?text=${msg}`;
-    }
-
-    document.querySelectorAll("[data-pay-tab]").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        state.selectedPayMethod = tab.getAttribute("data-pay-tab");
-        document.querySelectorAll("[data-pay-tab]").forEach((t) => t.classList.remove("active"));
-        document.querySelectorAll(".pay-panel").forEach((p) => p.classList.remove("active"));
-        tab.classList.add("active");
-        document.getElementById(`panel-${state.selectedPayMethod}`).classList.add("active");
-        renderSummary();
-      });
-    });
-
-    async function copyText(text, btn) {
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        temp.remove();
-      }
-      const prev = btn.textContent;
-      btn.textContent = "¡Copiado!";
-      btn.classList.add("copied");
-      setTimeout(() => {
-        btn.textContent = prev;
-        btn.classList.remove("copied");
-      }, 1500);
-    }
-
-    document.querySelectorAll("[data-copy-value]").forEach((btn) => {
-      btn.addEventListener("click", () => copyText(btn.getAttribute("data-copy-value"), btn));
-    });
-
-    document.getElementById("copyAmountBtn").addEventListener("click", (e) => {
-      if (!state.selectedItem) return;
-      copyText(Number(state.selectedItem.salePriceVes).toFixed(2).replace(".", ","), e.currentTarget);
-    });
-
-    document.getElementById("copyUsdBtn").addEventListener("click", (e) => {
-      if (!state.selectedItem) return;
-      copyText(Number(state.selectedItem.salePriceUsd).toFixed(2), e.currentTarget);
-    });
-
-    document.getElementById("submitOrderBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("orderStatus");
-      const btn = document.getElementById("submitOrderBtn");
+    document.getElementById("verifyIdBtn")?.addEventListener("click", async () => {
       const playerId = document.getElementById("playerIdInput").value.trim();
       const serverId = document.getElementById("serverIdInput").value.trim();
-      const paymentReference = document.getElementById("refInput").value.trim();
+      const statusEl = document.getElementById("verifiedStatus");
+      const btn = document.getElementById("verifyIdBtn");
+
+      statusEl.textContent = "";
+      statusEl.style.color = "";
+
+      if (!playerId || playerId.length < 3) {
+        statusEl.textContent = "Ingresa un ID válido antes de verificar.";
+        statusEl.style.color = "var(--err)";
+        return;
+      }
+
+      const pack =
+        state.selectedPack ||
+        state.items.find((i) => i.game === state.selectedGame && i.catalogItemId) ||
+        state.items[0];
+
+      if (!pack || !pack.catalogItemId || String(pack.catalogItemId).startsWith("REEMPLAZAR_")) {
+        statusEl.textContent = "Aún no hay un UUID válido configurado para verificar este paquete.";
+        statusEl.style.color = "var(--err)";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+
+      try {
+        const res = await fetch("/api/verify-id", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            product_id: pack.catalogItemId,
+            playerId,
+            serverId
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          statusEl.textContent = data.nickname
+            ? `ID verificado: ${data.nickname} (${playerId})`
+            : `ID verificado correctamente (${playerId}).`;
+          statusEl.style.color = "var(--ok)";
+        } else {
+          statusEl.textContent = data.error || "No se pudo verificar el ID.";
+          statusEl.style.color = "var(--err)";
+        }
+      } catch {
+        statusEl.textContent = "Error al conectar con el verificador.";
+        statusEl.style.color = "var(--err)";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verificar ID";
+      }
+    });
+
+    document.getElementById("payPmBtn")?.addEventListener("click", () => {
+      state.paymentMethod = "pago_movil";
+      document.getElementById("payPmBtn").classList.add("active");
+      document.getElementById("payBinanceBtn").classList.remove("active");
+      document.getElementById("paymentDetailsBox").innerHTML = `
+        <div><strong>Banco:</strong> 0102 - Banco de Venezuela</div>
+        <div><strong>Cédula:</strong> V-27796384</div>
+        <div><strong>Teléfono:</strong> 04128043503</div>
+        <div><strong>Monto exacto:</strong> <span id="exactAmountText">Seleccione un paquete</span></div>
+      `;
+      updatePaymentSummary();
+    });
+
+    document.getElementById("payBinanceBtn")?.addEventListener("click", () => {
+      state.paymentMethod = "binance";
+      document.getElementById("payBinanceBtn").classList.add("active");
+      document.getElementById("payPmBtn").classList.remove("active");
+      document.getElementById("paymentDetailsBox").innerHTML = `
+        <div><strong>Binance Pay ID:</strong> 1103263593</div>
+        <div><strong>Nombre:</strong> Luis Carrasquel 10</div>
+        <div><strong>Monto exacto:</strong> <span id="exactAmountText">Seleccione un paquete</span></div>
+      `;
+      updatePaymentSummary();
+    });
+
+    document.getElementById("submitOrderBtn")?.addEventListener("click", async () => {
+      const msgEl = document.getElementById("orderStatusMsg");
+      const playerId = document.getElementById("playerIdInput").value.trim();
+      const serverId = document.getElementById("serverIdInput").value.trim();
+      const paymentReference = document.getElementById("paymentRefInput").value.trim();
       const receiptFile = document.getElementById("receiptInput").files[0];
 
-      statusEl.className = "status-msg";
-      if (!state.selectedGame || !state.selectedItem) {
-        statusEl.classList.add("status-err");
-        statusEl.textContent = "Selecciona un juego y un paquete.";
-        return;
-      }
-      if (!playerId || playerId.length < 3) {
-        statusEl.classList.add("status-err");
-        statusEl.textContent = "Ingresa un ID de jugador válido.";
-        return;
-      }
-      if (!paymentReference || paymentReference.length < 4) {
-        statusEl.classList.add("status-err");
-        statusEl.textContent = "Ingresa el número de referencia o ID de transacción.";
+      msgEl.textContent = "";
+      if (!state.selectedPack) {
+        msgEl.textContent = "Selecciona un paquete primero.";
+        msgEl.style.color = "var(--err)";
         return;
       }
 
       const formData = new FormData();
       formData.append("game", state.selectedGame);
-      formData.append("itemId", state.selectedItem.id);
+      formData.append("itemId", state.selectedPack.id);
       formData.append("playerId", playerId);
       if (serverId) formData.append("serverId", serverId);
-      formData.append("paymentMethod", state.selectedPayMethod);
+      formData.append("paymentMethod", state.paymentMethod);
       formData.append("paymentReference", paymentReference);
       if (receiptFile) formData.append("receipt", receiptFile);
 
-      btn.disabled = true;
-      btn.textContent = "Enviando...";
       try {
         const res = await fetch("/api/orders", { method: "POST", body: formData });
         const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || "Error al crear el pedido.");
-        statusEl.classList.add("status-ok");
-        statusEl.textContent = `Pedido creado: ${data.orderId}. En espera de verificación de pago.`;
-      } catch (err) {
-        statusEl.classList.add("status-err");
-        statusEl.textContent = err.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Enviar pedido";
+        if (res.ok && data.ok) {
+          msgEl.textContent = `Pedido ${data.orderId} creado. Estado: ${data.status}`;
+          msgEl.style.color = "var(--ok)";
+        } else {
+          msgEl.textContent = data.error || "No se pudo crear el pedido.";
+          msgEl.style.color = "var(--err)";
+        }
+      } catch {
+        msgEl.textContent = "Error al enviar el pedido.";
+        msgEl.style.color = "var(--err)";
       }
     });
-
-    function renderAll() {
-      renderGames();
-      renderCategoriesAndItems();
-      renderSummary();
-      updateSupportLink();
-    }
 
     loadCatalog();
   </script>
