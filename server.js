@@ -8,7 +8,56 @@ const PORT = process.env.PORT || 3000;
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 }
+  limits: { fileSize: 5 * 1024 * 1024 }document.getElementById("verifyIdBtn").addEventListener("click", async () => {
+  const playerId = document.getElementById("playerIdInput").value.trim();
+  const serverId = document.getElementById("serverIdInput").value.trim();
+  const statusEl = document.getElementById("verifiedStatus");
+  const btn = document.getElementById("verifyIdBtn");
+
+  statusEl.className = "status-msg";
+  if (!playerId || playerId.length < 3) {
+    statusEl.classList.add("status-err");
+    statusEl.textContent = "Ingresa un ID válido antes de verificar.";
+    return;
+  }
+
+  const samplePack = state.selectedItem || getGameItems(state.selectedGame)[0];
+  if (!samplePack || !samplePack.catalogItemId) {
+    statusEl.classList.add("status-err");
+    statusEl.textContent = "Selecciona primero un paquete del juego para validar el ID.";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Verificando...";
+  try {
+    const res = await fetch("/api/verify-id", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product_id: samplePack.catalogItemId,
+        playerId,
+        serverId
+      })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      statusEl.classList.add("status-ok");
+      statusEl.textContent = data.nickname
+        ? `ID verificado: ${data.nickname} (${playerId})`
+        : `ID verificado correctamente (${playerId}).`;
+    } else {
+      statusEl.classList.add("status-err");
+      statusEl.textContent = data.error || "No se pudo verificar el nombre. Revisa tu ID.";
+    }
+  } catch {
+    statusEl.classList.add("status-err");
+    statusEl.textContent = "Error al conectar con el verificador.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Verificar ID";
+  }
+});
 });
 
 app.use(express.json());
