@@ -14,11 +14,20 @@ const upload = multer({
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
+function getCentralOneApiKey() {
+  return process.env.CO_API_KEY || process.env.CENTRAL_ONE_API_KEY;
+}
+
 app.post("/api/verify-id", async (req, res) => {
   try {
     const { product_id, playerId, serverId } = req.body;
     if (!product_id || !playerId) {
       return res.status(400).json({ ok: false, error: "Faltan datos para verificar el ID." });
+    }
+
+    const apiKey = getCentralOneApiKey();
+    if (!apiKey) {
+      return res.status(500).json({ ok: false, error: "Falta CO_API_KEY en las variables de entorno." });
     }
 
     const target_payload = { player_id: String(playerId).trim() };
@@ -27,7 +36,7 @@ app.post("/api/verify-id", async (req, res) => {
     const response = await fetch("https://portal.centraloneglobal.com/api/v1/player/validate", {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${process.env.CENTRAL_ONE_API_KEY}`,
+        "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({ product_id, target_payload })
@@ -842,10 +851,10 @@ function buildTargetPayload(order, pack) {
 async function createCentralOneOrder(order, pack) {
   const baseUrl =
     process.env.CENTRAL_ONE_API_URL || "https://portal.centraloneglobal.com/api/v1";
-  const apiKey = process.env.CENTRAL_ONE_API_KEY;
+  const apiKey = getCentralOneApiKey();
 
   if (!apiKey) {
-    throw new Error("Falta CENTRAL_ONE_API_KEY en las variables de entorno.");
+    throw new Error("Falta CO_API_KEY en las variables de entorno.");
   }
 
   if (!pack.catalogItemId || pack.catalogItemId.startsWith("REEMPLAZAR_")) {
