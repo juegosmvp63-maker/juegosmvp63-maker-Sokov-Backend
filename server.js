@@ -12,7 +12,42 @@ const upload = multer({
 });
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "public")));app.post("/api/verify-id", async (req, res) => {
+  try {
+    const { product_id, playerId, serverId } = req.body;
+    if (!product_id || !playerId) {
+      return res.status(400).json({ ok: false, error: "Faltan datos para verificar el ID." });
+    }
+
+    const target_payload = { player_id: String(playerId).trim() };
+    if (serverId) target_payload.server = String(serverId).trim();
+
+    const response = await fetch("https://portal.centraloneglobal.com/api/v1/player/validate", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${process.env.CENTRAL_ONE_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ product_id, target_payload })
+    });
+
+    const data = await response.json();
+
+    if (data.status === "valid") {
+      return res.json({ ok: true, status: "valid", nickname: data.player?.name || null });
+    }
+    if (data.status === "invalid") {
+      return res.json({ ok: false, status: "invalid", error: "Ese ID no existe para este juego." });
+    }
+    return res.json({
+      ok: false,
+      status: "unverified",
+      error: "No se pudo verificar el nombre automáticamente. Revisa bien tu ID."
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: "Error conectando con el verificador." });
+  }
+});
 
 const DEFAULT_MARGIN = Number(process.env.PROFIT_MARGIN || 0.25);
 const VES_RATE = Number(process.env.VES_RATE || 1000);
